@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>개인정보처리방침 · 통장심판 (BANK JUDGMENT)</title>
+<meta name="description" content="「통장심판(BANK JUDGMENT)」 개인정보처리방침 — 기기 저장, Apple 로그인 클라우드 백업(Firebase Firestore 서울), 계정 삭제 안내">
+<meta name="theme-color" content="#0A0A0A">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<style>
+  :root{ --bg:#0A0A0A; --card:#141414; --line:#262626; --ink:#EDEDED; --mute:#9A9A9A; --crimson:#E11D48; --soft:#FDA4AF; }
+  *{ box-sizing:border-box; }
+  html{ background:var(--bg); -webkit-text-size-adjust:100%; }
+  body{ margin:0; color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; font-size:15px; line-height:1.78; word-break:keep-all; overflow-wrap:anywhere;
+        background:radial-gradient(120% 40% at 50% -6%, rgba(225,29,72,.12), rgba(225,29,72,0) 60%), var(--bg); }
+  a{ color:var(--soft); text-decoration:underline; text-underline-offset:2px; }
+  .wrap{ max-width:760px; margin:0 auto; padding:40px 20px 72px; }
+  .brand{ display:flex; align-items:center; gap:10px; color:var(--soft); font-weight:700; letter-spacing:.02em; }
+  .brand svg{ width:26px; height:26px; }
+  .doc{ background:var(--card); border:1px solid var(--line); border-radius:22px; padding:28px 24px 32px; margin-top:16px; }
+  h1{ font-size:26px; margin:0 0 6px; line-height:1.3; }
+  .meta{ color:var(--mute); font-size:13px; margin:0 0 24px; }
+  h2{ font-size:17px; margin:30px 0 10px; color:#fff; }
+  p, li{ color:#CFCFCF; }
+  ul{ padding-left:20px; margin:0 0 10px; }
+  li{ margin-bottom:5px; }
+  strong{ color:#fff; }
+  .summary{ background:#0E0E0E; border:1px solid #2A2A2A; border-radius:16px; padding:16px 18px; margin-bottom:8px; }
+  .foot{ margin-top:26px; padding-top:14px; border-top:1px solid var(--line); color:var(--mute); font-size:12.5px; }
+  .en{ margin-top:34px; padding-top:20px; border-top:1px solid var(--line); }
+  .en h1{ font-size:20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/><path d="M8.2 7.6 20 17.5"/><path d="M8.2 16.4 20 6.5"/></svg>
+    <span>통장심판 · BANK JUDGMENT</span>
+  </div>
+
+  <div class="doc">
+    <h1>개인정보처리방침</h1>
+    <p class="meta">시행일: 2026년 12월 30일 · 버전 1.0</p>
+
+    <div class="summary">
+      <ul>
+        <li><strong>회원가입·로그인 없이도 모든 기능을 쓸 수 있습니다.</strong> 로그인하지 않으면 입력한 내용은 이 기기에만 저장됩니다.</li>
+        <li>Apple 로그인(Sign in with Apple)은 <strong>선택</strong>이며, 클라우드 백업을 켤 때만 쓰입니다.</li>
+        <li><strong>이메일·이름·전화번호·주소·위치·연락처는 요청하지도, 수집하지도 않습니다.</strong> Apple 로그인에서도 이메일·이름을 요청하지 않습니다.</li>
+        <li>광고·분석(트래킹) 도구는 전혀 쓰지 않습니다.</li>
+        <li>설정 → Apple 계정 → <strong>계정 삭제(탈퇴)</strong>에서 언제든 클라우드 계정과 백업을 삭제할 수 있습니다.</li>
+      </ul>
+    </div>
+
+    <h2>1. 이 앱이 하는 일</h2>
+    <p>「통장심판」은 소비 판단을 돕는 보조 도구입니다. 실제 결제를 차단하지 않으며, 사용자가 입력한 물건 이름·가격·이유와 다섯 문항의 답을 바탕으로 점수와 판정을 보여 줍니다.</p>
+
+    <h2>2. 기기에 저장되는 정보 (로그인 없이 사용할 때)</h2>
+    <ul>
+      <li>명부에 기록한 영수증(물건 이름, 가격, 통화, 이유, 점수, 판정, 노동 시간, 담당 저승사자, 시각)</li>
+      <li>설정값: 담당 저승사자, 시급·월급·월 근무시간, 소리 설정, 언어, 표시 통화</li>
+    </ul>
+    <p>이 정보는 사용자의 기기 안에만 저장되며 외부로 전송되지 않습니다. 앱을 삭제하면 함께 삭제됩니다.</p>
+
+    <h2>3. Apple 로그인과 클라우드 백업 (선택)</h2>
+    <ul>
+      <li><strong>로그인</strong>: Sign in with Apple → Google Firebase Authentication. Apple이 확인한 신원 토큰을 Firebase가 검증해 <strong>무작위 사용자 ID(UID)</strong>를 만듭니다. 이메일·이름은 요청하지 않으며 개발자에게 전달되지 않습니다.</li>
+      <li><strong>백업</strong>: Google Cloud Firestore(서울 리전 · asia-northeast3)에 <code>users/{UID}</code> 프로필과 <code>users/{UID}/backups/latest</code>, <code>backups/prev</code> 두 슬롯만 저장합니다. 백업 내용은 명부 기록과 설정값(담당 저승사자, 시급·월급·월 근무시간, 소리, 언어, 표시 통화)입니다.</li>
+      <li><strong>보관</strong>: 최신·직전 2개만 보관하며, 사용자가 직접 백업을 덮어쓰거나 계정을 삭제하면 지워집니다.</li>
+      <li><strong>접근 제어</strong>: Firebase 보안 규칙으로 본인 UID의 문서만 읽고 쓸 수 있으며, 목록 조회(list)는 허용하지 않습니다.</li>
+      <li>전송 구간은 HTTPS(TLS)로 보호되며, Firestore 저장 데이터는 암호화되지 않은 상태(전송·저장 시 Google의 기본 암호화 적용)로 보관됩니다. 비밀번호·결제정보·민감정보는 수집하지 않습니다.</li>
+    </ul>
+
+    <h2>4. 수집하지 않는 정보</h2>
+    <p>실제 이름, 이메일 주소, 전화번호, 주소, 위치, 연락처, 사진, 결제 수단 정보, 광고·기기 식별자, 추적 데이터는 수집하지 않습니다.</p>
+
+    <h2>5. 제3자 제공 및 처리 위탁</h2>
+    <ul>
+      <li>Apple Inc. — Sign in with Apple 신원 확인 (사용자가 로그인을 선택한 경우)</li>
+      <li>Google LLC (Firebase Authentication, Cloud Firestore) — 로그인 검증과 클라우드 백업 저장. 데이터는 서울 리전에 저장되며, Google의 서비스 운영·백업 과정에서 국외(미국 등)에서 처리·보관될 수 있습니다.</li>
+    </ul>
+    <p>위 목적 외의 제3자 제공·판매는 하지 않습니다.</p>
+
+    <h2>6. 보유 기간과 삭제 방법</h2>
+    <ul>
+      <li><strong>기기 데이터</strong>: 설정 → 장부 → <em>명부 전체 비우기</em>, 또는 앱 삭제로 삭제됩니다.</li>
+      <li><strong>클라우드 계정·백업</strong>: 설정 → Apple 계정 · 클라우드 백업 → <em>계정 삭제(탈퇴)</em>. Apple 재인증 후 Firestore 문서 3개와 Firebase Authentication 계정이 즉시 삭제됩니다. 기기의 명부는 그대로 남습니다.</li>
+      <li>문의 이메일로 삭제를 요청할 수도 있으며, 확인 후 지체 없이 처리합니다.</li>
+    </ul>
+
+    <h2>7. 아동의 개인정보</h2>
+    <p>이 앱은 만 14세 미만 아동을 대상으로 하지 않으며, 로그인 없이도 쓸 수 있어 아동을 식별할 수 있는 정보를 요구하지 않습니다.</p>
+
+    <h2>8. 이용자의 권리</h2>
+    <p>언제든 설정에서 로그아웃하거나 클라우드 계정과 백업을 삭제할 수 있으며, 기기 데이터는 직접 비울 수 있습니다.</p>
+
+    <h2>9. 문의</h2>
+    <p>이메일: <a href="mailto:jellyfish202526@gmail.com">jellyfish202526@gmail.com</a></p>
+
+    <div class="en">
+      <h1>Privacy Policy (English summary)</h1>
+      <p>BANK JUDGMENT works fully without an account: everything you enter stays on your device. Sign in with Apple is optional and only used for cloud backup (Firebase Authentication + Cloud Firestore, Seoul region). We never request your email or name, and we collect no advertising or tracking identifiers. Backups keep only the latest and previous copy of your ledger and settings. You can sign out or delete your cloud account and backups at any time in Settings → Apple account → Delete account. Contact: <a href="mailto:jellyfish202526@gmail.com">jellyfish202526@gmail.com</a>.</p>
+    </div>
+
+    <div class="foot">통장심판 · 실제 결제를 차단하지 않는 소비 판단 보조 도구입니다.</div>
+  </div>
+</div>
+</body>
+</html>

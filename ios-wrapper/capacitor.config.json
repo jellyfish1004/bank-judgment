@@ -1,0 +1,19 @@
+{
+  "appId": "com.anna.bankjudgment",
+  "appName": "통장심판",
+  "webDir": "www",
+  "backgroundColor": "#0A0A0A",
+  "ios": {
+    "backgroundColor": "#0A0A0A",
+    "contentInset": "never",
+    "scrollEnabled": true,
+    "zoomEnabled": false,
+    "allowsLinkPreview": false
+  },
+  "plugins": {
+    "StatusBar": {
+      "overlaysWebView": true,
+      "style": "DARK"
+    }
+  }
+}

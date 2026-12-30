@@ -1,0 +1,10 @@
+# Capacitor iOS
+App/build
+App/App/public
+App/App/capacitor.config.json
+App/App/config.xml
+App/output
+DerivedData
+xcuserdata
+node_modules
+.DS_Store
