@@ -4,7 +4,7 @@
  * · github.io 웹앱(브라우저)에서는 아무 일도 하지 않는다 (Capacitor.isNativePlatform() === false).
  * · iOS 앱(com.anna.bankjudgment)에서만 아래를 얹는다. 앱 본체(index.html)는 이 파일이 없어도 동작한다:
  *   1) 상태 표시줄: 검정 배경 위 흰 글자 (StatusBar Style.DARK) · 상단 오버레이
- *   2) 햅틱: 탭·저승사자 선택·문항 선택·칩·버튼에 가벼운 진동
+ *   2) 햅틱: 탭·저승사자 선택·문항 선택·칩·버튼(공유 카드·카카오톡 공유·월 이동 포함)에 가벼운 진동
  *   3) 상태 표시줄 탭 → 맨 위로 스크롤
  *   4) 디버그 표시 (window.__bankJudgmentNative)
  *
@@ -44,7 +44,7 @@
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.tab, .pick-card, .q-opt, .chip, .wc-chip, .seg-btn, .sheet-opt') : null;
     if (el) { tick(); return; }
-    var b = e.target && e.target.closest ? e.target.closest('#btn-start, #btn-save, #btn-buy, #welcome-apple, #welcome-local-btn, .wc-apply') : null;
+    var b = e.target && e.target.closest ? e.target.closest('#btn-start, #btn-save, #btn-buy, #welcome-apple, #welcome-local-btn, .wc-apply, #btn-share-verdict, #btn-kakao-verdict, #o-share, #o-kakao, #btn-report-share, #rpt-prev, #rpt-next') : null;
     if (!b) return;
     if (b.id === 'btn-save') { impact('MEDIUM'); notify('SUCCESS'); }
     else if (b.id === 'btn-buy') { impact('HEAVY'); }
