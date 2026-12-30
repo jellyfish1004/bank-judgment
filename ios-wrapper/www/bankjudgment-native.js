@@ -44,7 +44,7 @@
   document.addEventListener('click', function (e) {
     var el = e.target && e.target.closest ? e.target.closest('.tab, .pick-card, .q-opt, .chip, .wc-chip, .seg-btn, .sheet-opt') : null;
     if (el) { tick(); return; }
-    var b = e.target && e.target.closest ? e.target.closest('#btn-start, #btn-save, #btn-buy, #welcome-apple, #welcome-local-btn, .wc-apply, #btn-share-verdict, #btn-kakao-verdict, #o-share, #o-kakao, #btn-report-share, #rpt-prev, #rpt-next') : null;
+    var b = e.target && e.target.closest ? e.target.closest('#btn-start, #btn-save, #btn-buy, #welcome-apple, #welcome-local-btn, #btn-select-start, .wc-apply, #btn-share-verdict, #btn-kakao-verdict, #o-share, #o-kakao, #btn-report-share, #rpt-prev, #rpt-next') : null;
     if (!b) return;
     if (b.id === 'btn-save') { impact('MEDIUM'); notify('SUCCESS'); }
     else if (b.id === 'btn-buy') { impact('HEAVY'); }

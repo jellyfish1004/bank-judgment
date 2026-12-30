@@ -11,6 +11,25 @@
 <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
+  /* ---------- 앱 번들 내장 폰트 (SIL Open Font License 1.1 · assets/fonts/) ----------
+     인터넷 없이도 진짜 붓글씨(Nanum Brush Script)·궁서(Hahmlet)·모노(JetBrains Mono)가
+     화면과 1080×1350 공유 카드 <canvas> 에 그려지도록 폰트 파일을 앱 안에 직접 넣었다.
+     라이선스 원문: assets/fonts/OFL-NanumBrushScript.txt · OFL-Hahmlet.txt · OFL-JetBrainsMono.txt */
+  @font-face{
+    font-family:'Nanum Brush Script';
+    src:url('assets/fonts/nanum-brush-script.woff2') format('woff2');
+    font-weight:400; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'Hahmlet';
+    src:url('assets/fonts/hahmlet-var.woff2') format('woff2');
+    font-weight:100 900; font-style:normal; font-display:swap;
+  }
+  @font-face{
+    font-family:'JetBrains Mono';
+    src:url('assets/fonts/jetbrains-mono-var.woff2') format('woff2');
+    font-weight:100 800; font-style:normal; font-display:swap;
+  }
   :root{
     --bg:#0A0A0A;
     --card:#141414;
@@ -241,7 +260,30 @@
   .verdict-tag{ display:inline-flex; align-items:center; min-height: 36px; padding: 4px 15px 5px; border-radius: 9px; font-family: var(--brush); font-size: 23px; font-weight: 400; line-height: 1; letter-spacing: .01em; }
   .verdict-tag.cut{ background: var(--crimson); color:#fff; box-shadow: 0 6px 22px rgba(225,29,72,.32); }
   .verdict-tag.hold{ background: rgba(225,29,72,.12); border: 1px solid var(--crimson); color: var(--crimson-soft); }
-  .verdict-tag.survive{ background: var(--ink); color:#0A0A0A; }
+  .verdict-tag.survive{ background: rgba(226,232,240,.08); border: 1px solid rgba(203,213,225,.55); color:#E2E8F0; box-shadow: inset 0 1px 0 rgba(226,240,255,.28), 0 0 16px rgba(148,163,184,.18); }
+  /* [빌드 3] 생존 · 구매 허가 — 빙판 은백색 낙인 도장 '면죄 · 통과' (쾅! 찍히는 애니메이션) */
+  .verdict-stamp{
+    margin-left:auto; align-self:center; flex:none; position:relative;
+    display:inline-flex; align-items:center; justify-content:center;
+    min-height: 44px; padding: 5px 15px 8px; border-radius: 6px;
+    border: 2px solid #E2E8F0;
+    background: linear-gradient(135deg, #F1F5F9 0%, #CBD5E1 28%, #94A3B8 52%, #E2E8F0 74%, #94A3B8 100%);
+    box-shadow: inset 0 0 0 2px rgba(11,18,32,.72), inset 0 0 0 4px rgba(226,232,240,.85), 0 0 22px rgba(148,163,184,.42), 0 8px 20px rgba(0,0,0,.5);
+    font-family: var(--brush); font-size: 27px; font-weight: 400; line-height: 1; letter-spacing: .02em; white-space: nowrap;
+    color: #0B1220; text-shadow: 0 1px 0 rgba(255,255,255,.55);
+    transform: rotate(-6deg); transform-origin: 50% 50%;
+  }
+  .verdict-stamp.slam{ animation: stampSlam .46s cubic-bezier(.18,.9,.24,1) both; }
+  @keyframes stampSlam{
+    0%{ opacity:0; transform: scale(1.6) rotate(-8deg); }
+    58%{ opacity:1; transform: scale(.93) rotate(-6.4deg); }
+    78%{ transform: scale(1.05) rotate(-5.5deg); }
+    100%{ opacity:1; transform: scale(1) rotate(-6deg); }
+  }
+  html[lang="en"] .verdict-stamp{ font-size: 19px; padding: 5px 12px 8px; }
+  @media (prefers-reduced-motion: reduce){
+    .verdict-stamp.slam{ animation:none; opacity:1; transform: rotate(-6deg); }
+  }
   .verdict-score-row{ display:flex; align-items: flex-end; gap: 8px; margin-top: 8px; }
   .verdict-score{ font-family: var(--mono); font-size: 72px; font-weight: 700; line-height: .95; letter-spacing: -0.05em; color: var(--ink); }
   body[data-verdict="cut"] .verdict-score{ color: var(--crimson-bright); text-shadow: 0 0 30px rgba(225,29,72,.35); }
@@ -735,6 +777,172 @@
   html[lang="en"] .rpt-hero-label{ text-transform: uppercase; letter-spacing: .05em; }
   html[lang="en"] .rpt-hero-val{ font-size: 31px; }
 
+  /* =====================================================================
+     [빌드 3] 저승사자 선택 화면 — SHARP COLD / LASER ECG
+     (컨셉 downloads/bj-sharp-cold-concept.png 확정)
+     칠흑 #050505 + 차가운 슬레이트 스포트라이트 · 4px 각진 스틸 카드 ·
+     붉은 레이저 ECG(FLATLINE) · 크림슨 레이저 보더 CTA
+     ===================================================================== */
+  #view-select.active{
+    position: relative;
+    display:flex; flex-direction:column; justify-content:center;
+    min-height: 100vh; min-height: 100dvh;
+    padding-top: calc(var(--safe-top) + 14px);
+    padding-bottom: calc(var(--safe-bottom) + 14px);
+    isolation: isolate;
+  }
+  #view-select.active::before{
+    content:""; position:absolute; top:0; bottom:0; left:50%;
+    width: 100vw; transform: translateX(-50%);
+    z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(88% 44% at 50% -4%, rgba(148,163,184,.15) 0%, rgba(148,163,184,.05) 42%, rgba(148,163,184,0) 74%),
+      radial-gradient(120% 60% at 50% 108%, rgba(225,29,72,.06) 0%, rgba(225,29,72,0) 60%),
+      #050505;
+  }
+
+  /* ---------- 상단 헤더: 붓글씨 통장심판 + 좌우 1px 헤어라인 태그 ---------- */
+  #view-select .sharp-head{ display:grid; grid-template-columns: 1fr auto 1fr; align-items:center; column-gap: 6px; margin: 0 0 18px; }
+  #view-select .sharp-tag{ display:flex; flex-direction:column; gap:6px; min-width:0; overflow:hidden; }
+  #view-select .sharp-tag-l{ align-items:flex-start; text-align:left; }
+  #view-select .sharp-tag-r{ align-items:flex-end; text-align:right; }
+  #view-select .sharp-tag-line{ display:block; width:100%; height:1px; }
+  #view-select .sharp-tag-l .sharp-tag-line{ background: linear-gradient(90deg, rgba(203,213,225,.5), rgba(203,213,225,.08)); }
+  #view-select .sharp-tag-r .sharp-tag-line{ background: linear-gradient(270deg, rgba(203,213,225,.5), rgba(203,213,225,.08)); }
+  #view-select .sharp-tag-txt{ display:block; white-space:nowrap; }
+  #view-select .sharp-tag-l .sharp-tag-txt{ font-family: var(--mono); font-size: 8px; font-weight: 600; letter-spacing: .12em; line-height: 1.5; color:#94A3B8; text-transform:uppercase; }
+  #view-select .sharp-tag-r .sharp-tag-txt{ font-family: var(--sans); font-size: 9.5px; font-weight: 500; letter-spacing: .05em; line-height: 1.5; color:#94A3B8; }
+  #view-select .sharp-title{
+    margin:0; text-align:center; font-family: var(--brush); font-size: 58px; font-weight: 400;
+    line-height: 1.02; letter-spacing: 0; color:#F8FAFC; white-space:nowrap;
+    text-shadow: 0 2px 12px rgba(148,163,184,.30), 0 1px 0 rgba(226,232,240,.20);
+  }
+  html[lang="en"] #view-select .sharp-title{ font-size: 38px; line-height: 1.06; }
+
+  /* ---------- JUDGE 카드: 4px 각진 스틸 · 상단 아이스 림 ---------- */
+  #view-select .sharp-cards{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 14px; }
+  #view-select .sharp-card{
+    position:relative; display:flex; flex-direction:column; justify-content:flex-end;
+    height: 312px; padding: 0; text-align:left; overflow:hidden; cursor:pointer; min-height: 44px;
+    background:#050505; border:1px solid rgba(203,213,225,.28); border-radius: 4px;
+    box-shadow: 0 12px 30px rgba(0,0,0,.6), inset 0 1px 0 rgba(226,240,255,.18);
+    transition: border-color .2s ease, box-shadow .2s ease, transform .15s ease;
+  }
+  #view-select .sharp-card::before{
+    content:""; position:absolute; top:0; left:14%; right:14%; height:1px; z-index:3; pointer-events:none;
+    background: linear-gradient(90deg, rgba(224,242,254,0), rgba(224,242,254,.78) 30%, rgba(224,242,254,.78) 70%, rgba(224,242,254,0));
+    opacity:.8;
+  }
+  #view-select .sharp-card::after{
+    content:""; position:absolute; left:0; right:0; bottom:0; height: 46%; z-index:1; pointer-events:none;
+    background: linear-gradient(180deg, rgba(5,5,5,0) 0%, rgba(5,5,5,.78) 46%, rgba(5,5,5,.97) 100%);
+  }
+  #view-select .sharp-judge{
+    position:absolute; top:0; left:0; right:0; z-index:4; pointer-events:none;
+    padding: 10px 10px 16px; font-family: var(--mono); font-size: 9px; font-weight: 600; letter-spacing: .11em;
+    color: rgba(203,213,225,.85); text-shadow: 0 1px 3px rgba(0,0,0,.85);
+    background: linear-gradient(180deg, rgba(5,5,5,.78) 0%, rgba(5,5,5,0) 100%);
+  }
+  #view-select .sharp-card .pick-img{ position:absolute; inset:0; aspect-ratio:auto; background:#050505; }
+  #view-select .sharp-card .pick-img img{ width:100%; height:100%; object-fit: cover; object-position: 50% 20%; display:block; filter: saturate(.94) contrast(1.03); }
+  #view-select .sharp-card .pick-img::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition: opacity .2s ease;
+    background: radial-gradient(95% 42% at 50% 0%, rgba(186,230,253,.30) 0%, rgba(186,230,253,.09) 46%, rgba(186,230,253,0) 74%);
+  }
+  #view-select .sharp-card .pick-info{ position:relative; z-index:2; padding: 0 10px; display:flex; align-items:center; justify-content:space-between; gap:4px; }
+  #view-select .sharp-card .pick-name{ font-family: var(--serif); font-size: 13.5px; font-weight: 700; color:#F1F5F9; white-space:nowrap; }
+  #view-select .sharp-card .pick-check{ font-family: var(--mono); font-size: 8.5px; font-weight: 700; letter-spacing:.06em; color:#FF7A92; opacity:0; transition: opacity .18s; flex:none; }
+  #view-select .sharp-card .pick-desc{ position:relative; z-index:2; padding: 3px 10px 10px; font-family: var(--serif); font-size: 10.5px; font-weight: 400; color:#94A3B8; line-height:1.45; word-break: keep-all; overflow-wrap:anywhere; }
+  #view-select .sharp-card[aria-pressed="true"]{
+    border-color:#E11D48;
+    box-shadow: 0 0 0 1px rgba(225,29,72,.55), 0 0 26px rgba(225,29,72,.24), 0 12px 30px rgba(0,0,0,.6), inset 0 1px 0 rgba(226,240,255,.28);
+  }
+  #view-select .sharp-card[aria-pressed="true"] .pick-img::after{ opacity:1; }
+  #view-select .sharp-card[aria-pressed="true"] .pick-check{ opacity:1; }
+  #view-select .sharp-card.chosen{
+    border-color:#FF5C7A;
+    box-shadow: 0 0 0 1px #E11D48, 0 0 40px rgba(225,29,72,.45), 0 12px 30px rgba(0,0,0,.6);
+  }
+
+  /* ---------- 레이저 ECG · FLATLINE ---------- */
+  #view-select .sharp-ecg{
+    position:relative; height: 92px; margin: 0 0 12px; overflow:hidden; border-radius: 2px;
+    background-color:#050505;
+    border-top: 1px solid rgba(203,213,225,.14);
+    border-bottom: 1px solid rgba(203,213,225,.14);
+  }
+  #view-select .sharp-ecg::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:
+      linear-gradient(rgba(148,163,184,.11) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,.11) 1px, transparent 1px);
+    background-size: 15px 15px;
+    -webkit-mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
+    mask-image: linear-gradient(90deg, rgba(0,0,0,0) 0%, #000 7%, #000 93%, rgba(0,0,0,0) 100%);
+  }
+  #view-select .ecg-svg{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+  #view-select .ecg-path{
+    fill:none; stroke:#E11D48; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round;
+    stroke-dasharray: 600; stroke-dashoffset: 0; opacity:.92;
+    filter: drop-shadow(0 0 3px rgba(225,29,72,.95)) drop-shadow(0 0 8px rgba(225,29,72,.45));
+    animation: ecgDraw 4.4s linear infinite;
+  }
+  #view-select .ecg-dot{
+    fill:#FFD6DD; opacity:0;
+    filter: drop-shadow(0 0 4px #E11D48) drop-shadow(0 0 9px rgba(225,29,72,.8));
+    animation: ecgDot 4.4s linear infinite;
+  }
+  @keyframes ecgDraw{
+    0%{ stroke-dashoffset: 600; opacity:0; }
+    3%{ opacity:.95; }
+    48%{ stroke-dashoffset: 0; opacity:.95; }
+    82%{ stroke-dashoffset: 0; opacity:.95; }
+    100%{ stroke-dashoffset: 0; opacity:.22; }
+  }
+  @keyframes ecgDot{
+    0%{ transform: translate(0px, 50px); opacity:0; }
+    4%{ opacity:1; }
+    48%{ transform: translate(350px, 50px); opacity:1; }
+    80%{ transform: translate(350px, 50px); opacity:0; }
+    100%{ transform: translate(350px, 50px); opacity:0; }
+  }
+  #view-select .ecg-status{
+    position:absolute; left: 47%; top: 54%; transform: translate(-50%,-50%); z-index:2;
+    padding: 3px 9px; background:#050505; white-space:nowrap;
+    font-family: var(--mono); font-size: 8.5px; font-weight: 600; letter-spacing: .13em; color:#94A3B8;
+  }
+  #view-select .ecg-status b{ color:#E11D48; font-weight: 700; }
+  #view-select .ecg-meta{
+    position:absolute; right: 6px; top: 9px; bottom: 9px; z-index:2;
+    display:flex; flex-direction:column; align-items:flex-end; justify-content:center; gap: 1px;
+    text-align:right; pointer-events:none; text-shadow: 0 1px 2px #050505, 0 0 6px #050505;
+  }
+  #view-select .ecg-meta-a{ font-family: var(--sans); font-size: 11px; font-weight: 600; color:#CBD5E1; line-height:1.25; }
+  #view-select .ecg-meta-b{ font-family: var(--mono); font-size: 8px; font-weight: 600; letter-spacing: .1em; color:#64748B; line-height:1.35; }
+  #view-select .ecg-meta-c{ margin-top: 8px; font-family: var(--mono); font-size: 9.5px; font-weight: 600; letter-spacing:.02em; color:#CBD5E1; line-height:1.3; }
+
+  /* ---------- 하단 CTA: 각진 다크 스틸 + 크림슨 레이저 보더 ---------- */
+  #view-select .sharp-cta{
+    position: relative; width:100%; min-height: 58px; margin: 0; padding: 0 18px;
+    display:flex; align-items:center; justify-content:space-between; gap: 8px;
+    border: 1px solid #E11D48; border-radius: 4px;
+    background: linear-gradient(180deg, #222A34 0%, #12171F 46%, #090C11 100%);
+    box-shadow: 0 0 0 1px rgba(225,29,72,.32), 0 0 16px rgba(225,29,72,.30), 0 10px 26px rgba(0,0,0,.55), inset 0 1px 0 rgba(226,240,255,.30), inset 0 -1px 0 rgba(0,0,0,.65);
+    font-family: var(--serif); font-size: 21px; font-weight: 800; letter-spacing: .05em; color:#F8FAFC;
+    cursor:pointer; transition: transform .12s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  #view-select .sharp-cta:active{ transform: scale(.985); filter: brightness(1.1); }
+  #view-select .sharp-cta .chev{ font-family: var(--mono); font-size: 22px; line-height:1; font-weight: 400; color: rgba(203,213,225,.5); flex:none; }
+  html[lang="en"] #view-select .sharp-cta{ font-size: 16.5px; letter-spacing: .06em; }
+  #view-select .select-foot{
+    margin: 10px 0 0; padding-top: 10px; border-top: 1px solid rgba(203,213,225,.12);
+    font-family: var(--mono); font-size: 9px; font-weight: 500; letter-spacing: .05em; color:#64748B;
+  }
+  @media (prefers-reduced-motion: reduce){
+    #view-select .ecg-path{ animation:none; stroke-dashoffset:0; opacity:.92; }
+    #view-select .ecg-dot{ animation:none; opacity:0; }
+  }
+
 </style>
 </head>
 <body data-view="welcome" data-lang="ko">
@@ -775,37 +983,53 @@
     <p class="welcome-foot-note" data-i18n="w_foot">로그인하지 않아도 모든 기능을 쓸 수 있습니다.</p>
   </section>
 
-  <!-- ============ 1. 선택 ============ -->
+  <!-- ============ 1. 선택 (빌드 3 · SHARP COLD / LASER ECG) ============ -->
   <section id="view-select" class="view" aria-label="저승사자 선택">
-    <div class="select-hero">
-      <div class="select-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/>
-          <path d="M8.2 7.6 20 17.5"/><path d="M8.2 16.4 20 6.5"/>
-        </svg>
+    <header class="sharp-head">
+      <div class="sharp-tag sharp-tag-l">
+        <span class="sharp-tag-line" aria-hidden="true"></span>
+        <span class="sharp-tag-txt" data-i18n-html="s_tag_l">BANK ACCOUNT<br>JUDGMENT</span>
       </div>
-      <h1 class="select-title"><span data-i18n="doc_title">통장심판</span><span class="title-mark">.</span></h1>
-      <p class="select-sub" data-i18n="w_sub">당신의 결제, 먼저 심판받으십시오.</p>
-    </div>
+      <h1 class="sharp-title" data-i18n="s_title">통장심판</h1>
+      <div class="sharp-tag sharp-tag-r">
+        <span class="sharp-tag-line" aria-hidden="true"></span>
+        <span class="sharp-tag-txt" data-i18n="s_tag_r">소비 심판 기록</span>
+      </div>
+    </header>
 
-    <div class="card select-quote">
-      <span class="qmark" aria-hidden="true">“</span>
-      <p data-i18n-html="w_quote">당신의 충동은 감정이지만,<br>내 장부는 숫자입니다.</p>
-    </div>
-
-    <div class="select-label" data-i18n="s_label">당신을 심문할 저승사자</div>
-    <div class="pick-grid">
-      <button class="pick-card" type="button" data-reaper="male" aria-pressed="false">
+    <div class="sharp-cards">
+      <button class="pick-card sharp-card" type="button" data-reaper="male" aria-pressed="false">
+        <span class="sharp-judge" data-i18n="s_judge_m">JUDGE 01 | MALE</span>
         <div class="pick-img"><img src="reaper-male.png" alt="남성 저승사자" data-i18n-alt="r_male_name"></div>
         <div class="pick-info"><span class="pick-name" data-i18n="r_male_name">저승사자 · 남</span><span class="pick-check" data-i18n="r_chosen">선택됨</span></div>
         <span class="pick-desc" data-i18n="r_male_desc">장부 같은 말투. 감정은 계산하지 않습니다.</span>
       </button>
-      <button class="pick-card" type="button" data-reaper="female" aria-pressed="false">
+      <button class="pick-card sharp-card" type="button" data-reaper="female" aria-pressed="false">
+        <span class="sharp-judge" data-i18n="s_judge_f">JUDGE 02 | FEMALE</span>
         <div class="pick-img"><img src="reaper-female.png" alt="여성 저승사자" data-i18n-alt="r_female_name"></div>
         <div class="pick-info"><span class="pick-name" data-i18n="r_female_name">저승사자 · 여</span><span class="pick-check" data-i18n="r_chosen">선택됨</span></div>
         <span class="pick-desc" data-i18n="r_female_desc">칼 같은 말투. 변명은 듣지 않습니다.</span>
       </button>
     </div>
+
+    <div class="sharp-ecg" aria-hidden="true">
+      <svg class="ecg-svg" viewBox="0 0 350 92" preserveAspectRatio="none" focusable="false">
+        <path class="ecg-path" pathLength="600" d="M0 50 H18 L22 46 L26 54 L30 44 L34 50 H48 L52 46 L55 10 L59 84 L63 30 L67 50 H78 L82 42 L86 50 H100 L104 46 L107 16 L111 80 L115 32 L119 50 H132 L136 46 L140 54 L144 50 H156 L160 46 L163 14 L167 82 L171 30 L175 50 H350"/>
+        <circle class="ecg-dot" cx="0" cy="0" r="1.8"/>
+      </svg>
+      <span class="ecg-status">STATUS: <b>FLATLINE</b></span>
+      <div class="ecg-meta">
+        <span class="ecg-meta-a" data-i18n="s_ecg_1">지출 과다</span>
+        <span class="ecg-meta-b">| ACCOUNT AUDIT</span>
+        <span class="ecg-meta-c" data-i18n="s_ecg_2">잔액: 0 KRW</span>
+      </div>
+    </div>
+
+    <button id="btn-select-start" class="sharp-cta" type="button">
+      <span class="chev" aria-hidden="true">‹</span>
+      <span class="sharp-cta-label" data-i18n="s_start">심판 시작</span>
+      <span class="chev" aria-hidden="true">›</span>
+    </button>
     <p class="select-foot" data-i18n="s_foot">선택은 설정에서 언제든 바꿀 수 있습니다.</p>
   </section>
 
@@ -964,6 +1188,7 @@
       <div class="verdict-score-row">
         <div class="verdict-score" id="v-score">0</div>
         <div class="verdict-score-max"><span>/ 100</span><span class="verdict-score-cap" data-i18n="verdict_score_cap">심문 점수</span></div>
+        <div class="verdict-stamp" id="v-stamp" hidden aria-hidden="true"><span class="verdict-stamp-txt" data-i18n="stamp_pass">면죄 · 통과</span></div>
       </div>
       <div class="verdict-item" id="v-item"></div>
     </div>
@@ -1352,6 +1577,14 @@
  "ko": {
   "doc_title": "통장심판",
   "tab_main": "심문",
+  "s_title": "통장심판",
+  "s_tag_l": "BANK ACCOUNT<br>JUDGMENT",
+  "s_tag_r": "소비 심판 기록",
+  "s_judge_m": "JUDGE 01 | MALE",
+  "s_judge_f": "JUDGE 02 | FEMALE",
+  "s_start": "심판 시작",
+  "s_ecg_1": "지출 과다",
+  "s_ecg_2": "잔액: 0 KRW",
   "tab_records": "명부",
   "tab_settings": "설정",
   "w_sub": "당신의 결제, 먼저 심판받으십시오.",
@@ -1473,6 +1706,7 @@
   "kakao_card_desc": "{name} · {price} · 심문 {score}점 · 노동 {hours} — {quote}",
   "kakao_card_btn": "나도 내 통장 심판받기",
   "stamp_cap": "저승사자 판정",
+  "stamp_pass": "면죄 · 통과",
   "stamp_saved": "생존 · 구제됨",
   "stamp_flatline": "심정지 선고",
   "stamp_approved": "구매 허가",
@@ -1715,10 +1949,10 @@
    },
    "survive": {
     "tag": "생존 · 구매 허가",
-    "quote": "합리적인 지출입니다. 명부에서 제외하겠습니다.",
+    "quote": "명부 말소. 이번만 살려두겠습니다.",
     "advice": {
-     "male": "판단 근거가 충분합니다. 지출로 기록하되, 손실로는 세지 않겠습니다. 다음 결제도 이 정도로만 하십시오.",
-     "female": "드물게 이성적인 선택이군요. 승인 도장을 찍어 드리겠습니다. 기준을 지킨 지출은 제 장부에도 예쁘게 남습니다."
+     "male": "합리적인 지출입니다. 판단 근거가 충분합니다. 지출로 기록하되, 손실로는 세지 않겠습니다. 다음 결제도 이 정도로만 하십시오.",
+     "female": "합리적인 지출입니다. 드물게 이성적인 선택이군요. 승인 도장을 찍어 드리겠습니다. 기준을 지킨 지출은 제 장부에도 예쁘게 남습니다."
     }
    }
   },
@@ -1741,6 +1975,14 @@
  "en": {
   "doc_title": "BANK JUDGMENT",
   "tab_main": "Trial",
+  "s_title": "Bank Judgment",
+  "s_tag_l": "BANK ACCOUNT<br>JUDGMENT",
+  "s_tag_r": "TRIAL RECORD",
+  "s_judge_m": "JUDGE 01 | MALE",
+  "s_judge_f": "JUDGE 02 | FEMALE",
+  "s_start": "BEGIN JUDGMENT",
+  "s_ecg_1": "OVERSPENDING",
+  "s_ecg_2": "BALANCE: 0 KRW",
   "tab_records": "Ledger",
   "tab_settings": "Settings",
   "w_sub": "Your payment goes on trial first.",
@@ -1864,6 +2106,7 @@
   "kakao_card_desc": "{name} · {price} · score {score} · labor {hours} — {quote}",
   "kakao_card_btn": "Put my account on trial",
   "stamp_cap": "VERDICT",
+  "stamp_pass": "SPARED · APPROVED",
   "stamp_saved": "SURVIVED",
   "stamp_flatline": "FLATLINE",
   "stamp_approved": "APPROVED",
@@ -2106,10 +2349,10 @@
    },
    "survive": {
     "tag": "SURVIVE · PURCHASE APPROVED",
-    "quote": "A rational expense. Struck from the ledger.",
+    "quote": "Struck from the ledger. You survive this time.",
     "advice": {
-     "male": "Your reasoning holds. Logged as an expense, not as a loss. Keep this standard for the next payment too.",
-     "female": "A rare rational choice. Approved. A purchase that meets the standard sits cleanly in my ledger."
+     "male": "A rational expense. Your reasoning holds. Logged as an expense, not as a loss. Keep this standard for the next payment too.",
+     "female": "A rational expense. A rare rational choice. Approved. A purchase that meets the standard sits cleanly in my ledger."
     }
    }
   },
@@ -2470,6 +2713,29 @@
       });
     }, FLAT_VOICE_DELAY);
   }
+  // [빌드 3] 생존 · 구매 허가 진입 시 짧은 정상 심박 2박 (뚜— 뚜—) — 음소거 설정 존중 · BGM 방해 최소
+  function playHeartbeat(){
+    if (!state.sound) return;
+    try {
+      var ac = ensureAudio();
+      if (!ac) return;
+      var t0 = ac.currentTime + 0.02;
+      var thump = function(at, freq, peak, dur){
+        var osc = ac.createOscillator();
+        var g = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq * 1.4, at);
+        osc.frequency.exponentialRampToValueAtTime(freq, at + 0.06);
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(peak, at + 0.02);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
+        osc.connect(g); g.connect(ac.destination);
+        osc.start(at); osc.stop(at + dur + 0.03);
+      };
+      thump(t0, 92, 0.075, 0.16);            // 뚜—
+      thump(t0 + 0.21, 78, 0.062, 0.20);     // 뚜—
+    } catch (e) {}
+  }
   function playScissorSynth(){
     try {
       var ac = ensureAudio();
@@ -2734,7 +3000,7 @@
     var key = state.reaper || 'male';
     var img = REAPER_IMG[key];
     $$('.pick-card').forEach(function(c){
-      c.setAttribute('aria-pressed', c.dataset.reaper === state.reaper ? 'true' : 'false');
+      c.setAttribute('aria-pressed', c.dataset.reaper === key ? 'true' : 'false');
     });
     var hp = $('#hero-portrait'); if (hp){ hp.src = img; hp.alt = reaperName(key); }
     var qp = $('#quiz-portrait'); if (qp){ qp.src = img; qp.alt = reaperName(key); }
@@ -3154,6 +3420,18 @@
     var tag = $('#v-tag');
     tag.textContent = vd.tag;
     tag.className = 'verdict-tag ' + (d.v === 'survive' ? 'survive' : d.v);
+    var stamp = $('#v-stamp');
+    if (stamp){
+      if (d.v === 'survive'){
+        stamp.hidden = false;
+        stamp.classList.remove('slam');
+        void stamp.offsetWidth;
+        stamp.classList.add('slam');
+      } else {
+        stamp.hidden = true;
+        stamp.classList.remove('slam');
+      }
+    }
     $('#v-item').textContent = d.name + ' · ' + money(d.price, d.cur || state.currency);
     $('#v-quote').textContent = vd.quote;
     $('#v-advice').textContent = vd.advice[d.reaper] || '';
@@ -3206,7 +3484,7 @@
       buy.className = 'btn approve';
       save.textContent = t('btn_save');
       save.className = 'btn line';
-      if (!d.surviveVoiced){ d.surviveVoiced = true; playVoice('survive'); }
+      if (!d.surviveVoiced){ d.surviveVoiced = true; playHeartbeat(); playVoice('survive'); }
     } else {
       cd.hidden = false;
       buy.disabled = true;
@@ -3629,8 +3907,8 @@
   }
   function drawStamp(ctx, cx, cy, bigText, capText, kind){
     var isInk = kind === 'ink';
-    var fam = isInk ? 'serif' : 'brush';
-    var weight = isInk ? '800' : '400';
+    var fam = 'brush';
+    var weight = '400';
     var size = 92;
     cardFont(ctx, weight, size, fam);
     while (size > 40 && ctx.measureText(bigText).width > 430){ size -= 4; cardFont(ctx, weight, size, fam); }
@@ -3640,23 +3918,42 @@
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(-7 * Math.PI / 180);
-    ctx.shadowColor = kind === 'flatline' ? 'rgba(225,29,72,0.55)' : (kind === 'hold' ? 'rgba(225,29,72,0.28)' : 'rgba(255,255,255,0.22)');
+    ctx.shadowColor = kind === 'flatline' ? 'rgba(225,29,72,0.55)' : (kind === 'hold' ? 'rgba(225,29,72,0.28)' : 'rgba(148,163,184,0.55)');
     ctx.shadowBlur = 34;
     if (kind === 'flatline') ctx.fillStyle = '#E11D48';
     else if (kind === 'hold') ctx.fillStyle = 'rgba(48,10,20,0.94)';
-    else ctx.fillStyle = '#F5F5F5';
+    else {
+      /* [빌드 3] 빙판 은백색 스틸 광택 도장 (#E2E8F0 ↔ #94A3B8) */
+      var ig = ctx.createLinearGradient(-w / 2, -h / 2, w / 2, h / 2);
+      ig.addColorStop(0, '#F1F5F9');
+      ig.addColorStop(0.28, '#CBD5E1');
+      ig.addColorStop(0.52, '#94A3B8');
+      ig.addColorStop(0.74, '#E2E8F0');
+      ig.addColorStop(1, '#94A3B8');
+      ctx.fillStyle = ig;
+    }
     rrPath(ctx, -w / 2, -h / 2, w, h, 22); ctx.fill();
     ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
-    rrPath(ctx, -w / 2 + 11, -h / 2 + 11, w - 22, h - 22, 15);
-    ctx.lineWidth = 3;
-    ctx.strokeStyle = kind === 'flatline' ? 'rgba(255,255,255,0.72)' : (kind === 'hold' ? '#FF8FA3' : 'rgba(10,10,10,0.78)');
-    ctx.stroke();
+    if (isInk){
+      /* 빙판 은백색 이중 테두리: 바깥 밝은 은 ─ 안쪽 짙은 슬레이트 ─ 안쪽 밝은 은 */
+      rrPath(ctx, -w / 2 + 5, -h / 2 + 5, w - 10, h - 10, 18);
+      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(15,23,42,0.78)'; ctx.stroke();
+      rrPath(ctx, -w / 2 + 11, -h / 2 + 11, w - 22, h - 22, 15);
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(241,245,249,0.85)'; ctx.stroke();
+      rrPath(ctx, -w / 2 + 3, -h / 2 + 3, w - 6, h - 6, 19);
+      ctx.lineWidth = 2.5; ctx.strokeStyle = 'rgba(226,232,240,0.95)'; ctx.stroke();
+    } else {
+      rrPath(ctx, -w / 2 + 11, -h / 2 + 11, w - 22, h - 22, 15);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = kind === 'flatline' ? 'rgba(255,255,255,0.72)' : '#FF8FA3';
+      ctx.stroke();
+    }
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     cardFont(ctx, '700', 26, 'serif');
-    ctx.fillStyle = kind === 'flatline' ? 'rgba(255,255,255,0.92)' : (kind === 'hold' ? '#FFB3C1' : 'rgba(10,10,10,0.72)');
+    ctx.fillStyle = kind === 'flatline' ? 'rgba(255,255,255,0.92)' : (kind === 'hold' ? '#FFB3C1' : 'rgba(15,23,42,0.82)');
     ctx.fillText(capText, 0, -h / 2 + 52);
     cardFont(ctx, weight, size, fam);
-    ctx.fillStyle = kind === 'flatline' ? '#FFFFFF' : (kind === 'hold' ? '#FFE4E9' : '#0A0A0A');
+    ctx.fillStyle = kind === 'flatline' ? '#FFFFFF' : (kind === 'hold' ? '#FFE4E9' : '#0B1220');
     ctx.fillText(bigText, 0, h / 2 - 34);
     ctx.restore();
     ctx.textAlign = 'left';
@@ -3691,9 +3988,33 @@
     };
   }
 
+  /* ---------- 공유 카드용 내장 폰트 로딩 보장 ----------
+     <canvas> 는 CSS 를 쓰지 않고 ctx.font 에 폰트 이름을 직접 지정하므로,
+     그리기 전에 document.fonts.load() 로 세 폰트(한글 글자 포함)를 확실히 내려받는다. */
+  var _cardFontsPromise = null;
+  function ensureCardFonts(){
+    if (!(document.fonts && document.fonts.load)) return Promise.resolve();
+    if (_cardFontsPromise) return _cardFontsPromise;
+    var koSample = '통장심판의 대사와 판결문 0123456789';
+    var jobs = [
+      document.fonts.load("400 40px 'Nanum Brush Script'", '통장심판' + koSample),
+      document.fonts.load("400 40px 'Hahmlet'", koSample),
+      document.fonts.load("600 40px 'Hahmlet'", koSample),
+      document.fonts.load("700 40px 'Hahmlet'", koSample),
+      document.fonts.load("800 40px 'Hahmlet'", koSample),
+      document.fonts.load("500 40px 'JetBrains Mono'", koSample),
+      document.fonts.load("600 40px 'JetBrains Mono'", koSample),
+      document.fonts.load("800 40px 'JetBrains Mono'", koSample)
+    ];
+    _cardFontsPromise = Promise.all(jobs.map(function(p){ return p.catch(function(){ return null; }); }))
+      .then(function(){ return document.fonts.ready; })
+      .catch(function(){ return null; });
+    return _cardFontsPromise;
+  }
+
   /* ---------- 결과 카드 (1080×1350) ---------- */
   async function renderResultCard(data){
-    if (document.fonts && document.fonts.ready){ try { await document.fonts.ready; } catch (e) {} }
+    await ensureCardFonts();
     var emblem = await loadEmblemImage();
     var reaperImg = await loadCardImage(REAPER_IMG[data.reaper] || REAPER_IMG.male);
     var c = document.createElement('canvas'); c.width = CARD_W; c.height = CARD_H;
@@ -3739,7 +4060,8 @@
     ctx.fillStyle = pal.accent; cardFont(ctx, '700', bandPx, 'serif');
     ctx.fillText(data.bandName || '', rx, 492);
 
-    drawStamp(ctx, 716, 600, t(data.stampKey), t('stamp_cap'), pal.kind);
+    var stampTxt = (data.stampKey === 'stamp_approved') ? t('stamp_pass') : t(data.stampKey);
+    drawStamp(ctx, 716, 600, stampTxt, t('stamp_cap'), pal.kind);
 
     /* 품목명 · 금액 */
     ctx.textAlign = 'center';
@@ -3795,7 +4117,7 @@
 
   /* ---------- 월간 리포트 카드 (1080×1350) ---------- */
   async function renderReportCard(st){
-    if (document.fonts && document.fonts.ready){ try { await document.fonts.ready; } catch (e) {} }
+    await ensureCardFonts();
     var emblem = await loadEmblemImage();
     var c = document.createElement('canvas'); c.width = CARD_W; c.height = CARD_H;
     var ctx = c.getContext('2d');
@@ -4596,6 +4918,15 @@
 
     $('#welcome-apple').addEventListener('click', function(){ welcomeAppleStart(); });
     $('#welcome-local-btn').addEventListener('click', function(){ ensureAudio(); welcomeLocalStart(); });
+    var selStart = $('#btn-select-start');
+    if (selStart) selStart.addEventListener('click', function(){
+      ensureAudio();
+      var g = state.reaper || 'male';
+      state.reaper = g;
+      lsSet(LS.reaper, g);
+      applyReaperPortraits();
+      showView('main');
+    });
     $('#btn-start').addEventListener('click', startInterrogation);
     $('#quiz-back').addEventListener('click', quizBack);
     $('#btn-save').addEventListener('click', onSaveAction);
