@@ -18,6 +18,8 @@ name: iOS Build & Upload
 #   · privacy.html · support.html · icon-512.png · apple-touch-icon.png
 # · ios-wrapper/ : package.json, capacitor.config.json, bankjudgment-native.js, cloud/, scripts/, assets/, www/, ios/App(Xcode 프로젝트) …
 #   (ios/App 은 저장소에 준비되어 있고, `npx cap sync ios` 가 www/ 와 플러그인 연결을 갱신한다 · package-lock.json 이 없어 `npm install` 사용)
+# · 공유 카드(결과·월간 리포트 PNG): @capacitor/filesystem(CACHE 저장) + @capacitor/share(iOS 공유 시트) 로
+#   카카오톡·인스타그램·스레드·'사진에 저장' 에 바로 넘긴다 → Info.plist 에 NSPhotoLibraryAddUsageDescription 필수.
 # · Firebase 웹 설정(ios-wrapper/cloud/bankjudgment-cloud.src.js)이 placeholder(REPLACE_…)면 클라우드 백업은 비활성 상태로
 #   앱은 로컬 전용으로 정상 동작한다 — 빌드는 그대로 성공한다.
 # · CODE_SIGNING_ALLOWED=NO 아카이브는 ProcessProductPackaging 이 돌지 않아 App.entitlements(Sign in with Apple)가
@@ -107,6 +109,11 @@ jobs:
           grep -q 'bankjudgment-native.js' www/index.html || { echo "::error::index.html 에 native 브리지 태그가 없습니다"; exit 1; }
           grep -q 'bankjudgment-cloud.js' www/index.html || { echo "::error::index.html 에 cloud 모듈 태그가 없습니다"; exit 1; }
           grep -q 'com.apple.developer.applesignin' ios/App/App/App.entitlements || { echo "::error::App.entitlements 에 applesignin 이 없습니다"; exit 1; }
+          grep -q 'NSPhotoLibraryAddUsageDescription' ios/App/App/Info.plist || { echo "::error::Info.plist 에 NSPhotoLibraryAddUsageDescription(공유 카드 사진 저장)이 없습니다"; exit 1; }
+          grep -q 'CapacitorFilesystem' ios/App/CapApp-SPM/Package.swift || { echo "::error::@capacitor/filesystem 이 Package.swift 에 연결되지 않았습니다"; exit 1; }
+          grep -q 'CapacitorShare' ios/App/CapApp-SPM/Package.swift || { echo "::error::@capacitor/share 가 Package.swift 에 연결되지 않았습니다"; exit 1; }
+          test -s node_modules/@capacitor/filesystem/package.json || { echo "::error::@capacitor/filesystem 가 설치되지 않았습니다 (npm install)"; exit 1; }
+          test -s node_modules/@capacitor/share/package.json || { echo "::error::@capacitor/share 가 설치되지 않았습니다 (npm install)"; exit 1; }
           grep -q 'BANKJUDGMENT_PATCHED' node_modules/@capacitor-community/apple-sign-in/ios/Sources/SignInWithApple/Plugin.swift || { echo "::error::apple-sign-in Swift 하드닝(오류 1000 보존)이 적용되지 않았습니다"; exit 1; }
           grep -q 'PRODUCT_BUNDLE_IDENTIFIER = com.anna.bankjudgment;' ios/App/App.xcodeproj/project.pbxproj || { echo "::error::번들 ID 불일치"; exit 1; }
           echo "✓ www 번들 · entitlements · Swift 하드닝 · 번들 ID 확인 완료"
