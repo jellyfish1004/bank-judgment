@@ -1,0 +1,2169 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0A">
+<meta name="color-scheme" content="dark">
+<title>통장심판</title>
+<style>
+  :root{
+    --bg:#0A0A0A;
+    --card:#141414;
+    --line:#262626;
+    --ink:#F5F5F5;
+    --mute:#8A8A8A;
+    --crimson:#E11D48;
+    --crimson-bright:#FF5C7A;
+    --crimson-soft:#FDA4AF;
+    --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', 'Noto Sans CJK KR', sans-serif;
+    --mono:'JetBrains Mono', 'Pretendard', 'Noto Sans Mono CJK KR', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+    --serif:'Hahmlet', 'Nanum Myeongjo', 'AppleMyungjo', 'Noto Serif KR', serif;
+    --brush:'Nanum Brush Script', 'Hahmlet', 'Nanum Myeongjo', serif;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  *{ box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body{ margin:0; padding:0; background: var(--bg); }
+  html{ -webkit-text-size-adjust: 100%; }
+  body{
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(120% 46% at 50% -8%, rgba(225,29,72,.10), rgba(225,29,72,0) 62%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  [hidden]{ display: none !important; }
+  button{ font-family: inherit; color: inherit; }
+  button:focus-visible, input:focus-visible{ outline: 2px solid var(--crimson-bright); outline-offset: 2px; }
+  .num{ font-family: var(--mono); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .card{ background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+
+  #app{ width:100%; max-width: 520px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---------- views ---------- */
+  .view{ display: none; padding-top: calc(var(--safe-top) + 18px); padding-bottom: calc(var(--safe-bottom) + 28px); }
+  .view.active{ display: block; animation: viewIn .26s ease both; }
+  body.has-tabs .view.active{ padding-bottom: calc(var(--safe-bottom) + 98px); }
+  @keyframes viewIn{ from{ opacity:0; transform: translateY(6px); } to{ opacity:1; transform:none; } }
+  #view-select.active{ display:flex; flex-direction:column; justify-content:center; min-height: 100vh; min-height: 100dvh; }
+  #view-outcome.active{ display:flex; flex-direction:column; justify-content:center; min-height: 100vh; min-height: 100dvh; }
+
+  /* ---------- shared bits ---------- */
+  .brand{ display:inline-flex; align-items:center; gap:9px; }
+  .brand svg{ width:22px; height:22px; color: var(--crimson); flex: none; }
+  .brand span{ font-family: var(--brush); font-size: 27px; font-weight: 400; letter-spacing: 0; line-height: 1; padding-bottom: 2px; }
+  .page-head{ margin-bottom: 18px; }
+  .page-head h1{ margin:0; font-family: var(--brush); font-size: 46px; font-weight: 400; letter-spacing: 0; line-height: 1.12; }
+  .page-head p{ margin: 4px 0 0; font-family: var(--serif); font-size: 14px; font-weight: 500; line-height: 1.55; color: var(--mute); }
+
+  .btn{
+    width:100%; min-height: 54px; padding: 0 18px;
+    border-radius: 14px; border: 1px solid transparent;
+    font-family: var(--serif); font-size: 16.5px; font-weight: 700; letter-spacing: 0.005em;
+    cursor: pointer;
+    transition: transform .12s ease, background .16s ease, border-color .16s ease, color .16s ease;
+  }
+  .btn:active:not(:disabled){ transform: scale(.98); }
+  .btn.primary{ background: var(--crimson); color:#fff; box-shadow: 0 8px 26px rgba(225,29,72,.26); }
+  .btn.primary:active{ background:#C4163C; }
+  .btn.line{ background: transparent; border-color: var(--line); color: var(--ink); }
+  .btn.approve{ background: var(--ink); color:#0A0A0A; }
+  .btn.ghost-danger{ background:#121212; border-color:#3a1a24; color:#FF7A92; }
+  .btn.ghost-danger:disabled{ color:#B58390; border-color:#33202a; background:#0F0F0F; cursor: default; }
+  .btn.ghost-danger.ready{ border-color: var(--crimson); color:#FF7A92; box-shadow: 0 0 0 3px rgba(225,29,72,.14); }
+  .btn.danger-line{ background: transparent; border-color:#4a1a26; color:#FF6B84; }
+  .btn.danger-line.armed{ background: rgba(225,29,72,.16); border-color: var(--crimson); color:#fff; }
+
+  /* ---------- select view ---------- */
+  .select-hero{ text-align:center; margin-bottom: 18px; }
+  .select-mark{ width: 46px; height: 46px; margin: 0 auto 10px; color: var(--crimson); filter: drop-shadow(0 0 14px rgba(225,29,72,.45)); }
+  .select-mark svg{ width:100%; height:100%; display:block; }
+  .select-title{ margin:0; font-family: var(--brush); font-size: 62px; font-weight: 400; letter-spacing: 0; line-height:1.08; text-shadow: 0 2px 22px rgba(225,29,72,.22); }
+  .select-title .title-mark{ color: var(--crimson); }
+  .select-sub{ margin: 6px 0 0; font-family: var(--serif); font-size: 15px; font-weight: 500; color: var(--mute); letter-spacing: 0.01em; }
+  .select-quote{ display:flex; gap: 12px; align-items: flex-start; padding: 16px 18px; margin-bottom: 20px; }
+  .select-quote .qmark{ font-family: var(--serif); font-size: 42px; font-weight: 800; line-height:.72; color: var(--crimson); flex:none; }
+  .select-quote p{ margin:0; font-family: var(--serif); font-size: 18px; font-weight: 600; line-height: 1.62; color:#EDEDED; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  .select-label{ font-family: var(--serif); font-size: 14px; font-weight: 700; color:#BDBDBD; letter-spacing: 0.02em; margin-bottom: 10px; display:flex; align-items:center; gap:8px; }
+  .select-label::after{ content:""; flex:1; height:1px; background: var(--line); }
+
+  .pick-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pick-card{
+    position: relative; display:flex; flex-direction:column; text-align:left;
+    padding: 0 0 13px; background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+    overflow: hidden; cursor: pointer; min-height: 44px;
+    transition: border-color .2s ease, transform .15s ease, box-shadow .2s ease;
+  }
+  .pick-card:active{ transform: scale(.98); }
+  .pick-img{ aspect-ratio: 3 / 4; overflow: hidden; background:#050505; }
+  .pick-img img{ width:100%; height:100%; object-fit: cover; object-position: 50% 30%; display:block; }
+  .pick-info{ padding: 11px 14px 0; display:flex; align-items:center; justify-content: space-between; gap: 6px; }
+  .pick-name{ font-family: var(--serif); font-size: 15.5px; font-weight: 700; letter-spacing: 0; }
+  .pick-check{ font-family: var(--serif); font-size: 11.5px; font-weight: 700; color: #FF7A92; opacity: 0; transition: opacity .18s; flex: none; }
+  .pick-desc{ padding: 4px 14px 0; font-family: var(--serif); font-size: 12.5px; font-weight: 400; color: var(--mute); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .pick-card[aria-pressed="true"]{ border-color: var(--crimson); box-shadow: 0 0 0 1px var(--crimson), 0 12px 34px rgba(225,29,72,.2); }
+  .pick-card[aria-pressed="true"] .pick-check{ opacity: 1; }
+  .pick-card.chosen{ border-color: var(--crimson-bright); box-shadow: 0 0 0 2px var(--crimson), 0 0 46px rgba(225,29,72,.5); }
+  .select-foot{ margin: 16px 0 0; text-align:center; font-family: var(--serif); font-weight: 400; font-size: 12.5px; color:#6F6F6F; }
+
+  /* ---------- main view ---------- */
+  .topbar{ display:flex; align-items:center; justify-content: space-between; gap: 8px; margin-bottom: 16px; }
+  .topbar-tag{ font-family: var(--serif); font-size: 12.5px; font-weight: 600; color: var(--mute); letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .topbar-right{ display:flex; align-items:center; gap: 8px; min-width: 0; flex: none; }
+  .topbar-right .topbar-tag{ flex: 0 1 auto; }
+  .mute-btn{ background: #121212; color: var(--ink); }
+  .mute-btn .ico-mute{ display:none; }
+  .mute-btn.muted .ico-sound{ display:none; }
+  .mute-btn.muted .ico-mute{ display:block; color:#8A8A8A; }
+  .mute-btn.muted{ border-color:#333; }
+  .mute-btn:active{ background:#1D1D1D; }
+
+  .hero{ padding: 16px; }
+  .hero-main{ display:flex; gap: 14px; align-items: stretch; }
+  .portrait{ width: 92px; height: 118px; flex: 0 0 92px; border-radius: 14px; overflow:hidden; border:1px solid var(--line); background:#050505; }
+  .portrait img{ width:100%; height:100%; object-fit: cover; object-position: 50% 14%; display:block; }
+  .vital{ flex:1; min-width:0; display:flex; flex-direction:column; justify-content: space-between; }
+  .hero-ecg{ height: 44px; width: 100%; margin-bottom: 2px; }
+  .saved-label{ font-family: var(--serif); font-size: 12.5px; font-weight: 700; color: var(--mute); letter-spacing: .02em; }
+  .saved-val{ display:flex; align-items: baseline; gap: 5px; margin-top: 1px; }
+  .saved-val .num{ font-size: 34px; font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; }
+  .saved-val .unit{ font-family: var(--serif); font-size: 14px; font-weight: 600; color: #BDBDBD; }
+  .hero-foot{ display:flex; align-items:center; gap: 8px; margin-top: 13px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; }
+  .lost-label{ font-family: var(--serif); color: var(--mute); font-weight: 600; }
+  .lost-val{ font-weight: 600; color: #8F8F8F; }
+  .lost-val.has-loss{ color: #FF6B84; }
+  .hero-reaper{ margin-left:auto; font-family: var(--serif); color: var(--mute); font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .hero-quote{ margin: 12px 0 0; font-family: var(--serif); font-size: 14px; font-weight: 500; line-height: 1.65; color: #B8B8B8; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .ecg-svg{ display:block; width:100%; height:100%; overflow: hidden; }
+  .ecg-svg.alive path{ fill:none; stroke: var(--crimson); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .ecg-svg.alive{ filter: drop-shadow(0 0 5px rgba(225,29,72,.75)); }
+  .ecg-move{ animation: ecgScroll 2.7s linear infinite; }
+  .ecg-svg.fast .ecg-move{ animation-duration: 1.15s; }
+  .ecg-svg.calm .ecg-move{ animation-duration: 3.3s; }
+  @keyframes ecgScroll{ from{ transform: translateX(0); } to{ transform: translateX(-320px); } }
+  .ecg-svg.flat line{ stroke: var(--crimson); stroke-width: 2.4; }
+  .ecg-svg.flat{ filter: drop-shadow(0 0 6px rgba(225,29,72,.7)); }
+  .flat-dot{ fill:#FFB3C1; animation: dotTravel 2.4s linear infinite; }
+  @keyframes dotTravel{ from{ transform: translateX(0); } to{ transform: translateX(320px); } }
+
+  .form-card{ padding: 18px 16px 16px; margin-top: 14px; }
+  .form-head{ display:flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .form-head h2{ margin:0; font-family: var(--brush); font-size: 30px; font-weight: 400; letter-spacing: 0; line-height: 1.1; }
+  .form-head span{ font-family: var(--mono); font-size: 12px; color: var(--mute); font-weight: 600; }
+  .field{ display:block; margin-bottom: 15px; }
+  .field-label{ display:flex; align-items: center; justify-content: space-between; font-family: var(--serif); font-size: 13.5px; font-weight: 700; color:#C6C6C6; margin-bottom: 7px; letter-spacing: .02em; }
+  .field-label .opt{ font-family: var(--serif); font-size: 11.5px; font-weight: 500; color:#7C7C7C; }
+  .field input{
+    width:100%; min-height: 50px; padding: 12px 14px;
+    background:#0E0E0E; border: 1px solid var(--line); border-radius: 12px;
+    color: var(--ink); font-family: var(--serif); font-size: 16px; font-weight: 500;
+    caret-color: var(--crimson-bright); transition: border-color .16s, box-shadow .16s;
+  }
+  .field input::placeholder{ color:#757575; font-weight: 500; }
+  .field input:focus{ outline:none; border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(225,29,72,.18); }
+  .field input.invalid{ border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(225,29,72,.2); }
+  .amount-input{ position: relative; }
+  .amount-input input{ font-family: var(--mono); font-size: 20px; font-weight: 600; padding-right: 40px; letter-spacing: -0.02em; }
+  .amount-input.sm input{ font-size: 17px; }
+  .amount-input .suffix{ position:absolute; right: 14px; top:50%; transform: translateY(-50%); font-size: 14px; color: var(--mute); font-weight: 600; pointer-events:none; }
+  .chips{ display:flex; gap: 8px; margin-top: 9px; }
+  .chip{
+    flex:1; min-height: 44px; border-radius: 11px; border: 1px solid var(--line); background:#181818;
+    color:#DADADA; font-family: var(--mono); font-size: 13px; font-weight: 600; cursor: pointer;
+    transition: background .14s, border-color .14s, transform .1s;
+  }
+  .chip:active{ transform: scale(.96); background: rgba(225,29,72,.16); border-color: var(--crimson); }
+  .field-hint{ margin-top: 7px; font-family: var(--serif); font-size: 12px; font-weight: 400; color:#777; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+  .form-error{ margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: rgba(225,29,72,.12); border: 1px solid rgba(225,29,72,.4); color:#FFB3C1; font-family: var(--serif); font-size: 13px; font-weight: 600; }
+
+  /* ---------- quiz view ---------- */
+  .quiz-top{ display:flex; align-items:center; gap: 10px; margin-bottom: 12px; }
+  .icon-btn{
+    width: 44px; height: 44px; flex: none; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--card); display:flex; align-items:center; justify-content:center; cursor:pointer; color: var(--ink);
+  }
+  .icon-btn svg{ width: 20px; height: 20px; }
+  .icon-btn:active{ background:#1D1D1D; }
+  .quiz-step{ font-family: var(--mono); font-size: 16px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+  .quiz-step-total{ color: var(--mute); font-weight: 500; }
+  .quiz-tag{ margin-left:auto; font-family: var(--serif); font-size: 12.5px; font-weight: 500; color: var(--mute); max-width: 56%; white-space: nowrap; overflow:hidden; text-overflow: ellipsis; text-align:right; }
+  .quiz-progress{ height: 3px; border-radius: 99px; background:#1E1E1E; overflow:hidden; margin-bottom: 18px; }
+  .quiz-progress-fill{ height:100%; width: 20%; border-radius: 99px; background: var(--crimson); box-shadow: 0 0 10px rgba(225,29,72,.7); transition: width .35s cubic-bezier(.2,.8,.2,1); }
+
+  .quiz-card{ padding: 20px 16px 16px; transition: opacity .22s ease, transform .22s ease; }
+  .quiz-card.enter{ animation: qIn .28s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes qIn{ from{ opacity:0; transform: translateX(14px); } to{ opacity:1; transform:none; } }
+  .q-meta{ display:flex; align-items:center; justify-content: space-between; }
+  .q-cat{ font-family: var(--serif); font-size: 13.5px; font-weight: 700; color: var(--crimson-soft); letter-spacing: .05em; }
+  .q-max{ font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--mute); }
+  .q-text{ margin: 14px 0 20px; font-family: var(--serif); font-size: 22px; font-weight: 700; line-height: 1.5; letter-spacing: -0.005em; min-height: 3em; word-break: keep-all; overflow-wrap: anywhere; }
+  .q-options{ display:flex; flex-direction: column; gap: 10px; }
+  .q-opt{
+    display:flex; align-items:center; justify-content: space-between; gap: 12px;
+    width:100%; min-height: 58px; padding: 10px 16px;
+    background:#1B1B1B; border: 1px solid #2B2B2B; border-radius: 14px;
+    color: var(--ink); font-family: var(--serif); font-size: 16.5px; font-weight: 600; text-align:left; cursor:pointer;
+    transition: background .15s, border-color .15s, transform .1s, opacity .2s;
+  }
+  .q-opt .q-opt-score{ font-family: var(--mono); font-size: 13.5px; font-weight: 600; color: var(--mute); flex:none; }
+  .q-opt:active:not(:disabled){ transform: scale(.985); background:#242424; }
+  .q-opt:disabled{ cursor: default; }
+  .q-opt:disabled:not(.picked){ opacity: .38; }
+  .q-opt.picked{ border-color: var(--crimson); background: rgba(225,29,72,.18); }
+  .q-opt.picked .q-opt-score{ color: var(--crimson-soft); }
+
+  .reaper-line{ display:flex; align-items: flex-start; gap: 10px; margin-top: 16px; }
+  .reaper-line .portrait{ width: 48px; height: 60px; flex: 0 0 48px; border-radius: 11px; }
+  .reaper-line .portrait img{ object-position: 50% 12%; }
+  .bubble{
+    position: relative; flex: 1; min-width: 0; min-height: 60px;
+    display:flex; align-items:center;
+    padding: 11px 14px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 4px 14px 14px 14px; font-family: var(--serif); font-size: 14.5px; font-weight: 500; line-height: 1.55; color:#E6E6E6;
+    letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .bubble.pop{ animation: bubblePop .3s cubic-bezier(.2,1,.3,1) both; }
+  @keyframes bubblePop{ from{ opacity:0; transform: translateY(6px) scale(.98); } to{ opacity:1; transform:none; } }
+
+  /* ---------- verdict view ---------- */
+  .verdict-head{ margin-bottom: 14px; }
+  .verdict-tag{ display:inline-flex; align-items:center; min-height: 36px; padding: 4px 15px 5px; border-radius: 9px; font-family: var(--brush); font-size: 23px; font-weight: 400; line-height: 1; letter-spacing: .01em; }
+  .verdict-tag.cut{ background: var(--crimson); color:#fff; box-shadow: 0 6px 22px rgba(225,29,72,.32); }
+  .verdict-tag.hold{ background: rgba(225,29,72,.12); border: 1px solid var(--crimson); color: var(--crimson-soft); }
+  .verdict-tag.survive{ background: var(--ink); color:#0A0A0A; }
+  .verdict-score-row{ display:flex; align-items: flex-end; gap: 8px; margin-top: 8px; }
+  .verdict-score{ font-family: var(--mono); font-size: 72px; font-weight: 700; line-height: .95; letter-spacing: -0.05em; color: var(--ink); }
+  body[data-verdict="cut"] .verdict-score{ color: var(--crimson-bright); text-shadow: 0 0 30px rgba(225,29,72,.35); }
+  body[data-verdict="hold"] .verdict-score{ color: var(--crimson-soft); }
+  .verdict-score-max{ display:flex; flex-direction: column; gap: 3px; padding-bottom: 6px; font-family: var(--mono); font-size: 14px; color: var(--mute); font-weight: 500; }
+  .verdict-score-cap{ font-family: var(--serif); font-size: 12px; color:#787878; font-weight: 600; }
+  .verdict-item{ margin-top: 10px; font-family: var(--serif); font-size: 15px; font-weight: 600; color:#D2D2D2; letter-spacing: 0; }
+
+  .verdict-quote{ padding: 15px 15px; margin-bottom: 11px; }
+  .vq-head{ display:flex; gap: 12px; align-items: flex-start; }
+  .portrait.sm{ width: 52px; height: 64px; flex: 0 0 52px; border-radius: 10px; }
+  .portrait.sm img{ object-position: 50% 12%; }
+  .vq-quote{ margin:0; font-family: var(--serif); font-size: 18px; font-weight: 700; line-height: 1.55; letter-spacing: -0.005em; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .vq-advice{ margin: 8px 0 0; font-family: var(--serif); font-size: 14.5px; font-weight: 400; line-height: 1.75; color:#A6A6A6; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+
+  .labor{ display:flex; flex-direction: column; gap: 4px; padding: 13px 15px; margin-bottom: 11px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+  .labor-label{ font-family: var(--serif); font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--mute); }
+  .labor-line{ margin:0; font-family: var(--serif); font-size: 16px; font-weight: 500; color:#D6D6D6; line-height: 1.6; letter-spacing: 0; }
+  .labor-line strong{ color: var(--ink); font-weight: 800; }
+  .labor-line .num{ font-size: 18px; font-weight: 700; color: var(--crimson-soft); }
+
+  .breakdown{ padding: 15px 15px 14px; margin-top: 14px; margin-bottom: 4px; }
+  .card-title{ font-family: var(--serif); font-size: 13px; font-weight: 700; color: var(--mute); margin-bottom: 11px; letter-spacing: .05em; }
+  .bd-row{ margin-bottom: 10px; }
+  .bd-row:last-child{ margin-bottom: 0; }
+  .bd-head{ display:flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+  .bd-name{ font-family: var(--serif); font-size: 14px; font-weight: 600; color:#D0D0D0; }
+  .bd-val{ font-size: 13px; font-weight: 600; color: var(--ink); }
+  .bd-max{ color:#6E6E6E; font-weight: 500; }
+  .bd-bar{ height: 5px; border-radius: 99px; background:#1F1F1F; overflow:hidden; }
+  .bd-fill{ height:100%; width:0; border-radius: 99px; background: var(--crimson); transition: width .75s cubic-bezier(.2,.8,.2,1); }
+  .bd-fill.zero{ background:#3A3A3A; }
+
+  .verdict-actions{ display:flex; flex-direction: column; gap: 10px; }
+  .cooldown{ padding: 12px 14px; background:#111; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 2px; }
+  .cooldown-head{ display:flex; justify-content: space-between; align-items: center; font-family: var(--serif); font-size: 13.5px; font-weight: 700; color:#FF8FA3; }
+  .cooldown-head .num{ font-size: 15px; }
+  .cooldown-bar{ height: 4px; border-radius: 99px; background:#241017; overflow:hidden; margin: 9px 0 8px; }
+  .cooldown-fill{ height:100%; width:100%; border-radius: 99px; background: linear-gradient(90deg, #7F1029, var(--crimson)); }
+  .cooldown-note{ margin:0; font-family: var(--serif); font-size: 12.5px; font-weight: 400; color: var(--mute); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+  .cooldown.done .cooldown-head{ color: var(--ink); }
+
+  /* ---------- outcome view ---------- */
+  .outcome-card{ padding: 20px 18px 16px; text-align:center; }
+  .outcome-ecg{ height: 78px; margin-bottom: 12px; }
+  .outcome-label{ display:inline-flex; align-items:center; min-height: 32px; padding: 2px 15px 3px; border-radius: 8px; font-family: var(--brush); font-size: 22px; font-weight: 400; line-height: 1; letter-spacing: .02em; }
+  .outcome-amount{ margin-top: 12px; font-size: 40px; font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; }
+  .outcome-title{ margin: 12px 0 0; font-family: var(--brush); font-size: 42px; font-weight: 400; line-height: 1.18; letter-spacing: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  .outcome-msg{ margin: 8px 0 0; font-family: var(--serif); font-size: 15px; font-weight: 500; color:#B5B5B5; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere; }
+  .outcome-foot{ margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--line); display:flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: var(--mute); }
+  .outcome-item{ font-family: var(--serif); color:#CFCFCF; font-weight: 600; }
+  .outcome-sub{ font-family: var(--mono); font-size: 11.5px; }
+  .outcome-actions{ display:flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+  #outcome-card[data-kind="saved"] .outcome-label{ background: var(--ink); color:#0A0A0A; }
+  #outcome-card[data-kind="saved"] .outcome-title{ color: var(--ink); }
+  #outcome-card[data-kind="flatline"]{ border-color:#3D1420; box-shadow: 0 0 60px rgba(225,29,72,.14) inset; }
+  #outcome-card[data-kind="flatline"] .outcome-label{ background: var(--crimson); color:#fff; }
+  #outcome-card[data-kind="flatline"] .outcome-amount{ color: var(--crimson-bright); text-shadow: 0 0 26px rgba(225,29,72,.45); }
+  #outcome-card[data-kind="flatline"] .outcome-title{ color:#FFE4E9; }
+  #outcome-card[data-kind="approved"] .outcome-label{ background: transparent; border: 1px solid var(--mute); color: var(--ink); }
+  #outcome-card[data-kind="approved"] .outcome-amount{ color:#DADADA; }
+
+  /* ---------- records view ---------- */
+  .sum-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .sum-card{ padding: 14px 14px 13px; min-width: 0; }
+  .sum-label{ font-family: var(--serif); font-size: 12.5px; font-weight: 700; letter-spacing: .03em; color: var(--mute); }
+  .sum-val{ margin-top: 5px; font-size: 21px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; white-space: nowrap; }
+  .sum-card.saved .sum-val{ color: var(--ink); }
+  .sum-card.lost{ border-color:#33121c; }
+  .sum-card.lost .sum-val{ color: var(--crimson-bright); }
+  .rate-card{ padding: 14px 15px 13px; margin-bottom: 20px; }
+  .rate-head{ display:flex; align-items: baseline; justify-content: space-between; font-family: var(--serif); font-size: 13.5px; font-weight: 700; color:#CFCFCF; }
+  .rate-val{ font-size: 19px; font-weight: 700; color: var(--ink); }
+  .rate-bar{ height: 6px; border-radius: 99px; background:#1F1F1F; overflow:hidden; margin: 9px 0 8px; }
+  .rate-fill{ height:100%; width:0; border-radius: 99px; background: linear-gradient(90deg, #8C1230, var(--crimson)); transition: width .6s cubic-bezier(.2,.8,.2,1); }
+  .rate-note{ margin:0; font-family: var(--serif); font-size: 12px; font-weight: 400; color:#7C7C7C; }
+
+  .list-head{ display:flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
+  .list-head h2{ margin:0; font-family: var(--brush); font-size: 32px; font-weight: 400; letter-spacing: 0; line-height: 1.1; }
+  .list-head span{ font-family: var(--mono); font-size: 12.5px; color: var(--mute); }
+  .empty{ padding: 34px 16px; text-align:center; border: 1px dashed var(--line); border-radius: 16px; }
+  .empty p{ margin:0; font-family: var(--serif); font-size: 14px; font-weight: 400; color: var(--mute); line-height: 1.75; }
+  .empty p:first-child{ font-family: var(--brush); color:#CFCFCF; font-weight: 400; font-size: 30px; line-height: 1.2; margin-bottom: 6px; }
+
+  .rec-list{ display:flex; flex-direction: column; gap: 10px; }
+  .rec{ padding: 13px 14px 12px; background: var(--card); border:1px solid var(--line); border-radius: 16px; }
+  .rec-top{ display:flex; align-items:center; justify-content: space-between; }
+  .badge{ display:inline-flex; align-items:center; height: 26px; padding: 0 10px; border-radius: 7px; font-family: var(--serif); font-size: 11.5px; font-weight: 800; letter-spacing: .06em; }
+  .badge.b-cut{ background: var(--crimson); color:#fff; font-family: var(--brush); font-size: 17px; font-weight: 400; letter-spacing: .04em; padding-bottom: 2px; }
+  .badge.b-hold{ border: 1px solid var(--crimson); color: var(--crimson-soft); background: rgba(225,29,72,.08); }
+  .badge.b-ok{ background: var(--ink); color:#0A0A0A; }
+  .badge.b-surv{ border: 1px solid var(--ink); color: var(--ink); }
+  .badge.b-flat{ background:#2A0B14; border: 1px solid var(--crimson); color:#FF7A92; }
+  .rec-date{ font-size: 11.5px; color: var(--mute); }
+  .rec-name{ margin-top: 9px; font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: 0; word-break: break-word; }
+  .rec-reason{ margin-top: 4px; font-family: var(--serif); font-size: 13px; font-weight: 400; color:#9A9A9A; line-height: 1.6; word-break: break-word; }
+  .rec-meta{ margin-top: 4px; font-family: var(--mono); font-size: 11.5px; color:#707070; }
+  .rec-bot{ display:flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid #1E1E1E; }
+  .rec-amount{ font-size: 19px; font-weight: 700; letter-spacing: -0.03em; }
+  .rec-amount.saved{ color: var(--ink); }
+  .rec-amount.lost{ color: var(--crimson-bright); }
+  .rec-amount.approved{ color:#A8A8A8; }
+  .rec-del{ min-height: 44px; padding: 0 12px; margin: -8px -4px -8px 0; background: transparent; border: 0; border-radius: 10px; font-family: var(--serif); font-size: 13px; font-weight: 600; color:#8A8A8A; cursor: pointer; }
+  .rec-del.armed{ color:#FF8FA3; background: rgba(225,29,72,.12); }
+
+  /* ---------- settings view ---------- */
+  .set-card{ padding: 16px 15px 15px; margin-bottom: 12px; }
+  .pick-grid.small{ gap: 10px; }
+  .pick-card.mini{ border-radius: 15px; padding-bottom: 0; }
+  .pick-card.mini .pick-img{ aspect-ratio: 16 / 10; }
+  .pick-card.mini .pick-img img{ object-position: 50% 24%; }
+  .pick-card.mini .pick-info{ padding: 9px 12px 11px; }
+  .pick-card.mini .pick-name{ font-size: 13.5px; }
+  .set-row{ display:flex; align-items:center; justify-content: space-between; gap: 14px; }
+  .set-name{ font-family: var(--serif); font-size: 16px; font-weight: 700; }
+  .set-desc{ margin: 3px 0 0; font-family: var(--serif); font-size: 13px; font-weight: 400; color: var(--mute); line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+  .switch{
+    position: relative; width: 56px; height: 44px; flex: none; border: 0; background: transparent; cursor:pointer; padding: 0;
+  }
+  .switch::before{ content:""; position:absolute; left:0; right:0; top:6px; height: 32px; border-radius: 99px; border: 1px solid var(--line); background:#1B1B1B; transition: background .18s, border-color .18s; }
+  .switch span{ position:absolute; top: 10px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background:#8A8A8A; transition: transform .2s cubic-bezier(.2,1,.3,1), background .18s; }
+  .switch.on::before{ background: rgba(225,29,72,.22); border-color: var(--crimson); }
+  .switch.on span{ transform: translateX(24px); background: var(--crimson-bright); box-shadow: 0 0 12px rgba(225,29,72,.6); }
+  .set-card .set-desc + .btn{ margin-top: 12px; }
+  .set-card .btn{ min-height: 48px; font-size: 14.5px; }
+  .about{ margin-top: 26px; text-align:center; font-family: var(--serif); font-weight: 400; color:#777; font-size: 13px; line-height: 1.65; }
+  .about-brand{ display:inline-flex; align-items:center; gap: 7px; color:#BDBDBD; font-family: var(--brush); font-weight: 400; font-size: 25px; line-height: 1; letter-spacing: 0; }
+  .about-brand svg{ width: 17px; height: 17px; color: var(--crimson); }
+  .about p{ margin: 5px 0 0; }
+  .about-ver{ font-size: 11px; color:#666; }
+
+  /* ---------- wage calculator ---------- */
+  .wage-toggle{
+    display:inline-flex; align-items:center; justify-content:center; gap: 6px;
+    min-height: 44px; padding: 0 12px; flex: none;
+    border-radius: 11px; border: 1px solid #3d1a25; background: #161012;
+    color: #FF8FA3; font-family: var(--serif); font-size: 13px; font-weight: 700; letter-spacing: .01em;
+    cursor: pointer; white-space: nowrap;
+    transition: background .16s, border-color .16s, color .16s, transform .1s;
+  }
+  .wage-toggle::after{
+    content:""; width: 6px; height: 6px; flex: none;
+    border-right: 1.8px solid currentColor; border-bottom: 1.8px solid currentColor;
+    transform: translateY(-2px) rotate(45deg); transition: transform .18s;
+  }
+  .wage-toggle:active{ transform: scale(.97); }
+  .wage-toggle[aria-expanded="true"]{ background: rgba(225,29,72,.18); border-color: var(--crimson); color:#fff; }
+  .wage-toggle[aria-expanded="true"]::after{ transform: translateY(2px) rotate(-135deg); }
+  .field-label > label{ cursor: pointer; }
+
+  .wage-calc{
+    margin-top: 12px; padding: 13px 13px 14px;
+    background: #0E0E0E; border: 1px solid #2E2E2E; border-radius: 14px;
+    animation: wcIn .22s ease both;
+  }
+  @keyframes wcIn{ from{ opacity:0; transform: translateY(-4px); } to{ opacity:1; transform:none; } }
+  .wc-head{ display:flex; align-items:center; justify-content: space-between; gap: 10px; }
+  .wc-title{ font-family: var(--serif); font-size: 13.5px; font-weight: 700; color:#E0E0E0; letter-spacing: .02em; }
+  .wc-badge{ font-family: var(--serif); font-size: 11.5px; font-weight: 600; color: var(--crimson-soft); letter-spacing: .02em; white-space: nowrap; }
+  .wc-field{ display:block; margin-top: 11px; }
+  .wc-label{ display:block; font-family: var(--serif); font-size: 12.5px; font-weight: 700; color:#BDBDBD; margin-bottom: 5px; letter-spacing: .02em; }
+  .wage-calc .amount-input input{
+    width:100%; min-height: 48px; padding: 10px 42px 10px 13px;
+    background:#151515; border: 1px solid var(--line); border-radius: 11px;
+    color: var(--ink); font-family: var(--mono); font-size: 17px; font-weight: 600;
+    letter-spacing: -0.02em; caret-color: var(--crimson-bright);
+    transition: border-color .16s, box-shadow .16s;
+  }
+  .wage-calc .amount-input input::placeholder{ color:#6F6F6F; font-family: var(--serif); font-size: 15px; font-weight: 500; }
+  .wage-calc .amount-input input:focus{ outline:none; border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(225,29,72,.18); }
+  .wage-calc .amount-input input.invalid{ border-color: var(--crimson); box-shadow: 0 0 0 3px rgba(225,29,72,.22); }
+  .wc-chips{ display:flex; gap: 7px; margin-top: 9px; }
+  .wc-chip{
+    flex: 1; min-width: 0; min-height: 44px; padding: 0 4px; border-radius: 11px;
+    border: 1px solid var(--line); background:#181818; color:#DADADA;
+    font-family: var(--mono); font-size: 12px; font-weight: 600; letter-spacing: -0.02em;
+    white-space: nowrap; cursor: pointer;
+    transition: background .14s, border-color .14s, color .14s, transform .1s;
+  }
+  .wc-chip:active{ transform: scale(.96); }
+  .wc-chip[aria-pressed="true"]{ background: rgba(225,29,72,.18); border-color: var(--crimson); color:#FFE4E9; }
+  .wc-hint{ margin: 8px 0 0; font-family: var(--serif); font-size: 11.5px; font-weight: 400; color:#7A7A7A; line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
+  .wc-result{
+    display:flex; align-items: baseline; justify-content: space-between; gap: 10px;
+    margin-top: 11px; padding: 10px 13px; min-height: 48px;
+    background:#151515; border: 1px solid var(--line); border-radius: 12px;
+  }
+  .wc-res-label{ font-family: var(--serif); font-size: 13px; font-weight: 700; color: var(--mute); flex: none; }
+  .wc-res-val{ font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--crimson-soft); text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  .wc-res-val.blank{ font-family: var(--serif); font-size: 13.5px; font-weight: 500; color:#8A8A8A; letter-spacing: 0; }
+  .wc-status{ margin: 7px 0 0; font-family: var(--serif); font-size: 12px; font-weight: 600; color: var(--crimson-soft); }
+  .wage-calc .wc-apply{ margin-top: 11px; min-height: 48px; font-size: 15px; }
+  .set-wage-val{ font-family: var(--mono); font-size: 20px; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; flex: none; }
+
+  /* ---------- tabbar ---------- */
+  #tabbar{
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    background: rgba(10,10,10,.92);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-top: 1px solid var(--line);
+    padding-bottom: var(--safe-bottom);
+  }
+  .tabbar-in{ max-width: 520px; margin: 0 auto; display:flex; height: 58px; padding: 0 20px; }
+  .tab{
+    position: relative; flex: 1; display:flex; flex-direction:column; align-items:center; justify-content: center; gap: 3px;
+    background: transparent; border: 0; min-height: 48px; cursor: pointer; color: var(--mute); font-family: var(--serif); font-size: 12px; font-weight: 600; letter-spacing: .02em;
+    transition: color .15s;
+  }
+  .tab svg{ width: 22px; height: 22px; }
+  .tab:active{ color: #CFCFCF; }
+  .tab[aria-current="page"]{ color: var(--ink); }
+  .tab[aria-current="page"]::before{ content:""; position:absolute; top:0; width: 22px; height: 2px; border-radius: 0 0 2px 2px; background: var(--crimson); box-shadow: 0 0 10px var(--crimson); }
+
+  /* ---------- overlays ---------- */
+  .overlay{ position: fixed; inset: 0; z-index: 80; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+
+  #overlay-slash{ background: rgba(10,10,10,.6); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .sl{ position:absolute; left:-20%; width:140%; height:3px; top:50%; opacity:0;
+    background: linear-gradient(90deg, rgba(225,29,72,0), #E11D48 14%, #FF8FA3 50%, #E11D48 86%, rgba(225,29,72,0));
+    box-shadow: 0 0 28px 5px rgba(225,29,72,.8); }
+  #overlay-slash.run .sl1{ animation: slashA .5s cubic-bezier(.16,.84,.3,1) forwards; }
+  #overlay-slash.run .sl2{ animation: slashB .5s .1s cubic-bezier(.16,.84,.3,1) forwards; }
+  @keyframes slashA{
+    0%{ transform: rotate(-24deg) translateY(-46px) scaleX(0); opacity:1; }
+    70%{ transform: rotate(-24deg) translateY(-46px) scaleX(1); opacity:1; }
+    100%{ transform: rotate(-24deg) translateY(-46px) scaleX(1); opacity:.5; }
+  }
+  @keyframes slashB{
+    0%{ transform: rotate(-24deg) translateY(48px) scaleX(0); opacity:1; }
+    70%{ transform: rotate(-24deg) translateY(48px) scaleX(1); opacity:1; }
+    100%{ transform: rotate(-24deg) translateY(48px) scaleX(1); opacity:.5; }
+  }
+  .cut-wrap{ position: relative; z-index: 2; display:flex; flex-direction:column; align-items:center; gap: 16px; }
+  .cut-stamp{
+    font-family: var(--brush); font-weight: 400; font-size: 148px; line-height: 1; letter-spacing: .01em;
+    padding: 0 26px 20px 34px; color: #FF3B5C; border: 6px solid var(--crimson); border-radius: 12px;
+    text-shadow: 0 0 30px rgba(225,29,72,.7);
+    box-shadow: inset 0 0 0 2px rgba(10,10,10,.55), 0 0 46px rgba(225,29,72,.38);
+    transform: rotate(-12deg) scale(2.8); opacity: 0;
+  }
+  #overlay-slash.run .cut-stamp{ animation: stampIn .68s .3s cubic-bezier(.18,1.5,.4,1) forwards; }
+  @keyframes stampIn{
+    0%{ opacity:0; transform: rotate(-12deg) scale(2.8); }
+    62%{ opacity:1; transform: rotate(-12deg) scale(.94); }
+    100%{ opacity:1; transform: rotate(-12deg) scale(1); }
+  }
+  .cut-sub{ font-family: var(--serif); font-size: 13px; font-weight: 700; letter-spacing: .3em; color: var(--crimson-soft); opacity: 0; }
+  #overlay-slash.run .cut-sub{ animation: fadeUp .35s .82s ease forwards; }
+  @keyframes fadeUp{ from{ opacity:0; transform: translateY(6px); } to{ opacity:1; transform:none; } }
+
+  #overlay-flat{ background: rgba(10,10,10,.93); flex-direction: column; }
+  #overlay-flat.run{ animation: flatIn .16s ease both; }
+  @keyframes flatIn{ from{ opacity:0; } to{ opacity:1; } }
+  .flat-flash{ position:absolute; inset:0; background: var(--crimson); opacity:0; pointer-events:none; }
+  #overlay-flat.run .flat-flash{ animation: redFlash .78s ease-out forwards; }
+  @keyframes redFlash{ 0%{opacity:0} 10%{opacity:.72} 32%{opacity:.06} 50%{opacity:.42} 100%{opacity:0} }
+  .flat-inner{ position: relative; z-index: 2; width: 100%; max-width: 520px; padding: 0 20px; text-align:center; }
+  .flat-ecg{ height: 108px; margin-bottom: 14px; }
+  .flat-ecg .ecg-svg.flat line{ stroke-dasharray: 320; stroke-dashoffset: 320; stroke-width: 2.6; }
+  #overlay-flat.run .flat-ecg .ecg-svg.flat line{ animation: drawLine .42s .05s ease-out forwards; }
+  @keyframes drawLine{ to{ stroke-dashoffset: 0; } }
+  #overlay-flat .flat-dot{ animation-duration: 1.1s; fill:#FFD1DA; }
+  .flat-caption{ display:flex; align-items:center; justify-content:center; gap: 10px; margin-bottom: 16px; opacity: 0; }
+  #overlay-flat.run .flat-caption{ animation: fadeUp .25s .18s ease forwards; }
+  .beep-txt{ font-family: var(--serif); font-size: 30px; font-weight: 800; color: var(--crimson-bright); letter-spacing: .04em; text-shadow: 0 0 24px rgba(225,29,72,.65); }
+  .beep-bar{ display:block; width: 150px; height: 3px; border-radius: 99px; background: linear-gradient(90deg, #E11D48, #FF8FA3 50%, #E11D48); box-shadow: 0 0 18px rgba(225,29,72,.8); animation: beepPulse .55s ease-in-out infinite alternate; }
+  @keyframes beepPulse{ from{ opacity:.5; transform: scaleX(.94); } to{ opacity:1; transform: scaleX(1); } }
+  .flat-title{ font-family: var(--brush); font-size: 64px; font-weight: 400; letter-spacing: 0; line-height: 1.15; color: var(--ink); opacity: 0; }
+  #overlay-flat.run .flat-title{ animation: flatTitle .42s .46s cubic-bezier(.2,1.25,.3,1) forwards; }
+  @keyframes flatTitle{ from{ opacity:0; transform: translateY(12px) scale(.96); } to{ opacity:1; transform:none; } }
+  .flat-sub{ margin: 10px 0 0; font-family: var(--serif); font-size: 14.5px; font-weight: 500; line-height: 1.6; color: var(--crimson-soft); opacity: 0; }
+  #overlay-flat.run .flat-sub{ animation: fadeUp .3s .72s ease forwards; }
+
+  #toast{
+    position: fixed; left: 50%; bottom: calc(var(--safe-bottom) + 86px); z-index: 95;
+    transform: translateX(-50%) translateY(10px); opacity: 0; pointer-events: none;
+    padding: 11px 18px; max-width: calc(100vw - 32px); border-radius: 999px;
+    background:#1C1C1C; border: 1px solid #343434; color: var(--ink); font-family: var(--serif); font-size: 13.5px; font-weight: 600;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  #toast.show{ opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (min-width: 760px){
+    #app{ max-width: 560px; }
+    .tabbar-in{ max-width: 560px; }
+    .flat-inner{ max-width: 560px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .ecg-move, .flat-dot{ animation-duration: 6s; }
+  }
+</style>
+</head>
+<body data-view="select">
+
+<div id="app">
+
+  <!-- ============ 1. 선택 ============ -->
+  <section id="view-select" class="view" aria-label="저승사자 선택">
+    <div class="select-hero">
+      <div class="select-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/>
+          <path d="M8.2 7.6 20 17.5"/><path d="M8.2 16.4 20 6.5"/>
+        </svg>
+      </div>
+      <h1 class="select-title">통장심판<span class="title-mark">.</span></h1>
+      <p class="select-sub">당신의 결제, 먼저 심판받으십시오.</p>
+    </div>
+
+    <div class="card select-quote">
+      <span class="qmark" aria-hidden="true">“</span>
+      <p>당신의 충동은 감정이지만,<br>내 장부는 숫자입니다.</p>
+    </div>
+
+    <div class="select-label">당신을 심문할 저승사자</div>
+    <div class="pick-grid">
+      <button class="pick-card" type="button" data-reaper="male" aria-pressed="false">
+        <div class="pick-img"><img src="reaper-male.png" alt="남성 저승사자"></div>
+        <div class="pick-info"><span class="pick-name">저승사자 · 남</span><span class="pick-check">선택됨</span></div>
+        <span class="pick-desc">장부 같은 말투. 감정은 계산하지 않습니다.</span>
+      </button>
+      <button class="pick-card" type="button" data-reaper="female" aria-pressed="false">
+        <div class="pick-img"><img src="reaper-female.png" alt="여성 저승사자"></div>
+        <div class="pick-info"><span class="pick-name">저승사자 · 여</span><span class="pick-check">선택됨</span></div>
+        <span class="pick-desc">칼 같은 말투. 변명은 듣지 않습니다.</span>
+      </button>
+    </div>
+    <p class="select-foot">선택은 설정에서 언제든 바꿀 수 있습니다.</p>
+  </section>
+
+  <!-- ============ 2. 메인 ============ -->
+  <section id="view-main" class="view" aria-label="심문 접수">
+    <header class="topbar">
+      <div class="brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/>
+          <path d="M8.2 7.6 20 17.5"/><path d="M8.2 16.4 20 6.5"/>
+        </svg>
+        <span>통장심판</span>
+      </div>
+      <div class="topbar-right">
+        <span class="topbar-tag">냉혈 소비 판독기</span>
+        <button id="mute-toggle" class="icon-btn mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기 끄기">
+          <svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.5a8 8 0 0 1 0 11"/>
+          </svg>
+          <svg class="ico-mute" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M16 9.5l5 5"/><path d="M21 9.5l-5 5"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="card hero" aria-label="장부 현황">
+      <div class="hero-main">
+        <div class="portrait"><img id="hero-portrait" src="reaper-male.png" alt="담당 저승사자"></div>
+        <div class="vital">
+          <div class="hero-ecg" id="hero-ecg" aria-hidden="true"></div>
+          <div>
+            <div class="saved-label">살아남은 돈</div>
+            <div class="saved-val"><span class="num" id="hero-saved">0</span><span class="unit">원</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <span class="lost-label">심정지 손실액</span>
+        <span class="lost-val num" id="hero-lost">0원</span>
+        <span class="hero-reaper" id="hero-reaper-name">저승사자 · 남</span>
+      </div>
+      <p class="hero-quote" id="hero-quote">“숫자는 거짓말을 하지 않습니다. 당신의 지갑도 마찬가지입니다.”</p>
+    </section>
+
+    <section class="card form-card" aria-label="심문 접수 양식">
+      <div class="form-head">
+        <h2>심문 접수</h2>
+        <span>5문항 · 100점</span>
+      </div>
+
+      <label class="field" for="in-name">
+        <span class="field-label">물건 이름</span>
+        <input id="in-name" type="text" maxlength="40" placeholder="예: 무선 이어폰" autocomplete="off" enterkeyhint="next">
+      </label>
+
+      <label class="field" for="in-price">
+        <span class="field-label">가격</span>
+        <div class="amount-input">
+          <input id="in-price" type="text" inputmode="numeric" placeholder="0" autocomplete="off" enterkeyhint="next">
+          <span class="suffix">원</span>
+        </div>
+        <div class="chips" role="group" aria-label="가격 더하기">
+          <button type="button" class="chip" data-add="10000">+1만</button>
+          <button type="button" class="chip" data-add="30000">+3만</button>
+          <button type="button" class="chip" data-add="50000">+5만</button>
+          <button type="button" class="chip" data-add="100000">+10만</button>
+        </div>
+      </label>
+
+      <div class="field" id="field-wage">
+        <div class="field-label">
+          <label for="in-wage">내 시급</label>
+          <button type="button" id="wage-calc-toggle" class="wage-toggle" aria-expanded="false" aria-controls="wage-calc-main">월급으로 계산</button>
+        </div>
+        <div class="amount-input sm">
+          <input id="in-wage" type="text" inputmode="numeric" value="10,320" autocomplete="off" enterkeyhint="next">
+          <span class="suffix">원</span>
+        </div>
+        <div class="field-hint">기본값은 최저시급 10,320원입니다. 가격을 당신의 노동 시간으로 환산합니다.</div>
+
+        <div class="wage-calc" id="wage-calc-main" hidden>
+          <div class="wc-head">
+            <span class="wc-title">월급 → 시급</span>
+            <span class="wc-badge">세후 실수령 기준</span>
+          </div>
+          <label class="wc-field" for="wc-salary-main">
+            <span class="wc-label">월급 (원)</span>
+            <div class="amount-input sm">
+              <input id="wc-salary-main" class="wc-salary" type="text" inputmode="numeric" placeholder="예: 2,500,000" autocomplete="off" enterkeyhint="next">
+              <span class="suffix">원</span>
+            </div>
+          </label>
+          <label class="wc-field" for="wc-hours-main">
+            <span class="wc-label">월 근무시간</span>
+            <div class="amount-input sm">
+              <input id="wc-hours-main" class="wc-hours" type="text" inputmode="numeric" value="209" autocomplete="off" enterkeyhint="done">
+              <span class="suffix">시간</span>
+            </div>
+          </label>
+          <div class="wc-chips" role="group" aria-label="월 근무시간 빠른 선택">
+            <button type="button" class="wc-chip" data-hours="209" aria-pressed="false">209h 주40</button>
+            <button type="button" class="wc-chip" data-hours="174" aria-pressed="false">174h 주휴X</button>
+            <button type="button" class="wc-chip" data-hours="160" aria-pressed="false">160h 주4일</button>
+          </div>
+          <p class="wc-hint">세후 실수령 월급 기준. 209시간 = 주 40시간 + 주휴수당.</p>
+          <div class="wc-result" aria-live="polite">
+            <span class="wc-res-label">시급 약</span>
+            <span class="wc-res-val num">—</span>
+          </div>
+          <p class="wc-status" hidden></p>
+          <button type="button" class="btn primary wc-apply">이 시급 적용하기</button>
+        </div>
+      </div>
+
+      <label class="field" for="in-reason">
+        <span class="field-label">사고 싶은 이유<span class="opt">선택</span></span>
+        <input id="in-reason" type="text" maxlength="60" placeholder="한 줄이면 충분합니다" autocomplete="off" enterkeyhint="done">
+      </label>
+
+      <div class="form-error" id="form-error" role="alert" hidden></div>
+      <button id="btn-start" class="btn primary" type="button">심문 시작하기</button>
+    </section>
+  </section>
+
+  <!-- ============ 3. 5문항 심문 ============ -->
+  <section id="view-quiz" class="view" aria-label="냉혈 심문">
+    <div class="quiz-top">
+      <button id="quiz-back" class="icon-btn" type="button" aria-label="이전">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <div class="quiz-step"><span id="quiz-step" class="num">1</span><span class="quiz-step-total num"> / 5</span></div>
+      <div class="quiz-tag" id="quiz-item-tag"></div>
+    </div>
+    <div class="quiz-progress"><div class="quiz-progress-fill" id="quiz-bar"></div></div>
+
+    <div class="card quiz-card" id="quiz-card">
+      <div class="q-meta">
+        <span class="q-cat" id="q-cat">생존 필수도</span>
+        <span class="q-max" id="q-max">+30점</span>
+      </div>
+      <h2 class="q-text" id="q-text"></h2>
+      <div class="q-options" id="q-options"></div>
+    </div>
+
+    <div class="reaper-line">
+      <div class="portrait"><img id="quiz-portrait" src="reaper-male.png" alt="저승사자"></div>
+      <div class="bubble" id="q-reaction" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- ============ 4. 판정 ============ -->
+  <section id="view-verdict" class="view" aria-label="판정 결과">
+    <div class="verdict-head">
+      <div class="verdict-tag cut" id="v-tag">컷 · 즉시 차단</div>
+      <div class="verdict-score-row">
+        <div class="verdict-score" id="v-score">0</div>
+        <div class="verdict-score-max"><span>/ 100</span><span class="verdict-score-cap">심문 점수</span></div>
+      </div>
+      <div class="verdict-item" id="v-item"></div>
+    </div>
+
+    <div class="card verdict-quote">
+      <div class="vq-head">
+        <div class="portrait sm"><img id="v-portrait" src="reaper-male.png" alt="저승사자"></div>
+        <div>
+          <p class="vq-quote" id="v-quote"></p>
+          <p class="vq-advice" id="v-advice"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="labor">
+      <span class="labor-label">노동 환산</span>
+      <p class="labor-line">이 금액은 당신의 <strong>노동 <span class="num" id="v-hours">3.8</span><span id="v-hours-unit">시간</span></strong>입니다.</p>
+    </div>
+
+    <div class="verdict-actions">
+      <div class="cooldown" id="cooldown-wrap" hidden>
+        <div class="cooldown-head"><span>냉혈 쿨다운</span><span class="num" id="cooldown-num">00:10</span></div>
+        <div class="cooldown-bar"><div class="cooldown-fill" id="cooldown-fill"></div></div>
+        <p class="cooldown-note" id="cooldown-note">10초 동안 감정이 가라앉기를 기다립니다. 그동안에는 살 수 없습니다.</p>
+      </div>
+      <button id="btn-buy" class="btn ghost-danger" type="button" disabled>그래도 삽니다</button>
+      <button id="btn-save" class="btn primary" type="button">안 삽니다 · 생존</button>
+    </div>
+
+    <div class="card breakdown">
+      <div class="card-title">점수 내역</div>
+      <div id="v-breakdown"></div>
+    </div>
+  </section>
+
+  <!-- ============ 5. 결과 ============ -->
+  <section id="view-outcome" class="view" aria-label="심판 결과">
+    <div class="card outcome-card" id="outcome-card" data-kind="saved">
+      <div class="outcome-ecg" id="o-ecg" aria-hidden="true"></div>
+      <div class="outcome-label" id="o-label">생존</div>
+      <div class="outcome-amount num" id="o-amount">+39,000원</div>
+      <h2 class="outcome-title" id="o-title">합리적입니다.</h2>
+      <p class="outcome-msg" id="o-msg">39,000원의 손실을 방어했습니다.</p>
+      <div class="outcome-foot">
+        <span class="outcome-item" id="o-item"></span>
+        <span class="outcome-sub" id="o-sub"></span>
+      </div>
+    </div>
+    <div class="outcome-actions">
+      <button id="o-records" class="btn line" type="button">명부 보기</button>
+      <button id="o-again" class="btn primary" type="button">새 심문 접수</button>
+    </div>
+  </section>
+
+  <!-- ============ 명부 ============ -->
+  <section id="view-records" class="view" aria-label="명부">
+    <header class="page-head">
+      <h1>명부</h1>
+      <p>살아남은 돈과 심정지한 돈의 기록입니다.</p>
+    </header>
+
+    <div class="sum-grid">
+      <div class="card sum-card saved">
+        <div class="sum-label">살아남은 돈</div>
+        <div class="sum-val num" id="rec-saved">0원</div>
+      </div>
+      <div class="card sum-card lost">
+        <div class="sum-label">심정지 손실액</div>
+        <div class="sum-val num" id="rec-lost">0원</div>
+      </div>
+    </div>
+
+    <div class="card rate-card">
+      <div class="rate-head"><span>방어율</span><span class="rate-val num" id="rec-rate">—</span></div>
+      <div class="rate-bar"><div class="rate-fill" id="rec-rate-bar"></div></div>
+      <p class="rate-note">심판에 오른 금액 중 살아남은 비율입니다.</p>
+    </div>
+
+    <div class="list-head">
+      <h2>영수증</h2>
+      <span id="rec-count" class="num">0건</span>
+    </div>
+    <div id="rec-empty" class="empty">
+      <p>장부가 비어 있습니다.</p>
+      <p>아직 살아남은 돈도,<br>심정지한 돈도 없습니다.</p>
+    </div>
+    <div id="rec-list" class="rec-list"></div>
+  </section>
+
+  <!-- ============ 설정 ============ -->
+  <section id="view-settings" class="view" aria-label="설정">
+    <header class="page-head">
+      <h1>설정</h1>
+      <p>심문을 맡을 저승사자와 장부를 관리합니다.</p>
+    </header>
+
+    <section class="card set-card">
+      <div class="card-title">담당 저승사자</div>
+      <div class="pick-grid small">
+        <button class="pick-card mini" type="button" data-reaper="male" aria-pressed="false">
+          <div class="pick-img"><img src="reaper-male.png" alt="남성 저승사자"></div>
+          <div class="pick-info"><span class="pick-name">저승사자 · 남</span><span class="pick-check">선택됨</span></div>
+        </button>
+        <button class="pick-card mini" type="button" data-reaper="female" aria-pressed="false">
+          <div class="pick-img"><img src="reaper-female.png" alt="여성 저승사자"></div>
+          <div class="pick-info"><span class="pick-name">저승사자 · 여</span><span class="pick-check">선택됨</span></div>
+        </button>
+      </div>
+    </section>
+
+    <section class="card set-card" id="set-wage-card">
+      <div class="card-title">내 시급</div>
+      <div class="set-row">
+        <div>
+          <div class="set-name">현재 시급</div>
+          <div class="set-desc">가격을 내 노동 시간으로 환산하는 기준입니다.</div>
+        </div>
+        <div class="set-wage-val num" id="set-wage-current">10,320원</div>
+      </div>
+      <div class="wage-calc" id="wage-calc-settings">
+        <div class="wc-head">
+          <span class="wc-title">월급 → 시급</span>
+          <span class="wc-badge">세후 실수령 기준</span>
+        </div>
+        <label class="wc-field" for="wc-salary-settings">
+          <span class="wc-label">월급 (원)</span>
+          <div class="amount-input sm">
+            <input id="wc-salary-settings" class="wc-salary" type="text" inputmode="numeric" placeholder="예: 2,500,000" autocomplete="off" enterkeyhint="next">
+            <span class="suffix">원</span>
+          </div>
+        </label>
+        <label class="wc-field" for="wc-hours-settings">
+          <span class="wc-label">월 근무시간</span>
+          <div class="amount-input sm">
+            <input id="wc-hours-settings" class="wc-hours" type="text" inputmode="numeric" value="209" autocomplete="off" enterkeyhint="done">
+            <span class="suffix">시간</span>
+          </div>
+        </label>
+        <div class="wc-chips" role="group" aria-label="월 근무시간 빠른 선택">
+          <button type="button" class="wc-chip" data-hours="209" aria-pressed="false">209h 주40</button>
+          <button type="button" class="wc-chip" data-hours="174" aria-pressed="false">174h 주휴X</button>
+          <button type="button" class="wc-chip" data-hours="160" aria-pressed="false">160h 주4일</button>
+        </div>
+        <p class="wc-hint">세후 실수령 월급 기준. 209시간 = 주 40시간 + 주휴수당.</p>
+        <div class="wc-result" aria-live="polite">
+          <span class="wc-res-label">시급 약</span>
+          <span class="wc-res-val num">—</span>
+        </div>
+        <p class="wc-status" hidden></p>
+        <button type="button" class="btn primary wc-apply">이 시급 적용하기</button>
+      </div>
+    </section>
+
+    <section class="card set-card">
+      <div class="set-row">
+        <div>
+          <div class="set-name">소리</div>
+          <div class="set-desc">가위 컷 사운드 · 심정지 비프음</div>
+        </div>
+        <button id="sound-switch" class="switch" type="button" role="switch" aria-checked="true" aria-label="소리 켜기 끄기"><span></span></button>
+      </div>
+    </section>
+
+    <section class="card set-card">
+      <div class="card-title">장부</div>
+      <p class="set-desc">명부에 기록된 모든 영수증을 지웁니다. 지운 기록은 되돌릴 수 없습니다.</p>
+      <button id="btn-clear-all" class="btn danger-line" type="button">명부 전체 비우기</button>
+    </section>
+
+    <footer class="about">
+      <div class="about-brand">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/>
+          <path d="M8.2 7.6 20 17.5"/><path d="M8.2 16.4 20 6.5"/>
+        </svg>
+        <span>통장심판</span>
+      </div>
+      <p>당신의 충동은 감정이지만, 내 장부는 숫자입니다.</p>
+      <p class="about-ver num">v1.0</p>
+    </footer>
+  </section>
+</div>
+
+<nav id="tabbar" hidden aria-label="탭">
+  <div class="tabbar-in">
+    <button type="button" class="tab" data-tab="main" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v18M5 7h14M8 21h8"/>
+        <path d="M7 7l-3 6a3 3 0 0 0 6 0L7 7z"/><path d="M17 7l-3 6a3 3 0 0 0 6 0l-3-6z"/>
+      </svg>
+      <span>심문</span>
+    </button>
+    <button type="button" class="tab" data-tab="records">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/><path d="M9 16h3"/>
+      </svg>
+      <span>명부</span>
+    </button>
+    <button type="button" class="tab" data-tab="settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"/>
+        <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08A1.7 1.7 0 0 0 10.5 3.1V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"/>
+      </svg>
+      <span>설정</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ============ 연출 오버레이 ============ -->
+<div id="overlay-slash" class="overlay" hidden aria-hidden="true">
+  <i class="sl sl1"></i>
+  <i class="sl sl2"></i>
+  <div class="cut-wrap">
+    <div class="cut-stamp">CUT</div>
+    <div class="cut-sub">통장심판 · 손실 방어</div>
+  </div>
+</div>
+
+<div id="overlay-flat" class="overlay" hidden aria-hidden="true">
+  <div class="flat-flash"></div>
+  <div class="flat-inner">
+    <div class="flat-ecg" id="flat-ecg"></div>
+    <div class="flat-caption" aria-label="삐————"><span class="beep-txt" aria-hidden="true">삐</span><i class="beep-bar" aria-hidden="true"></i></div>
+    <div class="flat-title">통장 심정지</div>
+    <p class="flat-sub">심전도가 일직선으로 평탄해졌습니다</p>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<audio id="bgm-audio" src="bgm.mp3" loop preload="auto" playsinline></audio>
+<audio id="sfx-cut" src="cut.mp3" preload="auto" playsinline></audio>
+<audio id="sfx-flatline" src="flatline.mp3" preload="auto" playsinline></audio>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- helpers ---------- */
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  var LS = {
+    reaper: 'sobicut_reaper',
+    wage: 'sobicut_wage',
+    salary: 'sobicut_salary',
+    hours: 'sobicut_work_hours',
+    records: 'sobicut_records',
+    sound: 'sobicut_sound'
+  };
+  var DEFAULT_WAGE = 10320;
+  var DEFAULT_HOURS = 209;
+
+  function lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+  function formatNum(n){
+    n = Number(n) || 0;
+    try { return n.toLocaleString('ko-KR'); } catch (e) { return String(n); }
+  }
+  function digitsOnly(s){ return String(s == null ? '' : s).replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, ''); }
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[c];
+    });
+  }
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function fmtDate(ts){
+    var d = new Date(ts);
+    return (d.getMonth() + 1) + '.' + d.getDate() + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+  }
+  function formatHours(h){
+    if (!isFinite(h) || h <= 0) return '0.0';
+    if (h >= 1000) return String(Math.round(h));
+    return (Math.round(h * 10) / 10).toFixed(1);
+  }
+  function hoursLabel(h){
+    if (!isFinite(h) || h < 0.1) return '0.1시간 미만';
+    return formatHours(h) + '시간';
+  }
+
+  /* ---------- data ---------- */
+  var REAPERS = {
+    male: {
+      key: 'male',
+      name: '저승사자 · 남',
+      img: 'reaper-male.png',
+      intro: '장부를 펼치겠습니다. 다섯 문항, 짧게 답하십시오.',
+      heroLine: '“숫자는 거짓말을 하지 않습니다. 당신의 지갑도 마찬가지입니다.”'
+    },
+    female: {
+      key: 'female',
+      name: '저승사자 · 여',
+      img: 'reaper-female.png',
+      intro: '변명은 필요 없습니다. 예, 아니오로만 답하십시오.',
+      heroLine: '“변명은 짧게, 계산은 정확하게 하십시오.”'
+    }
+  };
+
+  var QUESTIONS = [
+    {
+      cat: '생존 필수도', max: 30,
+      text: '없으면 내일 당장 생활이나 업무에 지장이 있습니까?',
+      opts: [
+        { label: '예', score: 30 },
+        { label: '애매', score: 15 },
+        { label: '아니오', score: 0 }
+      ],
+      react: {
+        male:   ['생존 사유를 접수하겠습니다.', '경계선이군요. 반올림은 하지 않겠습니다.', '필수가 아니라고 스스로 말씀하셨습니다.'],
+        female: ['생존권은 인정해 드리지요.', '애매함은 대개 변명입니다.', '그 문장, 방금 환불 신청할까요.']
+      }
+    },
+    {
+      cat: '대체재 유무', max: 25,
+      text: '집에 비슷한 기능의 물건이 있습니까?',
+      opts: [
+        { label: '전혀 없음', score: 25 },
+        { label: '있긴 하지만 낡음', score: 12 },
+        { label: '이미 있음', score: 0 }
+      ],
+      react: {
+        male:   ['공백을 확인했습니다.', '교체 사유로는 부족합니다.', '이미 있는 것을 또 사시겠다고요.'],
+        female: ['장부에 빈칸은 없습니다.', '낡았다고 다 새것은 아닙니다.', '같은 것을 두 번 사는 취미가 있으신가요.']
+      }
+    },
+    {
+      cat: '고민 기간', max: 20,
+      text: '이 물건을 얼마나 생각했습니까?',
+      opts: [
+        { label: '7일 이상', score: 20 },
+        { label: '2~6일', score: 10 },
+        { label: '오늘 방금', score: 0 }
+      ],
+      react: {
+        male:   ['숙고의 흔적을 인정합니다.', '정도는 짧군요.', '오늘 방금. 장부에 적겠습니다.'],
+        female: ['참을 만큼 참으셨군요.', '6일은 7일이 아니지요.', '오늘 산다고 오늘 필요하진 않습니다.']
+      }
+    },
+    {
+      cat: '사용 빈도', max: 15,
+      text: '한 달 뒤에도 주 3회 이상 쓸 것 같습니까?',
+      opts: [
+        { label: '확실함', score: 15 },
+        { label: '가끔', score: 7 },
+        { label: '기분 전환용', score: 0 }
+      ],
+      react: {
+        male:   ['쓰레기통에 들어갈 확률은 제외했습니다.', '가끔은 결국 안 씁니다.', '기분 전환은 과세 대상입니다.'],
+        female: ['기대는 하겠습니다. 기록도 하겠습니다.', '‘가끔’은 장부에서 0으로 씁니다.', '기분은 다음 달 카드값부터 갚으세요.']
+      }
+    },
+    {
+      cat: '예산 여유', max: 10,
+      text: '지금 결제해도 이번 달 생활에 무리가 없습니까?',
+      opts: [
+        { label: '여유 있음', score: 10 },
+        { label: '조금 빠듯', score: 4 },
+        { label: '무리함', score: 0 }
+      ],
+      react: {
+        male:   ['생활은 유지됩니다.', '빠듯함은 변명이 되지 못합니다.', '이번 달은 이미 경고장을 받았군요.'],
+        female: ['재정은 견딥니다.', '빠듯한데, 왜 사려 하십니까.', '통장이 이미 비명을 질렀습니다.']
+      }
+    }
+  ];
+
+  var VERDICTS = {
+    cut: {
+      tag: '컷 · 즉시 차단',
+      quote: '충동입니다. 지금 가위를 들겠습니다.',
+      advice: {
+        male: '이 금액은 당신이 흘린 노동의 대가입니다. 굳이 남의 장례식을 치를 필요는 없습니다. 명부에는 컷 도장을 찍어 두겠습니다.',
+        female: '충동에 지갑을 넘겨주시겠습니까. 가위는 제가 들겠습니다. 지금 자르면 다음 달 명세서가 조용해집니다.'
+      }
+    },
+    hold: {
+      tag: '보류 · 24시간 냉각',
+      quote: '감정이 섞여 있습니다. 내일 같은 시각까지 봉인하십시오.',
+      advice: {
+        male: '24시간 뒤에도 같은 마음이라면 그때 다시 장부에 올리십시오. 그사이 냉각되지 않으면 제가 직접 자르겠습니다.',
+        female: '지금 결제하면 숨이 넘어갑니다. 내일 같은 시각에 살아 계시면, 그때 다시 이야기하시지요.'
+      }
+    },
+    survive: {
+      tag: '생존 · 구매 허가',
+      quote: '합리적인 지출입니다. 명부에서 제외하겠습니다.',
+      advice: {
+        male: '판단 근거가 충분합니다. 지출로 기록하되, 손실로는 세지 않겠습니다. 다음 결제도 이 정도로만 하십시오.',
+        female: '드물게 이성적인 선택이군요. 승인 도장을 찍어 드리겠습니다. 기준을 지킨 지출은 제 장부에도 예쁘게 남습니다.'
+      }
+    }
+  };
+
+  function verdictOf(score){
+    if (score >= 70) return 'survive';
+    if (score >= 40) return 'hold';
+    return 'cut';
+  }
+
+  /* ---------- state ---------- */
+  var state = {
+    reaper: null,
+    wage: DEFAULT_WAGE,
+    salary: 0,
+    hours: DEFAULT_HOURS,
+    records: [],
+    sound: true,
+    view: 'select',
+    quiz: null,
+    verdict: null,
+    cdTimer: null,
+    reviveUntil: 0,
+    reviveTimer: null,
+    delTimer: null,
+    clearArmed: false,
+    clearTimer: null,
+    locked: false
+  };
+
+  /* ---------- ECG builders ---------- */
+  function ecgD(w, mid, amp, period){
+    var pts = [[0,0],[0.12,0],[0.18,-0.16],[0.24,0],[0.34,0],[0.40,0.24],[0.46,-1],[0.52,0.52],[0.58,0],[0.70,0],[0.80,-0.28],[0.92,0],[1,0]];
+    var d = '';
+    for (var x0 = 0; x0 < w - 0.001; x0 += period){
+      for (var k = 0; k < pts.length; k++){
+        if (k === 0){
+          if (x0 === 0) d = 'M ' + x0.toFixed(1) + ' ' + mid.toFixed(1);
+          continue;
+        }
+        var x = x0 + pts[k][0] * period;
+        var y = mid + pts[k][1] * amp;
+        d += ' L ' + x.toFixed(1) + ' ' + y.toFixed(1);
+      }
+    }
+    return d;
+  }
+  var ECG_D = ecgD(320, 32, 21, 40);
+
+  function aliveEcgSvg(extra){
+    return '<svg class="ecg-svg alive ' + (extra || '') + '" viewBox="0 0 320 64" preserveAspectRatio="none" aria-hidden="true">' +
+      '<g class="ecg-move">' +
+        '<path d="' + ECG_D + '" vector-effect="non-scaling-stroke"/>' +
+        '<path d="' + ECG_D + '" transform="translate(320 0)" vector-effect="non-scaling-stroke"/>' +
+      '</g>' +
+    '</svg>';
+  }
+  function flatEcgSvg(extra){
+    return '<svg class="ecg-svg flat ' + (extra || '') + '" viewBox="0 0 320 64" preserveAspectRatio="none" aria-hidden="true">' +
+      '<line x1="0" y1="32" x2="320" y2="32" vector-effect="non-scaling-stroke"/>' +
+      '<circle class="flat-dot" cx="0" cy="32" r="2.4"/>' +
+    '</svg>';
+  }
+
+  /* ---------- audio ---------- */
+  var AC = null;
+  var BGM_VOLUME = 0.32;
+  function audioCtor(){
+    try { return window.AudioContext || window.webkitAudioContext || null; } catch (e) { return null; }
+  }
+  function bgmElement(){ return document.getElementById('bgm-audio'); }
+  function sfxElement(id){ return document.getElementById(id); }
+  function startBgm(){
+    var el = bgmElement();
+    if (!el || !state.sound) return;
+    try {
+      el.volume = BGM_VOLUME;
+      if (el.paused){
+        var p = el.play();
+        if (p && typeof p.catch === 'function') p.catch(function(){});
+      }
+    } catch (e) {}
+  }
+  function stopBgm(){
+    var el = bgmElement();
+    if (!el) return;
+    try { el.pause(); } catch (e) {}
+  }
+  function syncBgm(){
+    if (state.sound) startBgm(); else stopBgm();
+  }
+  function ensureAudio(){
+    if (!state.sound) return null;
+    // every tap handler calls this: use the gesture to start background music too
+    startBgm();
+    try {
+      var Ctor = audioCtor();
+      if (!Ctor) return null;
+      if (!AC) AC = new Ctor();
+      if (AC.state === 'suspended' && AC.resume) { try { AC.resume().catch(function(){}); } catch (e) {} }
+      return AC;
+    } catch (e) { return null; }
+  }
+  function playMedia(el, vol, onFail){
+    if (!el) { onFail(); return; }
+    try {
+      el.volume = vol;
+      el.currentTime = 0;
+      var p = el.play();
+      if (p && typeof p.catch === 'function'){
+        p.catch(function(){ try { onFail(); } catch (e) {} });
+      }
+    } catch (e) { try { onFail(); } catch (e2) {} }
+  }
+  // 실음원 우선 재생, 실패하면 기존 AudioContext 합성음으로 대체
+  function playCut(){
+    if (!state.sound) return;
+    ensureAudio();
+    playMedia(sfxElement('sfx-cut'), 1, playScissorSynth);
+  }
+  function playFlatline(){
+    if (!state.sound) return;
+    ensureAudio();
+    playMedia(sfxElement('sfx-flatline'), 0.55, playFlatlineSynth);
+  }
+  function playScissorSynth(){
+    try {
+      var ac = ensureAudio();
+      if (!ac) return;
+      var dur = 0.14, len = Math.floor(ac.sampleRate * dur);
+      var buf = ac.createBuffer(1, len, ac.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < len; i++){
+        var t = i / len;
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 1.8);
+      }
+      var mk = function(offset, freq, vol){
+        var src = ac.createBufferSource(); src.buffer = buf;
+        var f = ac.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = 1.1;
+        var g = ac.createGain(); g.gain.value = vol;
+        src.connect(f); f.connect(g); g.connect(ac.destination);
+        src.start(ac.currentTime + offset);
+      };
+      mk(0.0, 5200, 0.5);
+      mk(0.11, 3400, 0.4);
+    } catch (e) {}
+  }
+  function playFlatlineSynth(){
+    try {
+      var ac = ensureAudio();
+      if (!ac) return;
+      var t0 = ac.currentTime + 0.02;
+      var osc = ac.createOscillator();
+      var g = ac.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(1000, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.exponentialRampToValueAtTime(0.075, t0 + 0.04);
+      g.gain.setValueAtTime(0.075, t0 + 1.45);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.9);
+      osc.connect(g); g.connect(ac.destination);
+      osc.start(t0); osc.stop(t0 + 1.95);
+    } catch (e) {}
+  }
+
+  /* ---------- toast ---------- */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1900);
+  }
+
+  /* ---------- records storage ---------- */
+  function loadRecords(){
+    var raw = lsGet(LS.records);
+    if (!raw) return [];
+    try {
+      var arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      return arr.filter(function(r){ return r && typeof r === 'object' && r.id && typeof r.price === 'number'; });
+    } catch (e) { return []; }
+  }
+  function saveRecords(){ lsSet(LS.records, JSON.stringify(state.records)); }
+
+  function totals(){
+    var saved = 0, lost = 0, approved = 0;
+    state.records.forEach(function(r){
+      if (r.action === 'saved') saved += r.price;
+      else if (r.action === 'flatline') lost += r.price;
+      else if (r.action === 'approved') approved += r.price;
+    });
+    return { saved: saved, lost: lost, approved: approved };
+  }
+
+  /* ---------- view switching ---------- */
+  function showView(name){
+    stopCooldown();
+    state.view = name;
+    state.locked = false;
+    $$('.view').forEach(function(v){ v.classList.toggle('active', v.id === 'view-' + name); });
+    var tabs = (name === 'main' || name === 'records' || name === 'settings');
+    $('#tabbar').hidden = !tabs;
+    document.body.classList.toggle('has-tabs', tabs);
+    document.body.dataset.view = name;
+    $$('#tabbar .tab').forEach(function(b){
+      if (b.dataset.tab === name) b.setAttribute('aria-current', 'page');
+      else b.removeAttribute('aria-current');
+    });
+    if (name === 'main') renderHero();
+    if (name === 'records') renderRecords();
+    if (name === 'settings') renderSettings();
+    if (name === 'select') renderSelect();
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+
+  /* ---------- reaper ---------- */
+  function applyReaper(){
+    var rp = REAPERS[state.reaper || 'male'];
+    $$('.pick-card').forEach(function(c){
+      c.setAttribute('aria-pressed', c.dataset.reaper === state.reaper ? 'true' : 'false');
+    });
+    var hp = $('#hero-portrait'); if (hp){ hp.src = rp.img; hp.alt = rp.name; }
+    var qp = $('#quiz-portrait'); if (qp) qp.src = rp.img;
+    var vp = $('#v-portrait'); if (vp) vp.src = rp.img;
+    var hn = $('#hero-reaper-name'); if (hn) hn.textContent = rp.name;
+    var hq = $('#hero-quote'); if (hq) hq.textContent = rp.heroLine;
+  }
+  function renderSelect(){ applyReaper(); }
+
+  /* ---------- hero ---------- */
+  function renderHero(){
+    var t = totals();
+    $('#hero-saved').textContent = formatNum(t.saved);
+    var lostEl = $('#hero-lost');
+    lostEl.textContent = formatNum(t.lost) + '원';
+    lostEl.classList.toggle('has-loss', t.lost > 0);
+    var fast = state.reviveUntil && Date.now() < state.reviveUntil;
+    $('#hero-ecg').innerHTML = aliveEcgSvg(fast ? 'fast' : '');
+    applyReaper();
+    clearTimeout(state.reviveTimer);
+    if (fast){
+      state.reviveTimer = setTimeout(function(){
+        if (state.view === 'main') renderHero();
+      }, Math.max(200, state.reviveUntil - Date.now()));
+    }
+  }
+
+  /* ---------- form ---------- */
+  function showFormError(msg){
+    var el = $('#form-error');
+    el.textContent = msg;
+    el.hidden = false;
+  }
+  function hideFormError(){
+    $('#form-error').hidden = true;
+    $$('#view-main input').forEach(function(i){ i.classList.remove('invalid'); });
+  }
+
+  function bindPriceInput(){
+    var el = $('#in-price');
+    el.addEventListener('focus', function(){ el.value = digitsOnly(el.value); });
+    el.addEventListener('input', function(){
+      var pos = el.value.length;
+      el.value = digitsOnly(el.value).slice(0, 10);
+      el.classList.remove('invalid');
+      hideFormError();
+      if (pos !== el.value.length) { /* keep simple */ }
+    });
+    el.addEventListener('blur', function(){
+      var n = parseInt(digitsOnly(el.value), 10) || 0;
+      el.value = n > 0 ? formatNum(n) : '';
+    });
+    $$('.chip').forEach(function(ch){
+      ch.addEventListener('click', function(){
+        ensureAudio();
+        var add = parseInt(ch.dataset.add, 10) || 0;
+        var cur = parseInt(digitsOnly(el.value), 10) || 0;
+        var next = Math.min(cur + add, 9999999999);
+        el.value = formatNum(next);
+        el.classList.remove('invalid');
+        hideFormError();
+      });
+    });
+  }
+
+  function bindWageInput(){
+    var el = $('#in-wage');
+    el.addEventListener('focus', function(){ el.value = digitsOnly(el.value); });
+    el.addEventListener('input', function(){ el.value = digitsOnly(el.value).slice(0, 7); });
+    var commit = function(){
+      var n = parseInt(digitsOnly(el.value), 10);
+      if (n && n > 0){
+        if (n !== state.wage){ state.wage = n; lsSet(LS.wage, String(n)); }
+        el.value = formatNum(n);
+        syncWageDisplays();
+      } else {
+        el.value = formatNum(state.wage);
+      }
+    };
+    el.addEventListener('blur', commit);
+    el.addEventListener('change', commit);
+  }
+
+  /* ---------- wage calculator (monthly salary -> hourly) ---------- */
+  function wcRoots(){ return $$('.wage-calc'); }
+  function wcEls(root){
+    return {
+      root: root,
+      salary: $('.wc-salary', root),
+      hours: $('.wc-hours', root),
+      label: $('.wc-res-label', root),
+      val: $('.wc-res-val', root),
+      status: $('.wc-status', root),
+      apply: $('.wc-apply', root),
+      chips: $$('.wc-chip', root)
+    };
+  }
+  function calcHourly(salary, hours){
+    if (!(salary > 0) || !(hours > 0)) return null;
+    var w = Math.round(salary / hours);
+    return w > 0 ? w : null;
+  }
+  function wcIsApplied(salary, hours, wage){
+    return state.wage === wage
+      && parseInt(digitsOnly(lsGet(LS.salary)), 10) === salary
+      && parseInt(digitsOnly(lsGet(LS.hours)), 10) === hours;
+  }
+  function renderWageCalc(){
+    var salary = state.salary, hours = state.hours;
+    var w = calcHourly(salary, hours);
+    wcRoots().forEach(function(root){
+      var e = wcEls(root);
+      e.val.classList.remove('blank');
+      var applied = false;
+      if (!(salary > 0)){
+        e.label.textContent = '시급';
+        e.val.textContent = '월급을 입력해 주세요';
+        e.val.classList.add('blank');
+      } else if (!(hours > 0)){
+        e.label.textContent = '시급';
+        e.val.textContent = '근무시간을 확인해 주세요';
+        e.val.classList.add('blank');
+      } else if (w === null){
+        e.label.textContent = '시급 약';
+        e.val.textContent = '0원';
+      } else {
+        e.label.textContent = '시급 약';
+        e.val.textContent = formatNum(w) + '원';
+        applied = wcIsApplied(salary, hours, w);
+      }
+      e.status.hidden = !applied;
+      e.status.textContent = applied ? '지금 시급으로 적용 중입니다.' : '';
+      e.chips.forEach(function(c){
+        var on = parseInt(c.dataset.hours, 10) === hours;
+        c.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+  }
+  function syncWageDisplays(){
+    var cur = $('#set-wage-current'); if (cur) cur.textContent = formatNum(state.wage) + '원';
+    renderWageCalc();
+  }
+  function mirrorWageInputs(source, skipSalary, skipHours){
+    wcRoots().forEach(function(root){
+      var e = wcEls(root);
+      if (!skipSalary && document.activeElement !== e.salary) e.salary.value = state.salary > 0 ? formatNum(state.salary) : '';
+      if (!skipHours && document.activeElement !== e.hours) e.hours.value = state.hours > 0 ? String(state.hours) : '';
+    });
+    renderWageCalc();
+  }
+  function applyWageCalc(root){
+    ensureAudio();
+    var e = wcEls(root);
+    var salaryN = parseInt(digitsOnly(e.salary.value), 10) || 0;
+    var hoursN = parseInt(digitsOnly(e.hours.value), 10) || 0;
+    e.salary.classList.remove('invalid'); e.hours.classList.remove('invalid');
+    if (!(salaryN > 0)){
+      e.salary.classList.add('invalid');
+      e.salary.focus();
+      toast('월급을 먼저 입력해 주십시오.');
+      return;
+    }
+    if (!(hoursN > 0)){
+      e.hours.classList.add('invalid');
+      e.hours.focus();
+      toast('월 근무시간을 입력해 주십시오.');
+      return;
+    }
+    var w = Math.round(salaryN / hoursN);
+    if (!(w > 0)){
+      e.salary.classList.add('invalid');
+      toast('시급을 계산할 수 없습니다. 금액을 확인해 주십시오.');
+      return;
+    }
+    state.salary = salaryN;
+    state.hours = hoursN;
+    state.wage = w;
+    lsSet(LS.wage, String(w));
+    lsSet(LS.salary, String(salaryN));
+    lsSet(LS.hours, String(hoursN));
+    var wageEl = $('#in-wage');
+    if (wageEl){ wageEl.value = formatNum(w); wageEl.classList.remove('invalid'); }
+    wcRoots().forEach(function(r){
+      var x = wcEls(r);
+      x.salary.value = formatNum(salaryN); x.salary.classList.remove('invalid');
+      x.hours.value = String(hoursN); x.hours.classList.remove('invalid');
+    });
+    syncWageDisplays();
+    toast('시급 ' + formatNum(w) + '원을 적용했습니다.');
+  }
+  function bindWageCalc(){
+    wcRoots().forEach(function(root){
+      var e = wcEls(root);
+      e.salary.addEventListener('focus', function(){ e.salary.value = digitsOnly(e.salary.value); });
+      e.salary.addEventListener('input', function(){
+        e.salary.value = digitsOnly(e.salary.value).slice(0, 10);
+        e.salary.classList.remove('invalid');
+        state.salary = parseInt(e.salary.value, 10) || 0;
+        mirrorWageInputs(root, true, false);
+      });
+      e.salary.addEventListener('blur', function(){
+        e.salary.value = state.salary > 0 ? formatNum(state.salary) : '';
+      });
+      e.hours.addEventListener('focus', function(){ e.hours.value = digitsOnly(e.hours.value); });
+      e.hours.addEventListener('input', function(){
+        e.hours.value = digitsOnly(e.hours.value).slice(0, 3);
+        e.hours.classList.remove('invalid');
+        state.hours = parseInt(e.hours.value, 10) || 0;
+        mirrorWageInputs(root, false, true);
+      });
+      e.hours.addEventListener('blur', function(){
+        if (!(state.hours > 0)) state.hours = DEFAULT_HOURS;
+        e.hours.value = String(state.hours);
+        mirrorWageInputs(root, false, false);
+      });
+      e.chips.forEach(function(c){
+        c.addEventListener('click', function(){
+          ensureAudio();
+          var h = parseInt(c.dataset.hours, 10) || DEFAULT_HOURS;
+          state.hours = h;
+          wcRoots().forEach(function(r){
+            var x = wcEls(r);
+            x.hours.value = String(h);
+            x.hours.classList.remove('invalid');
+          });
+          renderWageCalc();
+        });
+      });
+      e.apply.addEventListener('click', function(){ applyWageCalc(root); });
+    });
+  }
+
+  function scrollToTop(){ try { window.scrollTo(0, 0); } catch (e) {} }
+
+  function startInterrogation(){
+    ensureAudio();
+    var nameEl = $('#in-name'), priceEl = $('#in-price'), wageEl = $('#in-wage'), reasonEl = $('#in-reason');
+    var name = nameEl.value.trim();
+    var price = parseInt(digitsOnly(priceEl.value), 10) || 0;
+    var wageN = parseInt(digitsOnly(wageEl.value), 10) || 0;
+    nameEl.classList.remove('invalid'); priceEl.classList.remove('invalid');
+    if (!name){
+      nameEl.classList.add('invalid');
+      showFormError('물건 이름을 먼저 적어 주십시오.');
+      nameEl.focus();
+      return;
+    }
+    if (!price || price < 1){
+      priceEl.classList.add('invalid');
+      showFormError('가격을 원 단위 숫자로 적어 주십시오.');
+      priceEl.focus();
+      return;
+    }
+    hideFormError();
+    if (wageN && wageN > 0 && wageN !== state.wage){
+      state.wage = wageN;
+      lsSet(LS.wage, String(wageN));
+      syncWageDisplays();
+    }
+    state.quiz = { name: name, price: price, reason: reasonEl.value.trim(), i: 0, answers: [] };
+    state.verdict = null;
+    state.locked = false;
+    renderQuiz();
+    showView('quiz');
+  }
+
+  /* ---------- quiz ---------- */
+  function renderQuiz(){
+    var qz = state.quiz;
+    var q = QUESTIONS[qz.i];
+    $('#quiz-step').textContent = String(qz.i + 1);
+    $('#quiz-item-tag').textContent = qz.name + ' · ' + formatNum(qz.price) + '원';
+    $('#quiz-bar').style.width = ((qz.i + 1) / QUESTIONS.length * 100) + '%';
+    $('#q-cat').textContent = q.cat;
+    $('#q-max').textContent = '+' + q.max + '점';
+    $('#q-text').textContent = q.text;
+    var box = $('#q-options');
+    box.innerHTML = '';
+    q.opts.forEach(function(o, idx){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'q-opt';
+      b.dataset.idx = String(idx);
+      b.innerHTML = '<span class="q-opt-label">' + esc(o.label) + '</span><span class="q-opt-score num">+' + o.score + '</span>';
+      b.addEventListener('click', function(){ answer(idx, b); });
+      box.appendChild(b);
+    });
+    var rp = REAPERS[state.reaper || 'male'];
+    $('#quiz-portrait').src = rp.img;
+    if (qz.i === 0 && qz.answers.length === 0) $('#q-reaction').textContent = rp.intro;
+    var card = $('#quiz-card');
+    card.classList.remove('enter');
+    void card.offsetWidth;
+    card.classList.add('enter');
+  }
+
+  function answer(idx, btn){
+    if (state.locked) return;
+    state.locked = true;
+    ensureAudio();
+    var qz = state.quiz;
+    var q = QUESTIONS[qz.i];
+    var o = q.opts[idx];
+    $$('#q-options .q-opt').forEach(function(b){
+      b.disabled = true;
+      if (b === btn) b.classList.add('picked');
+    });
+    var rp = REAPERS[state.reaper || 'male'];
+    var line = q.react[state.reaper || 'male'][idx] || '';
+    var bubble = $('#q-reaction');
+    bubble.textContent = line;
+    bubble.classList.remove('pop');
+    void bubble.offsetWidth;
+    bubble.classList.add('pop');
+    qz.answers.push({ q: qz.i, idx: idx, score: o.score, label: o.label });
+    setTimeout(function(){
+      state.locked = false;
+      if (state.view !== 'quiz') return;
+      if (qz.i < QUESTIONS.length - 1){
+        qz.i++;
+        renderQuiz();
+        scrollToTop();
+      } else {
+        finishQuiz();
+      }
+    }, 680);
+  }
+
+  function quizBack(){
+    if (state.locked) return;
+    var qz = state.quiz;
+    if (!qz) { showView('main'); return; }
+    if (qz.i > 0){
+      qz.i--;
+      qz.answers.pop();
+      renderQuiz();
+      scrollToTop();
+    } else {
+      showView('main');
+    }
+  }
+
+  function finishQuiz(){
+    var qz = state.quiz;
+    var score = qz.answers.reduce(function(a, b){ return a + b.score; }, 0);
+    var v = verdictOf(score);
+    var wage = state.wage > 0 ? state.wage : DEFAULT_WAGE;
+    state.verdict = {
+      score: score, v: v, hours: qz.price / wage, name: qz.name, price: qz.price,
+      reason: qz.reason, answers: qz.answers.slice(), reaper: state.reaper || 'male', acted: false
+    };
+    showView('verdict');
+    renderVerdict();
+  }
+
+  /* ---------- verdict ---------- */
+  function animateScore(el, target){
+    var start = (window.performance && performance.now) ? performance.now() : Date.now();
+    var dur = 760;
+    if (el._raf) cancelAnimationFrame(el._raf);
+    function step(now){
+      var p = Math.min(1, (now - start) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      el.textContent = String(Math.round(target * e));
+      if (p < 1) el._raf = requestAnimationFrame(step);
+      else el.textContent = String(target);
+    }
+    el._raf = requestAnimationFrame(step);
+  }
+
+  function renderVerdict(){
+    var d = state.verdict;
+    var vd = VERDICTS[d.v];
+    document.body.dataset.verdict = d.v;
+    var tag = $('#v-tag');
+    tag.textContent = vd.tag;
+    tag.className = 'verdict-tag ' + (d.v === 'survive' ? 'survive' : d.v);
+    $('#v-item').textContent = d.name + ' · ' + formatNum(d.price) + '원';
+    $('#v-quote').textContent = vd.quote;
+    $('#v-advice').textContent = vd.advice[d.reaper];
+    $('#v-portrait').src = REAPERS[d.reaper].img;
+
+    var hours = d.hours;
+    if (!isFinite(hours) || hours < 0.1){
+      $('#v-hours').textContent = '0.1';
+      $('#v-hours-unit').textContent = '시간 미만';
+    } else {
+      $('#v-hours').textContent = formatHours(hours);
+      $('#v-hours-unit').textContent = '시간';
+    }
+
+    var bd = $('#v-breakdown');
+    bd.innerHTML = '';
+    QUESTIONS.forEach(function(q, i){
+      var a = null;
+      d.answers.forEach(function(x){ if (x.q === i) a = x; });
+      var got = a ? a.score : 0;
+      var pct = q.max > 0 ? (got / q.max * 100) : 0;
+      var row = document.createElement('div');
+      row.className = 'bd-row';
+      row.innerHTML =
+        '<div class="bd-head"><span class="bd-name">' + esc(q.cat) + '</span>' +
+        '<span class="bd-val num">' + got + '<span class="bd-max"> / ' + q.max + '</span></span></div>' +
+        '<div class="bd-bar"><div class="bd-fill' + (got === 0 ? ' zero' : '') + '" data-w="' + pct + '%"></div></div>';
+      bd.appendChild(row);
+    });
+
+    $('#v-score').textContent = '0';
+    animateScore($('#v-score'), d.score);
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        $$('#v-breakdown .bd-fill').forEach(function(f){ f.style.width = f.dataset.w; });
+      });
+    });
+
+    var buy = $('#btn-buy'), save = $('#btn-save'), cd = $('#cooldown-wrap');
+    cd.classList.remove('done');
+    $('#cooldown-note').textContent = '10초 동안 감정이 가라앉기를 기다립니다. 그동안에는 살 수 없습니다.';
+    $('#cooldown-fill').style.width = '100%';
+    $('#cooldown-num').textContent = '00:10';
+    buy.classList.remove('ready');
+    if (d.v === 'survive'){
+      cd.hidden = true;
+      buy.disabled = false;
+      buy.textContent = '삽니다 · 승인';
+      buy.className = 'btn approve';
+      save.textContent = '안 삽니다 · 생존';
+      save.className = 'btn line';
+    } else {
+      cd.hidden = false;
+      buy.disabled = true;
+      buy.textContent = '그래도 삽니다';
+      buy.className = 'btn ghost-danger';
+      save.textContent = '안 삽니다 · 생존';
+      save.className = 'btn primary';
+      startCooldown(10000);
+    }
+  }
+
+  function startCooldown(ms){
+    stopCooldown();
+    var num = $('#cooldown-num'), fill = $('#cooldown-fill'), buy = $('#btn-buy');
+    var end = Date.now() + ms;
+    function tick(){
+      var left = Math.max(0, end - Date.now());
+      var sec = Math.ceil(left / 1000);
+      num.textContent = '00:' + pad2(Math.min(10, sec));
+      fill.style.width = (left / ms * 100) + '%';
+      if (left > 0){
+        buy.textContent = '그래도 삽니다 · ' + (left / 1000).toFixed(1) + '초';
+      } else {
+        stopCooldown();
+        buy.textContent = '그래도 삽니다';
+        buy.disabled = false;
+        buy.classList.add('ready');
+        $('#cooldown-wrap').classList.add('done');
+        $('#cooldown-num').textContent = '00:00';
+        $('#cooldown-note').textContent = '냉각 완료. 그래도 사고 싶다면, 직접 누르십시오.';
+      }
+    }
+    tick();
+    state.cdTimer = setInterval(tick, 100);
+  }
+  function stopCooldown(){
+    if (state.cdTimer){ clearInterval(state.cdTimer); state.cdTimer = null; }
+  }
+
+  /* ---------- records & actions ---------- */
+  function badgeClass(r){
+    if (r.action === 'flatline') return 'b-flat';
+    if (r.action === 'approved') return 'b-ok';
+    if (r.action === 'saved'){
+      if (r.verdict === 'cut') return 'b-cut';
+      if (r.verdict === 'hold') return 'b-hold';
+      return 'b-surv';
+    }
+    return 'b-cut';
+  }
+  function addRecord(d, action){
+    var badge = action === 'flatline' ? '심정지'
+      : action === 'approved' ? '승인'
+      : (d.v === 'cut' ? 'CUT' : d.v === 'hold' ? '보류' : '생존');
+    var rec = {
+      id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+      ts: Date.now(),
+      name: d.name,
+      price: d.price,
+      reason: d.reason || '',
+      verdict: d.v,
+      score: d.score,
+      hours: Math.round(d.hours * 10) / 10,
+      action: action,
+      badge: badge,
+      reaper: d.reaper
+    };
+    state.records.push(rec);
+    saveRecords();
+    if (action === 'saved') state.reviveUntil = Date.now() + 5000;
+    return rec;
+  }
+
+  function renderOutcome(rec){
+    var card = $('#outcome-card');
+    card.dataset.kind = rec.action;
+    var ecg = $('#o-ecg'), label = $('#o-label'), amt = $('#o-amount'), title = $('#o-title'), msg = $('#o-msg');
+    $('#o-item').textContent = rec.name + ' · ' + formatNum(rec.price) + '원';
+    $('#o-sub').textContent = '심문 ' + rec.score + '점 · ' + VERDICTS[rec.verdict].tag;
+    if (rec.action === 'saved'){
+      ecg.innerHTML = aliveEcgSvg('fast');
+      label.textContent = '생존';
+      amt.textContent = '+' + formatNum(rec.price) + '원';
+      amt.className = 'outcome-amount num';
+      title.textContent = '합리적입니다.';
+      msg.textContent = formatNum(rec.price) + '원의 손실을 방어했습니다.';
+    } else if (rec.action === 'flatline'){
+      ecg.innerHTML = flatEcgSvg('out');
+      label.textContent = '심정지';
+      amt.textContent = '-' + formatNum(rec.price) + '원';
+      amt.className = 'outcome-amount num';
+      title.textContent = '통장 심정지.';
+      msg.textContent = '장례식은 다음 달 카드값 명세서에서 뵙겠습니다.';
+    } else {
+      ecg.innerHTML = aliveEcgSvg('calm');
+      label.textContent = '승인';
+      amt.textContent = formatNum(rec.price) + '원';
+      amt.className = 'outcome-amount num';
+      title.textContent = '구매 승인 기록';
+      msg.textContent = '합리적인 지출입니다. 명부에 승인으로 남겼습니다.';
+    }
+    showView('outcome');
+  }
+
+  function showSlashOverlay(cb){
+    var ov = $('#overlay-slash');
+    ov.hidden = false;
+    ov.classList.remove('run');
+    void ov.offsetWidth;
+    ov.classList.add('run');
+    setTimeout(function(){
+      ov.hidden = true;
+      ov.classList.remove('run');
+      cb();
+    }, 1350);
+  }
+  function showFlatOverlay(cb){
+    var ov = $('#overlay-flat');
+    ov.hidden = false;
+    ov.classList.remove('run');
+    void ov.offsetWidth;
+    ov.classList.add('run');
+    setTimeout(function(){
+      ov.hidden = true;
+      ov.classList.remove('run');
+      cb();
+    }, 2000);
+  }
+
+  function onSaveAction(){
+    ensureAudio();
+    var d = state.verdict;
+    if (!d || d.acted) return;
+    d.acted = true;
+    var rec = addRecord(d, 'saved');
+    playCut();
+    showSlashOverlay(function(){ renderOutcome(rec); });
+  }
+  function onBuyAction(){
+    ensureAudio();
+    var d = state.verdict;
+    if (!d || d.acted) return;
+    if (d.v === 'survive'){
+      d.acted = true;
+      var rec = addRecord(d, 'approved');
+      renderOutcome(rec);
+    } else {
+      if ($('#btn-buy').disabled) return;
+      d.acted = true;
+      var rec2 = addRecord(d, 'flatline');
+      playFlatline();
+      showFlatOverlay(function(){ renderOutcome(rec2); });
+    }
+  }
+
+  /* ---------- sound state ui ---------- */
+  function syncSoundUi(){
+    var sw = $('#sound-switch');
+    if (sw){
+      sw.setAttribute('aria-checked', state.sound ? 'true' : 'false');
+      sw.classList.toggle('on', state.sound);
+    }
+    var mt = $('#mute-toggle');
+    if (mt){
+      mt.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
+      mt.classList.toggle('muted', !state.sound);
+      mt.setAttribute('aria-label', state.sound ? '소리 끄기' : '소리 켜기');
+    }
+  }
+  function setSound(on, announce){
+    state.sound = !!on;
+    lsSet(LS.sound, state.sound ? 'on' : 'off');
+    syncSoundUi();
+    if (state.sound){
+      ensureAudio();
+      syncBgm();
+      playCut();
+    } else {
+      stopBgm();
+    }
+    if (announce) toast(state.sound ? '소리를 켰습니다.' : '소리를 껐습니다.');
+  }
+
+  /* ---------- records view ---------- */
+  function renderRecords(){
+    var t = totals();
+    $('#rec-saved').textContent = formatNum(t.saved) + '원';
+    $('#rec-lost').textContent = formatNum(t.lost) + '원';
+    var denom = t.saved + t.lost;
+    var rate = denom > 0 ? Math.round(t.saved / denom * 1000) / 10 : null;
+    $('#rec-rate').textContent = rate === null ? '—' : (rate % 1 === 0 ? rate.toFixed(0) : rate.toFixed(1)) + '%';
+    $('#rec-rate-bar').style.width = (rate === null ? 0 : Math.max(0, Math.min(100, rate))) + '%';
+    $('#rec-count').textContent = state.records.length + '건';
+    var list = $('#rec-list'), empty = $('#rec-empty');
+    list.innerHTML = '';
+    if (!state.records.length){
+      empty.hidden = false;
+      return;
+    }
+    empty.hidden = true;
+    var sorted = state.records.slice().sort(function(a, b){ return b.ts - a.ts; });
+    sorted.forEach(function(r){
+      var el = document.createElement('article');
+      el.className = 'rec';
+      el.dataset.id = r.id;
+      var amtCls = r.action === 'saved' ? 'saved' : r.action === 'flatline' ? 'lost' : 'approved';
+      var amtTxt = r.action === 'saved' ? '+' + formatNum(r.price) + '원'
+        : r.action === 'flatline' ? '-' + formatNum(r.price) + '원'
+        : formatNum(r.price) + '원';
+      el.innerHTML =
+        '<div class="rec-top">' +
+          '<span class="badge ' + badgeClass(r) + '">' + esc(r.badge) + '</span>' +
+          '<span class="rec-date num">' + fmtDate(r.ts) + '</span>' +
+        '</div>' +
+        '<div class="rec-name">' + esc(r.name) + '</div>' +
+        (r.reason ? '<div class="rec-reason">“' + esc(r.reason) + '”</div>' : '') +
+        '<div class="rec-meta">심문 ' + (Number(r.score) || 0) + '점 · 노동 ' + hoursLabel(Number(r.hours)) + '</div>' +
+        '<div class="rec-bot">' +
+          '<div class="rec-amount num ' + amtCls + '">' + amtTxt + '</div>' +
+          '<button type="button" class="rec-del" data-id="' + esc(r.id) + '">삭제</button>' +
+        '</div>';
+      list.appendChild(el);
+    });
+  }
+
+  function onListClick(e){
+    var btn = e.target && e.target.closest ? e.target.closest('.rec-del') : null;
+    if (!btn) return;
+    var id = btn.dataset.id;
+    if (btn.dataset.armed === '1'){
+      state.records = state.records.filter(function(r){ return r.id !== id; });
+      saveRecords();
+      renderRecords();
+      toast('명부에서 지웠습니다.');
+      return;
+    }
+    $$('#rec-list .rec-del').forEach(function(b){
+      if (b !== btn){ b.dataset.armed = '0'; b.textContent = '삭제'; b.classList.remove('armed'); }
+    });
+    btn.dataset.armed = '1';
+    btn.textContent = '정말 삭제?';
+    btn.classList.add('armed');
+    clearTimeout(state.delTimer);
+    state.delTimer = setTimeout(function(){
+      if (btn.isConnected){ btn.dataset.armed = '0'; btn.textContent = '삭제'; btn.classList.remove('armed'); }
+    }, 2600);
+  }
+
+  /* ---------- settings ---------- */
+  function resetClearBtn(){
+    state.clearArmed = false;
+    clearTimeout(state.clearTimer);
+    var b = $('#btn-clear-all');
+    b.textContent = '명부 전체 비우기';
+    b.classList.remove('armed');
+  }
+  function renderSettings(){
+    syncSoundUi();
+    resetClearBtn();
+    applyReaper();
+    syncWageDisplays();
+  }
+
+  /* ---------- init & events ---------- */
+  function init(){
+    var savedReaper = lsGet(LS.reaper);
+    if (savedReaper === 'male' || savedReaper === 'female') state.reaper = savedReaper;
+    var rawWage = parseInt(digitsOnly(lsGet(LS.wage)), 10);
+    if (rawWage && rawWage > 0) state.wage = rawWage;
+    var rawSalary = parseInt(digitsOnly(lsGet(LS.salary)), 10);
+    if (rawSalary && rawSalary > 0) state.salary = rawSalary;
+    var rawHours = parseInt(digitsOnly(lsGet(LS.hours)), 10);
+    if (rawHours && rawHours > 0) state.hours = rawHours;
+    state.records = loadRecords();
+    state.sound = lsGet(LS.sound) !== 'off';
+    $('#in-wage').value = formatNum(state.wage);
+    $('#flat-ecg').innerHTML = flatEcgSvg('big');
+
+    bindPriceInput();
+    bindWageInput();
+    bindWageCalc();
+    wcRoots().forEach(function(root){
+      var e = wcEls(root);
+      e.salary.value = state.salary > 0 ? formatNum(state.salary) : '';
+      e.hours.value = String(state.hours);
+    });
+    renderWageCalc();
+
+    var wcToggle = $('#wage-calc-toggle');
+    var wcMain = $('#wage-calc-main');
+    if (wcToggle && wcMain){
+      wcToggle.addEventListener('click', function(){
+        ensureAudio();
+        var open = wcMain.hidden;
+        wcMain.hidden = !open;
+        wcToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) renderWageCalc();
+      });
+    }
+
+    $('#btn-start').addEventListener('click', startInterrogation);
+    $('#quiz-back').addEventListener('click', quizBack);
+    $('#btn-save').addEventListener('click', onSaveAction);
+    $('#btn-buy').addEventListener('click', onBuyAction);
+    $('#o-records').addEventListener('click', function(){ showView('records'); });
+    $('#o-again').addEventListener('click', function(){
+      $('#in-name').value = '';
+      $('#in-price').value = '';
+      $('#in-reason').value = '';
+      hideFormError();
+      showView('main');
+    });
+    $('#rec-list').addEventListener('click', onListClick);
+
+    $('#tabbar').addEventListener('click', function(e){
+      var b = e.target && e.target.closest ? e.target.closest('.tab') : null;
+      if (!b) return;
+      ensureAudio();
+      showView(b.dataset.tab);
+    });
+
+    document.addEventListener('click', function(e){
+      var card = e.target && e.target.closest ? e.target.closest('.pick-card') : null;
+      if (!card) return;
+      var g = card.dataset.reaper;
+      if (g !== 'male' && g !== 'female') return;
+      ensureAudio();
+      var fromSelect = !!card.closest('#view-select');
+      state.reaper = g;
+      lsSet(LS.reaper, g);
+      applyReaper();
+      if (fromSelect){
+        card.classList.add('chosen');
+        setTimeout(function(){
+          card.classList.remove('chosen');
+          showView('main');
+        }, 240);
+      } else {
+        toast('담당 저승사자를 바꿨습니다.');
+      }
+    });
+
+    $('#sound-switch').addEventListener('click', function(){
+      setSound(!state.sound, true);
+    });
+
+    syncSoundUi();
+
+    var muteBtn = $('#mute-toggle');
+    if (muteBtn){
+      muteBtn.addEventListener('click', function(){
+        setSound(!state.sound, true);
+      });
+    }
+
+    // 첫 사용자 탭에서 BGM 자동 재생 (소리 꺼져 있으면 무음 유지)
+    var armBgm = function(){ if (state.sound) startBgm(); };
+    document.addEventListener('pointerdown', armBgm, true);
+    document.addEventListener('touchstart', armBgm, { capture: true, passive: true });
+    document.addEventListener('click', armBgm, true);
+    document.addEventListener('keydown', armBgm, true);
+
+    $('#btn-clear-all').addEventListener('click', function(){
+      if (!state.records.length){ toast('비울 명부가 없습니다.'); return; }
+      if (state.clearArmed){
+        state.records = [];
+        saveRecords();
+        resetClearBtn();
+        renderRecords();
+        renderSettings();
+        toast('명부를 전부 비웠습니다.');
+      } else {
+        state.clearArmed = true;
+        this.textContent = '정말 전부 비울까요? 한 번 더 누르십시오';
+        this.classList.add('armed');
+        clearTimeout(state.clearTimer);
+        var self = this;
+        state.clearTimer = setTimeout(function(){
+          state.clearArmed = false;
+          if (self.isConnected){ self.textContent = '명부 전체 비우기'; self.classList.remove('armed'); }
+        }, 3200);
+      }
+    });
+
+    // entering inputs clears any error styling
+    $$('#view-main input').forEach(function(inp){
+      inp.addEventListener('input', function(){
+        inp.classList.remove('invalid');
+        if (!$('#form-error').hidden) $('#form-error').hidden = true;
+      });
+    });
+
+    applyReaper();
+    if (state.reaper) showView('main');
+    else showView('select');
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>
