@@ -680,6 +680,61 @@
   .welcome-err{ line-height: 1.55; }
   .cloud-err-line, .set-desc{ overflow-wrap: anywhere; }
 
+  /* ================= v1.1 공유 카드 · 카카오톡 공유 · 월간 생존 리포트 ================= */
+  .share-row{ display:flex; gap: 10px; }
+  .share-row .btn{
+    flex: 1 1 0; min-width: 0; min-height: 52px; padding: 0 10px;
+    display:flex; align-items:center; justify-content:center; gap: 7px;
+    font-size: 14px; letter-spacing: 0; white-space: nowrap;
+  }
+  .share-row .btn svg{ width: 18px; height: 18px; flex: none; }
+  .share-row .btn.share-card{ background:#151515; border-color:#3A3A3A; color:#EFEFEF; }
+  .share-row .btn.share-card:active{ background:#1F1F1F; border-color: var(--crimson); }
+  .share-row .btn.kakao{ background:#FEE500; border-color:#FEE500; color:#191600; box-shadow: 0 8px 22px rgba(254,229,0,.14); }
+  .share-row .btn.kakao:active{ background:#F2D900; border-color:#F2D900; }
+  html[lang="en"] .share-row .btn{ font-size: 14.5px; }
+
+  /* monthly survival report (명부 최상단) */
+  .report-card{
+    padding: 15px 15px 14px; margin-bottom: 12px;
+    background: linear-gradient(180deg, #171012 0%, #131012 55%, #101010 100%);
+    border-color:#2E1A21;
+    box-shadow: 0 14px 34px rgba(0,0,0,.32);
+  }
+  .rpt-head{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+  .rpt-title{ font-family: var(--serif); font-size: 13.5px; font-weight: 800; letter-spacing: .04em; color: var(--crimson-soft); }
+  .rpt-count{ font-family: var(--mono); font-size: 11.5px; font-weight: 600; color:#8A8A8A; white-space: nowrap; }
+  .rpt-nav{ display:flex; align-items:center; justify-content:space-between; gap: 10px; margin-top: 10px; }
+  .rpt-arrow{
+    width: 46px; height: 44px; flex: none; padding: 0;
+    display:flex; align-items:center; justify-content:center;
+    border-radius: 13px; border: 1px solid #2E2A2C; background:#1A1718; color:#EDEDED; cursor:pointer;
+    transition: background .14s, border-color .14s, color .14s, opacity .14s, transform .1s;
+  }
+  .rpt-arrow svg{ width: 20px; height: 20px; }
+  .rpt-arrow:active:not(:disabled){ background:#262023; border-color: var(--crimson); color:#fff; transform: scale(.96); }
+  .rpt-arrow:disabled{ opacity:.3; cursor: default; }
+  .rpt-month{ flex: 1; min-width: 0; text-align:center; font-family: var(--mono); font-size: 19px; font-weight: 700; letter-spacing: -0.02em; color: var(--ink); white-space: nowrap; }
+  .rpt-hero{ margin-top: 12px; }
+  .rpt-hero-label{ font-family: var(--serif); font-size: 12.5px; font-weight: 700; letter-spacing: .03em; color: var(--mute); }
+  .rpt-hero-val{ margin-top: 2px; font-size: 33px; font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; color: var(--ink); overflow-wrap: anywhere; }
+  .rpt-bar{ height: 6px; border-radius: 99px; background:#27131B; overflow:hidden; margin: 10px 0 12px; }
+  .rpt-bar-fill{ height:100%; width:0; border-radius: 99px; background: linear-gradient(90deg, #8C1230, var(--crimson) 55%, #FF6B84); transition: width .55s cubic-bezier(.2,.8,.2,1); }
+  .rpt-grid{ display:grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rpt-cell{ padding: 10px 11px 10px; background: rgba(255,255,255,.035); border: 1px solid #262224; border-radius: 13px; min-width: 0; min-height: 70px; display:flex; flex-direction:column; justify-content: space-between; }
+  .rpt-cell-label{ font-family: var(--serif); font-size: 11.5px; font-weight: 700; letter-spacing: .02em; color: var(--mute); line-height: 1.4; }
+  .rpt-cell-val{ margin-top: 4px; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.32; color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; }
+  .rpt-cell.hours .rpt-cell-val{ color:#FFD6DD; }
+  .rpt-cell.flat .rpt-cell-val{ color: var(--crimson-bright); }
+  .rpt-cell.appr .rpt-cell-val{ color:#CFCFCF; }
+  .rpt-note{ margin: 9px 0 0; font-family: var(--serif); font-size: 11px; font-weight: 400; color:#777; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere; }
+  .rpt-share{ margin-top: 12px; min-height: 50px; padding: 0 12px; display:flex; align-items:center; justify-content:center; gap: 8px; font-size: 15px; }
+  .rpt-share svg{ width: 18px; height: 18px; flex: none; }
+  html[lang="en"] .rpt-title{ font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; }
+  html[lang="en"] .rpt-cell-label{ font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; }
+  html[lang="en"] .rpt-hero-label{ text-transform: uppercase; letter-spacing: .05em; }
+  html[lang="en"] .rpt-hero-val{ font-size: 31px; }
+
 </style>
 </head>
 <body data-view="welcome" data-lang="ko">
@@ -936,6 +991,16 @@
       </div>
       <button id="btn-buy" class="btn ghost-danger" type="button" disabled>그래도 삽니다</button>
       <button id="btn-save" class="btn primary" type="button">안 삽니다 · 생존</button>
+      <div class="share-row">
+        <button id="btn-share-verdict" class="btn line share-card" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+          <span data-i18n="share_result">결과 이미지 공유</span>
+        </button>
+        <button id="btn-kakao-verdict" class="btn kakao" type="button" data-ko-only>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.3 2.8 10.3c0 2.5 1.6 4.7 4.1 6.1l-1 3.6c-.1.3.3.5.5.3l4.2-2.8c.5.1.9.1 1.4.1 5.1 0 9.2-3.3 9.2-7.3S17.1 3 12 3z"/></svg>
+          <span data-i18n="kakao_share">카카오톡으로 공유</span>
+        </button>
+      </div>
     </div>
 
     <div class="card breakdown">
@@ -971,6 +1036,16 @@
       </div>
     </div>
     <div class="outcome-actions">
+      <div class="share-row">
+        <button id="o-share" class="btn line share-card" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+          <span data-i18n="share_result">결과 이미지 공유</span>
+        </button>
+        <button id="o-kakao" class="btn kakao" type="button" data-ko-only>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.9 3 2.8 6.3 2.8 10.3c0 2.5 1.6 4.7 4.1 6.1l-1 3.6c-.1.3.3.5.5.3l4.2-2.8c.5.1.9.1 1.4.1 5.1 0 9.2-3.3 9.2-7.3S17.1 3 12 3z"/></svg>
+          <span data-i18n="kakao_share">카카오톡으로 공유</span>
+        </button>
+      </div>
       <button id="o-records" class="btn line" type="button" data-i18n="o_records">명부 보기</button>
       <button id="o-again" class="btn primary" type="button" data-i18n="o_again">새 심문 접수</button>
     </div>
@@ -982,6 +1057,51 @@
       <h1 data-i18n="rec_title">명부</h1>
       <p data-i18n="rec_sub">살아남은 돈과 심정지한 돈의 기록입니다.</p>
     </header>
+
+    <!-- 월간 생존 리포트 -->
+    <section class="card report-card" id="monthly-report" aria-labelledby="rpt-title">
+      <div class="rpt-head">
+        <div class="rpt-title" id="rpt-title" data-i18n="rpt_title">월간 생존 리포트</div>
+        <span class="rpt-count num" id="rpt-count">0건</span>
+      </div>
+      <div class="rpt-nav">
+        <button type="button" class="rpt-arrow" id="rpt-prev" aria-label="이전 달" data-i18n-aria="rpt_prev_aria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div class="rpt-month" id="rpt-month" aria-live="polite">2026년 12월</div>
+        <button type="button" class="rpt-arrow" id="rpt-next" aria-label="다음 달" data-i18n-aria="rpt_next_aria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rpt-hero">
+        <div class="rpt-hero-label" data-i18n="rpt_kept">이번 달 지켜낸 돈</div>
+        <div class="rpt-hero-val num" id="rpt-saved">0원</div>
+      </div>
+      <div class="rpt-bar" aria-hidden="true"><div class="rpt-bar-fill" id="rpt-rate-bar"></div></div>
+      <div class="rpt-grid">
+        <div class="rpt-cell hours">
+          <div class="rpt-cell-label" data-i18n="rpt_hours">아낀 내 노동시간</div>
+          <div class="rpt-cell-val num" id="rpt-hours">0.0시간</div>
+        </div>
+        <div class="rpt-cell">
+          <div class="rpt-cell-label" data-i18n="rpt_rate">생존율</div>
+          <div class="rpt-cell-val num" id="rpt-rate">—</div>
+        </div>
+        <div class="rpt-cell flat">
+          <div class="rpt-cell-label" data-i18n="rpt_flat">심정지</div>
+          <div class="rpt-cell-val num" id="rpt-flatline">0건 · 0원</div>
+        </div>
+        <div class="rpt-cell appr">
+          <div class="rpt-cell-label" data-i18n="rpt_approved">구매 강행</div>
+          <div class="rpt-cell-val num" id="rpt-approved">0건 · 0원</div>
+        </div>
+      </div>
+      <p class="rpt-note" data-i18n="rpt_note">생존율 = 지켜낸 돈 ÷ (지켜낸 돈 + 구매 강행)</p>
+      <button type="button" class="btn line rpt-share" id="btn-report-share">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+        <span data-i18n="rpt_share">리포트 이미지 공유</span>
+      </button>
+    </section>
 
     <div class="sum-grid">
       <div class="card sum-card saved">
@@ -1327,6 +1447,39 @@
   "o_sub_tpl": "심문 {score}점 · {tag}",
   "o_records": "명부 보기",
   "o_again": "새 심문 접수",
+  "share_result": "결과 이미지 공유",
+  "rpt_share": "리포트 이미지 공유",
+  "kakao_share": "카카오톡으로 공유",
+  "rpt_title": "월간 생존 리포트",
+  "rpt_prev_aria": "이전 달",
+  "rpt_next_aria": "다음 달",
+  "rpt_kept": "이번 달 지켜낸 돈",
+  "rpt_hours": "아낀 내 노동시간",
+  "rpt_rate": "생존율",
+  "rpt_flat": "심정지",
+  "rpt_approved": "구매 강행",
+  "rpt_note": "생존율 = 지켜낸 돈 ÷ (지켜낸 돈 + 구매 강행)",
+  "rpt_count": "{n}건",
+  "rpt_count_one": "{n}건",
+  "rpt_count_amt": "{n}건 · {amt}",
+  "share_saved_photo": "사진 앨범에 저장했습니다.",
+  "share_done": "공유했습니다.",
+  "share_downloaded": "이미지를 저장했습니다.",
+  "share_fail": "공유 이미지를 만들지 못했습니다. 잠시 후 다시 시도해 주십시오.",
+  "kakao_opening": "카카오톡 공유 창을 열었어요.",
+  "kakao_unset": "카카오톡 공유는 아직 준비 중이에요. 결과 이미지로 대신 보내 드릴게요.",
+  "kakao_failed": "카카오톡 공유를 열지 못해 결과 이미지로 대신했습니다.",
+  "kakao_card_title": "통장심판 · {stamp}",
+  "kakao_card_desc": "{name} · {price} · 심문 {score}점 · 노동 {hours} — {quote}",
+  "kakao_card_btn": "나도 내 통장 심판받기",
+  "stamp_cap": "저승사자 판정",
+  "stamp_saved": "생존 · 구제됨",
+  "stamp_flatline": "심정지 선고",
+  "stamp_approved": "구매 허가",
+  "stamp_hold": "보류",
+  "card_score_label": "심문 점수",
+  "card_labor_label": "노동 환산",
+  "card_footer": "App Store · 통장심판",
   "cut_sub": "통장심판 · 손실 방어",
   "flat_beep": "삐",
   "flat_title": "통장 심정지",
@@ -1685,6 +1838,39 @@
   "o_sub_tpl": "Score {score} · {tag}",
   "o_records": "View the ledger",
   "o_again": "New interrogation",
+  "share_result": "Share Result Card",
+  "rpt_share": "Share Monthly Report",
+  "kakao_share": "Share to KakaoTalk",
+  "rpt_title": "Monthly survival report",
+  "rpt_prev_aria": "Previous month",
+  "rpt_next_aria": "Next month",
+  "rpt_kept": "Money kept this month",
+  "rpt_hours": "Hours saved",
+  "rpt_rate": "Survival rate",
+  "rpt_flat": "Flatlines",
+  "rpt_approved": "Purchases made",
+  "rpt_note": "Survival rate = money kept ÷ (money kept + purchases made)",
+  "rpt_count": "{n} entries",
+  "rpt_count_one": "{n} entry",
+  "rpt_count_amt": "{n}× · {amt}",
+  "share_saved_photo": "Saved to Photos.",
+  "share_done": "Shared.",
+  "share_downloaded": "Image saved.",
+  "share_fail": "Could not create the share image. Please try again.",
+  "kakao_opening": "Opening KakaoTalk share.",
+  "kakao_unset": "KakaoTalk sharing isn’t set up yet — sharing the result image instead.",
+  "kakao_failed": "Couldn’t open KakaoTalk — shared the result image instead.",
+  "kakao_card_title": "BANK JUDGMENT · {stamp}",
+  "kakao_card_desc": "{name} · {price} · score {score} · labor {hours} — {quote}",
+  "kakao_card_btn": "Put my account on trial",
+  "stamp_cap": "VERDICT",
+  "stamp_saved": "SURVIVED",
+  "stamp_flatline": "FLATLINE",
+  "stamp_approved": "APPROVED",
+  "stamp_hold": "HOLD",
+  "card_score_label": "SCORE",
+  "card_labor_label": "LABOR",
+  "card_footer": "BANK JUDGMENT · iOS",
   "cut_sub": "BANK JUDGMENT · LOSS DEFENDED",
   "flat_beep": "BEEP",
   "flat_title": "ACCOUNT FLATLINE",
@@ -2055,6 +2241,7 @@
     quiz: null,
     verdict: null,
     lastOutcome: null,
+    reportYM: null,
     cdTimer: null,
     reviveUntil: 0,
     reviveTimer: null,
@@ -2375,6 +2562,7 @@
     $$('[data-i18n-alt]').forEach(function(el){ var k = el.dataset.i18nAlt; if (k) el.alt = t(k); });
     $$('[data-i18n-aria]').forEach(function(el){ var k = el.dataset.i18nAria; if (k) el.setAttribute('aria-label', t(k)); });
     $$('[data-en-only]').forEach(function(el){ el.hidden = lang !== 'en'; });
+    $$('[data-ko-only]').forEach(function(el){ el.hidden = lang !== 'ko'; });
     var disc = $('#verdict-disclaimer'); if (disc) disc.innerHTML = t('disclaimer');
     var qb = $('#quiz-back'); if (qb) qb.setAttribute('aria-label', t('quiz_back_aria'));
     refreshCurrencyTexts();
@@ -3181,6 +3369,669 @@
     }
   }
 
+  /* ============================================================
+     공유 카드 (Canvas → PNG 1080×1350) · 카카오톡 공유 · 월간 생존 리포트 (v1.1)
+     ============================================================ */
+
+  /* 카카오톡 공유: developers.kakao.com 에서 「통장심판」 앱을 등록한 뒤
+     JavaScript 키를 아래 KAKAO_JS_KEY 한 줄에 넣으면 카카오톡 공유가 켜집니다.
+     (비워 두면 [카카오톡으로 공유] 버튼은 안내 토스트 후 결과 이미지 공유로 폴백합니다.) */
+  var KAKAO_JS_KEY = '5bc0564d3a6ebb502a0da36c285ca871';   // 통장심판 Kakao 앱 ID 1718208 · Web https://jellyfish1004.github.io
+  var KAKAO_SDK_URL = 'https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js';
+  var BJ_WEB_URL = 'https://jellyfish1004.github.io/bank-judgment/';
+  var BJ_KAKAO_IMG_URL = 'https://jellyfish1004.github.io/bank-judgment/icon-512.png';
+  var CARD_W = 1080, CARD_H = 1350;
+  var CARD_FONT = {
+    sans: "'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif",
+    serif: "'Hahmlet', 'Nanum Myeongjo', 'AppleMyungjo', 'Noto Serif KR', serif",
+    brush: "'Nanum Brush Script', 'Hahmlet', 'Nanum Myeongjo', serif",
+    mono: "'JetBrains Mono', 'Pretendard', ui-monospace, 'SF Mono', Menlo, monospace"
+  };
+  var MONTH_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+  function kakaoJsKey(){
+    var w = (typeof window.__BJ_KAKAO_JS_KEY === 'string') ? window.__BJ_KAKAO_JS_KEY.trim() : '';
+    return w || String(KAKAO_JS_KEY || '').trim();
+  }
+
+  /* ---------- 월간 생존 리포트 집계 ---------- */
+  function currentYM(){ var d = new Date(); return { y: d.getFullYear(), m: d.getMonth() }; }
+  function reportYM(){ if (!state.reportYM) state.reportYM = currentYM(); return state.reportYM; }
+  function isCurrentYM(ym){ var c = currentYM(); return ym.y === c.y && ym.m === c.m; }
+  function sameYearMonth(ts, ym){ var d = new Date(ts); return d.getFullYear() === ym.y && d.getMonth() === ym.m; }
+  function monthRecords(ym){
+    return state.records.filter(function(r){ return sameYearMonth(r.ts, ym) && recCur(r) === state.currency; });
+  }
+  function monthStats(ym){
+    var recs = monthRecords(ym);
+    var saved = 0, flatline = 0, approved = 0, flatN = 0, apprN = 0;
+    recs.forEach(function(r){
+      if (r.action === 'saved') saved += r.price;
+      else if (r.action === 'flatline'){ flatline += r.price; flatN++; }
+      else if (r.action === 'approved'){ approved += r.price; apprN++; }
+    });
+    var wage = wageOf() > 0 ? wageOf() : defaultWage();
+    var denom = saved + approved;
+    return {
+      y: ym.y, m: ym.m, total: recs.length,
+      saved: saved, flatline: flatline, flatN: flatN, approved: approved, apprN: apprN,
+      hours: saved / wage, wage: wage,
+      rate: denom > 0 ? Math.round(saved / denom * 1000) / 10 : null
+    };
+  }
+  function ratePctText(rate){
+    if (rate === null || rate === undefined) return '—';
+    return (rate % 1 === 0 ? rate.toFixed(0) : rate.toFixed(1)) + '%';
+  }
+  function reportHoursText(st){
+    if (st.saved <= 0) return state.lang === 'ko' ? '0.0시간' : '0.0 h';
+    return hoursLabel(st.hours);
+  }
+  function monthLabel(ym){
+    if (state.lang === 'ko') return ym.y + '년 ' + (ym.m + 1) + '월';
+    return MONTH_EN[ym.m] + ' ' + ym.y;
+  }
+  function renderMonthlyReport(){
+    var el = $('#monthly-report'); if (!el) return;
+    var ym = reportYM();
+    var st = monthStats(ym);
+    var mLab = $('#rpt-month'); if (mLab) mLab.textContent = monthLabel(ym);
+    var cnt = $('#rpt-count'); if (cnt) cnt.textContent = tpl(st.total === 1 ? 'rpt_count_one' : 'rpt_count', { n: st.total });
+    var sv = $('#rpt-saved'); if (sv) sv.textContent = money(st.saved);
+    var hrs = $('#rpt-hours'); if (hrs) hrs.textContent = reportHoursText(st);
+    var rt = $('#rpt-rate'); if (rt) rt.textContent = ratePctText(st.rate);
+    var bar = $('#rpt-rate-bar'); if (bar) bar.style.width = (st.rate === null ? 0 : Math.max(0, Math.min(100, st.rate))) + '%';
+    var fl = $('#rpt-flatline'); if (fl) fl.textContent = tpl('rpt_count_amt', { n: st.flatN, amt: money(st.flatline) });
+    var ap = $('#rpt-approved'); if (ap) ap.textContent = tpl('rpt_count_amt', { n: st.apprN, amt: money(st.approved) });
+    var next = $('#rpt-next'); if (next) next.disabled = isCurrentYM(ym);
+  }
+  function shiftReportMonth(delta){
+    var ym = reportYM();
+    var d = new Date(ym.y, ym.m + delta, 1);
+    var cur = currentYM();
+    if (d.getFullYear() > cur.y || (d.getFullYear() === cur.y && d.getMonth() > cur.m)) return;
+    state.reportYM = { y: d.getFullYear(), m: d.getMonth() };
+    renderMonthlyReport();
+  }
+
+  /* ---------- Canvas 공유 카드 공통 ---------- */
+  var cardImgCache = {};
+  function loadCardImage(src){
+    if (cardImgCache[src]) return cardImgCache[src];
+    cardImgCache[src] = new Promise(function(resolve){
+      var img;
+      try { img = new Image(); } catch (e) { resolve(null); return; }
+      var done = false;
+      function fin(ok){ if (done) return; done = true; resolve(ok ? img : null); }
+      img.onload = function(){ fin(true); };
+      img.onerror = function(){ fin(false); };
+      try { img.src = src; } catch (e) { fin(false); }
+    });
+    return cardImgCache[src];
+  }
+  function loadEmblemImage(){
+    return loadCardImage('assets/emblem.webp').then(function(im){
+      if (im && im.naturalWidth) return im;
+      return loadCardImage('assets/emblem.jpg');
+    });
+  }
+  function rrPath(ctx, x, y, w, h, r){
+    r = Math.min(r, w / 2, h / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+    ctx.lineTo(x + r, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+    ctx.lineTo(x, y + r);
+    ctx.quadraticCurveTo(x, y, x + r, y);
+    ctx.closePath();
+  }
+  function cardFont(ctx, weight, px, fam){ ctx.font = weight + ' ' + px + 'px ' + CARD_FONT[fam]; }
+  function fitCardFont(ctx, text, maxW, weight, px, fam, minPx){
+    var size = px;
+    cardFont(ctx, weight, size, fam);
+    while (size > (minPx || 18) && ctx.measureText(text).width > maxW){ size -= 2; cardFont(ctx, weight, size, fam); }
+    return size;
+  }
+  function cardTextUnits(text){
+    text = String(text == null ? '' : text);
+    try {
+      if (typeof Intl !== 'undefined' && Intl.Segmenter){
+        var seg = new Intl.Segmenter('ko', { granularity: 'word' });
+        var arr = [];
+        var it = seg.segment(text);
+        for (var step = it.next(); !step.done; step = it.next()){ if (step.value && step.value.segment) arr.push(step.value.segment); }
+        if (arr.length) return arr;
+      }
+    } catch (e) {}
+    var m = text.match(/[A-Za-z0-9$₩%.,:;!?'’"()\-]+|\s+|[^]/g);
+    return m || [];
+  }
+  function wrapCardText(ctx, text, maxW, maxLines){
+    var units = cardTextUnits(text);
+    var lines = [], line = '';
+    for (var i = 0; i < units.length; i++){
+      var u = units[i];
+      if (!line && /^\s+$/.test(u)) continue;
+      var test = line + u;
+      if (line && ctx.measureText(test).width > maxW){
+        lines.push(line.replace(/\s+$/, ''));
+        line = /^\s+$/.test(u) ? '' : u;
+        if (ctx.measureText(line).width > maxW){
+          var chunk = '';
+          var chars = line.split('');
+          for (var c = 0; c < chars.length; c++){
+            if (chunk && ctx.measureText(chunk + chars[c]).width > maxW){ lines.push(chunk); chunk = chars[c]; }
+            else chunk += chars[c];
+          }
+          line = chunk;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line.replace(/\s+$/, '')) lines.push(line.replace(/\s+$/, ''));
+    if (lines.length > maxLines){
+      lines = lines.slice(0, maxLines);
+      var last = lines[maxLines - 1];
+      while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+      lines[maxLines - 1] = last + '…';
+    }
+    return lines;
+  }
+  function pad4(n){ return (n < 1000 ? (n < 100 ? (n < 10 ? '000' : '00') : '0') : '') + n; }
+  function cardToday(){ var d = new Date(); return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()); }
+
+  function drawCardBackground(ctx){
+    ctx.fillStyle = '#0d0b0d'; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    var g = ctx.createRadialGradient(CARD_W / 2, 90, 30, CARD_W / 2, 90, 820);
+    g.addColorStop(0, 'rgba(225,29,72,0.30)');
+    g.addColorStop(0.42, 'rgba(225,29,72,0.08)');
+    g.addColorStop(1, 'rgba(225,29,72,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    var g2 = ctx.createRadialGradient(CARD_W / 2, CARD_H - 40, 40, CARD_W / 2, CARD_H - 40, 640);
+    g2.addColorStop(0, 'rgba(225,29,72,0.16)');
+    g2.addColorStop(1, 'rgba(225,29,72,0)');
+    ctx.fillStyle = g2; ctx.fillRect(0, 0, CARD_W, CARD_H);
+    rrPath(ctx, 34, 34, CARD_W - 68, CARD_H - 68, 46);
+    ctx.strokeStyle = 'rgba(255,255,255,0.13)'; ctx.lineWidth = 2; ctx.stroke();
+    rrPath(ctx, 48, 48, CARD_W - 96, CARD_H - 96, 36);
+    ctx.strokeStyle = 'rgba(225,29,72,0.30)'; ctx.lineWidth = 2; ctx.stroke();
+  }
+  function drawCardDivider(ctx, y){
+    var lg = ctx.createLinearGradient(92, 0, CARD_W - 92, 0);
+    lg.addColorStop(0, 'rgba(255,255,255,0)');
+    lg.addColorStop(0.5, 'rgba(255,255,255,0.16)');
+    lg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = lg; ctx.fillRect(92, y, CARD_W - 184, 2);
+  }
+  function drawCardHeader(ctx, emblem, lang, rightText){
+    var x = 74, y = 70, s = 118;
+    ctx.save();
+    rrPath(ctx, x, y, s, s, 26); ctx.clip();
+    ctx.fillStyle = '#0A0A0A'; ctx.fillRect(x, y, s, s);
+    if (emblem) ctx.drawImage(emblem, x, y, s, s);
+    ctx.restore();
+    rrPath(ctx, x, y, s, s, 26);
+    ctx.strokeStyle = 'rgba(255,45,85,0.45)'; ctx.lineWidth = 2.5; ctx.stroke();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    var tx = x + s + 28;
+    if (lang === 'ko'){
+      cardFont(ctx, '400', 84, 'brush');
+      ctx.fillStyle = '#F5F5F5';
+      ctx.fillText('통장심판', tx, y + 54);
+      var tw = ctx.measureText('통장심판').width;
+      ctx.fillStyle = '#E11D48';
+      ctx.fillText('.', tx + tw + 4, y + 54);
+      cardFont(ctx, '700', 27, 'serif');
+      ctx.fillStyle = '#9A9A9A';
+      ctx.fillText(t('top_tag'), tx + 4, y + 132);
+    } else {
+      var tpxEn = fitCardFont(ctx, 'BANK JUDGMENT', 560, '800', 52, 'serif', 34);
+      cardFont(ctx, '800', tpxEn, 'serif');
+      ctx.fillStyle = '#F5F5F5';
+      ctx.fillText('BANK JUDGMENT', tx, y + 56);
+      var tw2 = ctx.measureText('BANK JUDGMENT').width;
+      ctx.fillStyle = '#E11D48';
+      ctx.fillText('.', tx + tw2 + 4, y + 56);
+      cardFont(ctx, '700', 25, 'serif');
+      ctx.fillStyle = '#9A9A9A';
+      ctx.fillText(t('top_tag'), tx, y + 124);
+    }
+    if (rightText){
+      ctx.textAlign = 'right';
+      cardFont(ctx, '600', 28, 'mono');
+      ctx.fillStyle = '#8A8A8A';
+      ctx.fillText(rightText, CARD_W - 92, y + 52);
+      ctx.textAlign = 'left';
+    }
+    drawCardDivider(ctx, 232);
+  }
+  function drawCardFooter(ctx, lang){
+    drawCardDivider(ctx, 1212);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    cardFont(ctx, '700', 34, lang === 'ko' ? 'serif' : 'mono');
+    ctx.fillStyle = '#B5B5B5';
+    ctx.fillText(t('card_footer'), CARD_W / 2, 1262);
+    ctx.textAlign = 'left';
+  }
+  function stampPalette(stampKey){
+    if (stampKey === 'stamp_flatline'){
+      return { kind: 'flatline', accent: '#FF5C7A', score: '#FF5C7A', bar0: '#7F1029', bar1: '#FF5C7A', labor: '#FFC2CC', price: '#FF5C7A' };
+    }
+    if (stampKey === 'stamp_hold'){
+      return { kind: 'hold', accent: '#FDA4AF', score: '#FDA4AF', bar0: '#7F1029', bar1: '#E11D48', labor: '#FFD6DD', price: '#FDA4AF' };
+    }
+    return { kind: 'ink', accent: '#F5F5F5', score: '#F5F5F5', bar0: '#8A8A8A', bar1: '#F5F5F5', labor: '#FFD6DD', price: '#F5F5F5' };
+  }
+  function drawStamp(ctx, cx, cy, bigText, capText, kind){
+    var isInk = kind === 'ink';
+    var fam = isInk ? 'serif' : 'brush';
+    var weight = isInk ? '800' : '400';
+    var size = 92;
+    cardFont(ctx, weight, size, fam);
+    while (size > 40 && ctx.measureText(bigText).width > 430){ size -= 4; cardFont(ctx, weight, size, fam); }
+    var tw = ctx.measureText(bigText).width;
+    var w = Math.max(tw + 96, 300);
+    var h = 160;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(-7 * Math.PI / 180);
+    ctx.shadowColor = kind === 'flatline' ? 'rgba(225,29,72,0.55)' : (kind === 'hold' ? 'rgba(225,29,72,0.28)' : 'rgba(255,255,255,0.22)');
+    ctx.shadowBlur = 34;
+    if (kind === 'flatline') ctx.fillStyle = '#E11D48';
+    else if (kind === 'hold') ctx.fillStyle = 'rgba(48,10,20,0.94)';
+    else ctx.fillStyle = '#F5F5F5';
+    rrPath(ctx, -w / 2, -h / 2, w, h, 22); ctx.fill();
+    ctx.shadowBlur = 0; ctx.shadowColor = 'transparent';
+    rrPath(ctx, -w / 2 + 11, -h / 2 + 11, w - 22, h - 22, 15);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = kind === 'flatline' ? 'rgba(255,255,255,0.72)' : (kind === 'hold' ? '#FF8FA3' : 'rgba(10,10,10,0.78)');
+    ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    cardFont(ctx, '700', 26, 'serif');
+    ctx.fillStyle = kind === 'flatline' ? 'rgba(255,255,255,0.92)' : (kind === 'hold' ? '#FFB3C1' : 'rgba(10,10,10,0.72)');
+    ctx.fillText(capText, 0, -h / 2 + 52);
+    cardFont(ctx, weight, size, fam);
+    ctx.fillStyle = kind === 'flatline' ? '#FFFFFF' : (kind === 'hold' ? '#FFE4E9' : '#0A0A0A');
+    ctx.fillText(bigText, 0, h / 2 - 34);
+    ctx.restore();
+    ctx.textAlign = 'left';
+  }
+
+  /* ---------- 공유용 데이터 ---------- */
+  function buildVerdictShareData(){
+    var d = state.verdict;
+    if (!d) return null;
+    var cur = d.cur || state.currency;
+    var vd = verdictData()[d.v] || verdictData().cut;
+    var stampKey = d.v === 'survive' ? 'stamp_approved' : (d.v === 'hold' ? 'stamp_hold' : 'stamp_flatline');
+    return {
+      kind: 'verdict', lang: state.lang, verdict: d.v, action: null, stampKey: stampKey,
+      bandName: curLangData().bands[d.v] ? curLangData().bands[d.v].name : vd.tag,
+      quote: vd.quote, name: d.name, price: d.price, cur: cur, priceTxt: money(d.price, cur),
+      score: d.score, hours: d.hours, hoursTxt: hoursLabel(d.hours), reaper: d.reaper || state.reaper || 'male'
+    };
+  }
+  function buildOutcomeShareData(){
+    var r = state.lastOutcome;
+    if (!r) return null;
+    var cur = recCur(r);
+    var vd = verdictData()[r.verdict] || verdictData().cut;
+    var stampKey = r.action === 'saved' ? 'stamp_saved' : (r.action === 'flatline' ? 'stamp_flatline' : 'stamp_approved');
+    var hrs = Number(r.hours) || 0;
+    return {
+      kind: 'outcome', lang: state.lang, verdict: r.verdict, action: r.action, stampKey: stampKey,
+      bandName: curLangData().bands[r.verdict] ? curLangData().bands[r.verdict].name : vd.tag,
+      quote: vd.quote, name: r.name, price: r.price, cur: cur, priceTxt: money(r.price, cur),
+      score: Number(r.score) || 0, hours: hrs, hoursTxt: hoursLabel(hrs), reaper: r.reaper || state.reaper || 'male'
+    };
+  }
+
+  /* ---------- 결과 카드 (1080×1350) ---------- */
+  async function renderResultCard(data){
+    if (document.fonts && document.fonts.ready){ try { await document.fonts.ready; } catch (e) {} }
+    var emblem = await loadEmblemImage();
+    var reaperImg = await loadCardImage(REAPER_IMG[data.reaper] || REAPER_IMG.male);
+    var c = document.createElement('canvas'); c.width = CARD_W; c.height = CARD_H;
+    var ctx = c.getContext('2d');
+    var lang = data.lang === 'en' ? 'en' : 'ko';
+    var pal = stampPalette(data.stampKey);
+
+    drawCardBackground(ctx);
+    drawCardHeader(ctx, emblem, lang, cardToday());
+
+    /* 저승사자 초상 (864×1152 = 3:4 그대로) */
+    var px = 92, py = 262, pw = 306, ph = 408;
+    ctx.save();
+    ctx.shadowColor = 'rgba(225,29,72,0.35)'; ctx.shadowBlur = 46;
+    rrPath(ctx, px, py, pw, ph, 26); ctx.fillStyle = '#050505'; ctx.fill();
+    ctx.restore();
+    ctx.save();
+    rrPath(ctx, px, py, pw, ph, 26); ctx.clip();
+    if (reaperImg) ctx.drawImage(reaperImg, px, py, pw, ph);
+    ctx.restore();
+    rrPath(ctx, px, py, pw, ph, 26); ctx.strokeStyle = 'rgba(225,29,72,0.55)'; ctx.lineWidth = 3; ctx.stroke();
+
+    /* 점수 · 구간 · 도장 (우측 열) */
+    var rx = 446, rw = CARD_W - rx - 92;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    cardFont(ctx, '700', 30, 'serif'); ctx.fillStyle = '#9C9C9C';
+    ctx.fillText(t('card_score_label'), rx, 300);
+    var scoreNum = Math.max(0, Math.min(100, Math.round(Number(data.score) || 0)));
+    var scoreStr = String(scoreNum);
+    cardFont(ctx, '800', 128, 'mono'); ctx.fillStyle = pal.score;
+    ctx.fillText(scoreStr, rx, 412);
+    var sw = ctx.measureText(scoreStr).width;
+    cardFont(ctx, '600', 38, 'mono'); ctx.fillStyle = '#8A8A8A';
+    ctx.fillText('/ 100', rx + sw + 14, 412);
+    var by = 434, bh = 10;
+    rrPath(ctx, rx, by, rw, bh, 99); ctx.fillStyle = '#272024'; ctx.fill();
+    if (scoreNum > 0){
+      var grad = ctx.createLinearGradient(rx, 0, rx + rw, 0);
+      grad.addColorStop(0, pal.bar0); grad.addColorStop(1, pal.bar1);
+      rrPath(ctx, rx, by, Math.max(bh, rw * scoreNum / 100), bh, 99); ctx.fillStyle = grad; ctx.fill();
+    }
+    var bandPx = fitCardFont(ctx, data.bandName || '', rw, '700', 40, 'serif', 22);
+    ctx.fillStyle = pal.accent; cardFont(ctx, '700', bandPx, 'serif');
+    ctx.fillText(data.bandName || '', rx, 492);
+
+    drawStamp(ctx, 716, 600, t(data.stampKey), t('stamp_cap'), pal.kind);
+
+    /* 품목명 · 금액 */
+    ctx.textAlign = 'center';
+    cardFont(ctx, '700', 58, 'serif');
+    var nameLines = wrapCardText(ctx, data.name, 900, 2);
+    if (!nameLines.length) nameLines = [' '];
+    var topY = 776;
+    nameLines.forEach(function(line, i){
+      fitCardFont(ctx, line, 900, '700', 58, 'serif', 34);
+      ctx.fillStyle = '#F5F5F5';
+      ctx.fillText(line, CARD_W / 2, topY + i * 64);
+    });
+    var priceY = topY + (nameLines.length - 1) * 64 + 100;
+    var pricePx = fitCardFont(ctx, data.priceTxt, 900, '800', 88, 'mono', 40);
+    ctx.fillStyle = pal.price; cardFont(ctx, '800', pricePx, 'mono');
+    ctx.fillText(data.priceTxt, CARD_W / 2, priceY);
+
+    /* 노동시간 환산 pill */
+    var l1 = t('card_labor_label'), l2 = data.hoursTxt, sep = '  ·  ';
+    cardFont(ctx, '700', 38, 'serif'); var w1 = ctx.measureText(l1).width;
+    var ws = ctx.measureText(sep).width;
+    cardFont(ctx, '800', 40, 'serif'); var w2 = ctx.measureText(l2).width;
+    var total = w1 + ws + w2;
+    var pillW = Math.max(320, total + 96), pillH = 78, pillX = (CARD_W - pillW) / 2, pillY = priceY + 26;
+    rrPath(ctx, pillX, pillY, pillW, pillH, 39);
+    ctx.fillStyle = 'rgba(255,255,255,0.055)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.13)'; ctx.lineWidth = 2; ctx.stroke();
+    var sx = (CARD_W - total) / 2;
+    ctx.textAlign = 'left';
+    cardFont(ctx, '700', 38, 'serif'); ctx.fillStyle = '#BDBDBD'; ctx.fillText(l1, sx, pillY + 52);
+    ctx.fillStyle = '#7E7E7E'; ctx.fillText(sep, sx + w1, pillY + 52);
+    cardFont(ctx, '800', 40, 'serif'); ctx.fillStyle = pal.labor; ctx.fillText(l2, sx + w1 + ws, pillY + 52);
+
+    /* 저승사자 한 줄 대사 (아래를 기준으로 정렬해 도장·금액과 절대 겹치지 않게) */
+    ctx.textAlign = 'center';
+    cardFont(ctx, '600', 42, 'serif');
+    var qMax = (nameLines.length > 1) ? 1 : 2;
+    var qLines = wrapCardText(ctx, '\u201C' + (data.quote || '') + '\u201D', 900, qMax);
+    if (qLines.length){
+      var quoteY = 1084 - (qLines.length - 1) * 56;
+      var minY = pillY + pillH + 54;
+      if (quoteY < minY) quoteY = minY;
+      var qPx = fitCardFont(ctx, qLines[0], 900, '600', 42, 'serif', 24);
+      cardFont(ctx, '600', qPx, 'serif'); ctx.fillStyle = '#D0D0D0';
+      qLines.forEach(function(line, i){ ctx.fillText(line, CARD_W / 2, quoteY + i * 56); });
+      cardFont(ctx, '700', 30, 'serif'); ctx.fillStyle = '#8A8A8A';
+      ctx.fillText(reaperName(data.reaper), CARD_W / 2, quoteY + (qLines.length - 1) * 56 + 52);
+    }
+
+    drawCardFooter(ctx, lang);
+    return c;
+  }
+
+  /* ---------- 월간 리포트 카드 (1080×1350) ---------- */
+  async function renderReportCard(st){
+    if (document.fonts && document.fonts.ready){ try { await document.fonts.ready; } catch (e) {} }
+    var emblem = await loadEmblemImage();
+    var c = document.createElement('canvas'); c.width = CARD_W; c.height = CARD_H;
+    var ctx = c.getContext('2d');
+    var lang = state.lang === 'en' ? 'en' : 'ko';
+
+    drawCardBackground(ctx);
+    drawCardHeader(ctx, emblem, lang, null);
+
+    ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+    if (lang === 'ko'){
+      cardFont(ctx, '400', 100, 'brush'); ctx.fillStyle = '#F5F5F5';
+      ctx.fillText('월간 생존 리포트', CARD_W / 2, 344);
+    } else {
+      var ttl = 'MONTHLY SURVIVAL REPORT';
+      var tpx = fitCardFont(ctx, ttl, 880, '800', 62, 'serif', 28);
+      cardFont(ctx, '800', tpx, 'serif'); ctx.fillStyle = '#F5F5F5';
+      ctx.fillText(ttl, CARD_W / 2, 336);
+    }
+    cardFont(ctx, '700', 48, lang === 'ko' ? 'serif' : 'mono'); ctx.fillStyle = '#FF8FA3';
+    ctx.fillText(monthLabel(st), CARD_W / 2, 448);
+
+    /* 이번 달 지켜낸 돈 */
+    rrPath(ctx, 84, 486, CARD_W - 168, 268, 32);
+    ctx.fillStyle = 'rgba(255,255,255,0.045)'; ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.textAlign = 'left';
+    cardFont(ctx, '700', 34, 'serif'); ctx.fillStyle = '#9C9C9C';
+    ctx.fillText(t('rpt_kept'), 132, 556);
+    ctx.textAlign = 'center';
+    var savedTxt = money(st.saved);
+    var savedPx = fitCardFont(ctx, savedTxt, 820, '800', 122, 'mono', 48);
+    cardFont(ctx, '800', savedPx, 'mono'); ctx.fillStyle = '#F5F5F5';
+    ctx.fillText(savedTxt, CARD_W / 2, 706);
+
+    /* 2×2 통계 */
+    var bx = 84, bw = 442, bh = 140, gap = 28;
+    var cells = [
+      { label: t('rpt_hours'), value: reportHoursText(st), color: '#FFD6DD', col: 0, row: 0 },
+      { label: t('rpt_rate'), value: ratePctText(st.rate), color: '#F5F5F5', col: 1, row: 0 },
+      { label: t('rpt_flat'), value: tpl('rpt_count_amt', { n: st.flatN, amt: money(st.flatline) }), color: '#FF5C7A', col: 0, row: 1 },
+      { label: t('rpt_approved'), value: tpl('rpt_count_amt', { n: st.apprN, amt: money(st.approved) }), color: '#CFCFCF', col: 1, row: 1 }
+    ];
+    cells.forEach(function(cell){
+      var x = bx + cell.col * (bw + gap), y = 792 + cell.row * (bh + 20);
+      rrPath(ctx, x, y, bw, bh, 26);
+      ctx.fillStyle = 'rgba(255,255,255,0.04)'; ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.09)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.textAlign = 'left';
+      var lp = fitCardFont(ctx, cell.label, bw - 64, '700', 30, 'serif', 20);
+      cardFont(ctx, '700', lp, 'serif'); ctx.fillStyle = '#9C9C9C';
+      ctx.fillText(cell.label, x + 32, y + 54);
+      var vp = fitCardFont(ctx, cell.value, bw - 64, '800', 50, 'mono', 24);
+      cardFont(ctx, '800', vp, 'mono'); ctx.fillStyle = cell.color;
+      ctx.fillText(cell.value, x + 32, y + 112);
+    });
+
+    /* 생존율 게이지 */
+    var gy = 1136, gh = 14;
+    rrPath(ctx, 84, gy, CARD_W - 168, gh, 99); ctx.fillStyle = '#27131B'; ctx.fill();
+    if (st.rate !== null && st.rate > 0){
+      var gg = ctx.createLinearGradient(84, 0, CARD_W - 84, 0);
+      gg.addColorStop(0, '#8C1230'); gg.addColorStop(0.6, '#E11D48'); gg.addColorStop(1, '#FF6B84');
+      rrPath(ctx, 84, gy, Math.max(gh, (CARD_W - 168) * Math.max(0, Math.min(100, st.rate)) / 100), gh, 99);
+      ctx.fillStyle = gg; ctx.fill();
+    }
+
+    drawCardFooter(ctx, lang);
+    return c;
+  }
+
+  /* ---------- PNG 공유 (네이티브 공유 시트 → 웹 공유 → 다운로드) ---------- */
+  function dataUrlToBlob(dataUrl){
+    try {
+      var parts = dataUrl.split(',');
+      var bin = atob(parts[1]);
+      var len = bin.length, arr = new Uint8Array(len);
+      for (var i = 0; i < len; i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], { type: 'image/png' });
+    } catch (e) { return null; }
+  }
+  async function shareCanvasPNG(canvas, filename, title, opts){
+    opts = opts || {};
+    var dataUrl = '';
+    try { dataUrl = canvas.toDataURL('image/png'); } catch (e) { dataUrl = ''; }
+    if (!dataUrl || dataUrl.indexOf('data:image/png') !== 0){ toast(t('share_fail')); return { ok: false, mode: 'none' }; }
+    try {
+      window.__bjLastShare = { filename: filename, width: canvas.width, height: canvas.height, dataUrl: dataUrl, bytes: dataUrl.length, title: title, at: Date.now() };
+    } catch (e) {}
+
+    var Cap = window.Capacitor;
+    var isNative = !!(Cap && typeof Cap.isNativePlatform === 'function' && Cap.isNativePlatform());
+
+    /* 1) iOS 앱: Filesystem(CACHE) 에 PNG 저장 → Share 네이티브 공유 시트 (카톡·인스타·스레드·사진 저장) */
+    if (isNative){
+      var Plugins = (Cap && Cap.Plugins) || {};
+      var Filesystem = Plugins.Filesystem, Share = Plugins.Share;
+      if (Filesystem && Share && typeof Filesystem.writeFile === 'function' && typeof Share.share === 'function'){
+        try {
+          var base64 = dataUrl.slice(dataUrl.indexOf(',') + 1);
+          var written = await Filesystem.writeFile({ path: filename, data: base64, directory: 'CACHE' });
+          if (!written || !written.uri) throw new Error('no-uri');
+          var res = await Share.share({ title: title, files: [written.uri], dialogTitle: title });
+          var act = res && res.activityType;
+          if (act === 'com.apple.UIKit.activity.SaveToCameraRoll') toast(t('share_saved_photo'));
+          else if (!opts.silent) toast(t('share_done'));
+          return { ok: true, mode: 'native' };
+        } catch (e) {
+          var emsg = (e && (e.message || String(e))) || '';
+          if (/cancel/i.test(emsg)) return { ok: true, mode: 'cancel' };
+          /* 플러그인 실패 시 아래 웹 경로로 폴백 */
+        }
+      }
+    }
+
+    /* 2) 웹 (iOS Safari 등): navigator.share({ files }) */
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function' && typeof File === 'function'){
+      try {
+        var blob = dataUrlToBlob(dataUrl);
+        if (blob){
+          var file = new File([blob], filename, { type: 'image/png' });
+          var can = (typeof navigator.canShare === 'function') ? navigator.canShare({ files: [file] }) : true;
+          if (can){
+            await navigator.share({ files: [file], title: title });
+            if (!opts.silent) toast(t('share_done'));
+            return { ok: true, mode: 'webshare' };
+          }
+        }
+      } catch (e) {
+        var wmsg = (e && (e.name === 'AbortError' || /cancel/i.test(String(e.message || '')))) ? 'cancel' : '';
+        if (wmsg === 'cancel') return { ok: true, mode: 'cancel' };
+      }
+    }
+
+    /* 3) 폴백: <a download> */
+    try {
+      var a = document.createElement('a');
+      a.href = dataUrl; a.download = filename; a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ try { a.remove(); } catch (e) {} }, 80);
+      if (!opts.silent) toast(t('share_downloaded'));
+      return { ok: true, mode: 'download' };
+    } catch (e2) {}
+    toast(t('share_fail'));
+    return { ok: false, mode: 'none' };
+  }
+
+  var shareCardBusy = false;
+  async function shareResultCard(data, opts){
+    if (!data) return { ok: false, mode: 'nodata' };
+    if (shareCardBusy) return { ok: false, mode: 'busy' };
+    shareCardBusy = true;
+    try {
+      var canvas = await renderResultCard(data);
+      var filename = 'bank-judgment-result.png';
+      var title = t('doc_title') + ' · ' + t(data.stampKey);
+      return await shareCanvasPNG(canvas, filename, title, opts || {});
+    } catch (e) {
+      toast(t('share_fail'));
+      return { ok: false, mode: 'error' };
+    } finally { shareCardBusy = false; }
+  }
+
+  var shareReportBusy = false;
+  async function shareMonthlyReport(){
+    if (shareReportBusy) return { ok: false, mode: 'busy' };
+    shareReportBusy = true;
+    try {
+      var ym = reportYM();
+      var st = monthStats(ym);
+      var canvas = await renderReportCard(st);
+      var filename = 'bank-judgment-report-' + ym.y + '-' + pad2(ym.m + 1) + '.png';
+      var title = t('doc_title') + ' · ' + t('rpt_title');
+      return await shareCanvasPNG(canvas, filename, title, {});
+    } catch (e) {
+      toast(t('share_fail'));
+      return { ok: false, mode: 'error' };
+    } finally { shareReportBusy = false; }
+  }
+
+  /* ---------- 카카오톡 공유 (Kakao.Share.sendDefault · lazy SDK) ---------- */
+  var kakaoSdkPromise = null;
+  function loadKakaoSdk(){
+    if (window.Kakao && window.Kakao.Share) return Promise.resolve(window.Kakao);
+    if (kakaoSdkPromise) return kakaoSdkPromise;
+    kakaoSdkPromise = new Promise(function(resolve, reject){
+      try {
+        if (!(location.protocol === 'http:' || location.protocol === 'https:')){ reject(new Error('not-http')); return; }
+        var s = document.createElement('script');
+        s.src = KAKAO_SDK_URL; s.async = true;
+        var settled = false, timer = null;
+        function finish(fn, arg){ if (settled) return; settled = true; clearTimeout(timer); fn(arg); }
+        timer = setTimeout(function(){ finish(reject, new Error('timeout')); }, 7000);
+        s.onload = function(){
+          if (window.Kakao && window.Kakao.init) finish(resolve, window.Kakao);
+          else finish(reject, new Error('no-sdk'));
+        };
+        s.onerror = function(){ finish(reject, new Error('load-error')); };
+        document.head.appendChild(s);
+      } catch (e) { reject(e); }
+    }).catch(function(err){ kakaoSdkPromise = null; throw err; });
+    return kakaoSdkPromise;
+  }
+  async function sendKakaoCard(data){
+    if (!data) return { ok: false, mode: 'nodata' };
+    var key = kakaoJsKey();
+    if (!key){
+      toast(t('kakao_unset'));
+      return shareResultCard(data, { silent: true });   /* 친절 안내 → 결과 이미지 공유 폴백 */
+    }
+    try {
+      var Kakao = await loadKakaoSdk();
+      if (!Kakao.isInitialized()) Kakao.init(key);
+      if (!Kakao.Share || typeof Kakao.Share.sendDefault !== 'function') throw new Error('no-share');
+      var url = BJ_WEB_URL;
+      var payload = {
+        objectType: 'feed',
+        content: {
+          title: tpl('kakao_card_title', { stamp: t(data.stampKey) }),
+          description: tpl('kakao_card_desc', { name: data.name, price: data.priceTxt, score: data.score, hours: data.hoursTxt, quote: data.quote || '' }),
+          imageUrl: BJ_KAKAO_IMG_URL,
+          link: { mobileWebUrl: url, webUrl: url }
+        },
+        buttons: [{ title: t('kakao_card_btn'), link: { mobileWebUrl: url, webUrl: url } }]
+      };
+      try { window.__bjLastKakao = payload; } catch (e) {}
+      Kakao.Share.sendDefault(payload);
+      toast(t('kakao_opening'));
+      return { ok: true, mode: 'kakao' };
+    } catch (e2) {
+      toast(t('kakao_failed'));
+      return shareResultCard(data, { silent: true });
+    }
+  }
+
   /* ---------- sound state ui ---------- */
   function syncSoundUi(){
     var sw = $('#sound-switch');
@@ -3215,6 +4066,7 @@
 
   /* ---------- records view ---------- */
   function renderRecords(){
+    renderMonthlyReport();
     var tt = totals();
     $('#rec-saved').textContent = money(tt.saved);
     $('#rec-lost').textContent = money(tt.lost);
@@ -3757,6 +4609,15 @@
       showView('main');
     });
     $('#rec-list').addEventListener('click', onListClick);
+
+    // 공유 카드 · 카카오톡 공유 · 월간 리포트 (v1.1)
+    $('#btn-share-verdict').addEventListener('click', function(){ ensureAudio(); shareResultCard(buildVerdictShareData()); });
+    $('#btn-kakao-verdict').addEventListener('click', function(){ ensureAudio(); sendKakaoCard(buildVerdictShareData()); });
+    $('#o-share').addEventListener('click', function(){ ensureAudio(); shareResultCard(buildOutcomeShareData()); });
+    $('#o-kakao').addEventListener('click', function(){ ensureAudio(); sendKakaoCard(buildOutcomeShareData()); });
+    $('#btn-report-share').addEventListener('click', function(){ ensureAudio(); shareMonthlyReport(); });
+    $('#rpt-prev').addEventListener('click', function(){ ensureAudio(); shiftReportMonth(-1); });
+    $('#rpt-next').addEventListener('click', function(){ ensureAudio(); shiftReportMonth(1); });
 
     $('#tabbar').addEventListener('click', function(e){
       var b = e.target && e.target.closest ? e.target.closest('.tab') : null;

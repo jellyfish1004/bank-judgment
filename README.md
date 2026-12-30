@@ -38,9 +38,9 @@ bank-judgment-ios/
 | `select` | 저승사자 남/여 선택 (한국어는 붓글씨/명조, English 는 세리프 대문자) |
 | `main` | 히어로(살아남은 돈·심정지 손실액·ECG) + 심문 접수 양식(물건·가격 칩·내 시급·월급→시급 계산기·이유) |
 | `quiz` | 5문항 심문 (저승사자 반응 버블) |
-| `verdict` | 점수·판정·조언·노동 환산·냉혈 쿨다운(10초)·점수 내역·**점수 기준 보기** |
-| `outcome` | 생존/승인/심정지 연출(CUT 슬래시 · 심정지 플랫라인: BGM 즉시 정지 → `삐————` 1.1초 뒤 저승사자 사망 선고 보이스 → 대사가 끝나면 BGM을 0.65초 페이드로 부드럽게 재개 · 보이스 재생 실패 시 2.2초 폴백) |
-| `records` | 명부 — 살아남은 돈 · 심정지 손실액 · 방어율 · 영수증 목록(삭제 2탭 확인) |
+| `verdict` | 점수·판정·조언·노동 환산·냉혈 쿨다운(10초)·점수 내역·**점수 기준 보기**·**결과 이미지 공유 / 카카오톡으로 공유** |
+| `outcome` | 생존/승인/심정지 연출(CUT 슬래시 · 심정지 플랫라인: BGM 즉시 정지 → `삐————` 1.1초 뒤 저승사자 사망 선고 보이스 → 대사가 끝나면 BGM을 0.65초 페이드로 부드럽게 재개 · 보이스 재생 실패 시 2.2초 폴백) + **결과 이미지 공유 / 카카오톡으로 공유** |
+| `records` | 명부 — **월간 생존 리포트(월 이동 · 집계 · 리포트 이미지 공유)** · 살아남은 돈 · 심정지 손실액 · 방어율 · 영수증 목록(삭제 2탭 확인) |
 | `settings` | 담당 저승사자 · **Apple 계정·클라우드 백업** · **언어(한국어/English)** · **표시 통화(₩ 원 / $ USD)** · 내 시급 · 소리 · 장부 비우기 · 안내 |
 
 ## 저승사자 보이스 (`assets/voices/`)
@@ -72,6 +72,25 @@ bank-judgment-ios/
   그 외(1000 포함)는 `call.reject("\(ns.domain):\(ns.code) \(ns.localizedDescription)", "apple-\(ns.code)")`.
   JS `mapAppleError` 는 `canceled/cancel/1001` 만 `cancel` 로 보고, 나머지는 `{code:'apple_error', appleCode, message}` 로 돌려
   토스트·인라인에 `Apple 로그인에 실패했습니다 (코드 1000 · …)` 를 표시한다.
+
+## 공유 카드 · 카카오톡 공유 · 월간 생존 리포트 (v1.1 · 빌드 2)
+
+- **판정 결과(`#view-verdict`) · 최종 결과(`#view-outcome`)**: `결과 이미지 공유` / `Share Result Card` + 한국어 UI 한정 `카카오톡으로 공유` (두 버튼 170×52px, 44px+ · 겹침 0).
+- **명부(`#view-records`) 최상단**: `월간 생존 리포트` — `< 2026년 12월 >` 월 이동(46×44px), 지켜낸 돈 · 아낀 노동시간(÷현재 시급, 소수 1자리) · 생존율(지켜낸 돈 ÷ (지켜낸 돈 + 구매 강행)) · 심정지/구매 강행 건수·금액, `리포트 이미지 공유`.
+- **카드 이미지**: Canvas 2D 만으로 1080×1350 PNG 생성(외부 라이브러리 없음 · 오프라인 100%). 다크 배경 `#0d0b0d` + 크림슨 비네트 + 얇은 테두리, 상단 `emblem.webp` + 통장심판 로고, 중앙 저승사자 초상 + 판정 도장(생존 · 구제됨 / 심정지 선고 / 구매 허가 / 보류), 품목·금액·점수(/100)·노동시간·저승사자 한 줄 대사, 하단 `App Store · 통장심판`.
+- **공유 경로 (3단 폴백)**:
+  1. iOS 앱 — `@capacitor/filesystem` `writeFile({ path, data: base64, directory: 'CACHE' })` → `@capacitor/share` `share({ files: [uri] })` → iOS 공유 시트에서 **카카오톡 · 인스타그램 · 스레드 · 사진에 저장 · 파일에 저장** 바로 선택.
+  2. 웹 — `navigator.share({ files: [File] })` (지원 시).
+  3. 그 외 — `<a download>` 로 PNG 저장.
+- **Info.plist**: `NSPhotoLibraryAddUsageDescription` = "심문 결과 카드 이미지를 사진 앨범에 저장할 때 사용합니다." (`patch-ios.mjs` 가 자동 주입 · 없으면 '사진에 저장' 순간 크래시).
+
+### 카카오톡 공유 켜기 (`KAKAO_JS_KEY` 한 줄)
+
+- `index.html` 안 `var KAKAO_JS_KEY = '';` (주석 `카카오톡 공유: developers.kakao.com …` 바로 아래)에 **JavaScript 키**를 넣으면 켜진다. 테스트·임시 주입은 `window.__BJ_KAKAO_JS_KEY` 로도 가능.
+- 키가 비어 있으면 `카카오톡으로 공유` 버튼은 "카카오톡 공유는 아직 준비 중이에요. 결과 이미지로 대신 보내 드릴게요." 안내 후 **결과 이미지 공유로 폴백**(버튼이 죽지 않음).
+- developers.kakao.com → 애플리케이션 추가(`통장심판`) → **플랫폼 > Web 사이트 도메인** `https://jellyfish1004.github.io` 등록 → **일반 > JavaScript 키** 복사.
+- 카드 내용: 제목 `통장심판 · {판정}`, 설명 `{품목} · {금액} · 심문 {점수}점 · 노동 {시간} — {대사}`, 이미지 `https://jellyfish1004.github.io/bank-judgment/icon-512.png`, 링크·버튼 `https://jellyfish1004.github.io/bank-judgment/`.
+- 카카오 SDK 는 `https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js` 를 **버튼을 눌렀을 때만** 지연 로드(오프라인·실패 시 위 폴백).
 
 ## 빌드 (GitHub Actions)
 

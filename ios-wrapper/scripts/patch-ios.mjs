@@ -9,6 +9,7 @@
  *      - ITSAppUsesNonExemptEncryption = false (HTTPS 표준 암호화만 사용 → 수출 신고 질문 건너뜀)
  *      - UIUserInterfaceStyle = Dark (검정 화면 고정 → 상태 표시줄 밝은 글자)
  *      - UISupportedInterfaceOrientations = 세로(Portrait)만
+ *      - NSPhotoLibraryAddUsageDescription (공유 시트 '사진에 저장' → 사진 앨범 쓰기 권한 문구 · 없으면 저장 순간 크래시)
  *   2) AppIcon.appiconset/AppIcon-512@2x.png ← assets/appicon-1024.png (1024×1024, 알파 없음 RGB)
  *   3) Splash.imageset/splash-2732x2732*.png ← assets/splash-2732x2732.png
  *   4) App/App.entitlements — Sign in with Apple 자격 증명
@@ -108,9 +109,10 @@ next = setString(next, 'CFBundleDisplayName', '통장심판');
 next = setBool(next, 'ITSAppUsesNonExemptEncryption', false);
 next = setString(next, 'UIUserInterfaceStyle', 'Dark');
 next = setArray(next, 'UISupportedInterfaceOrientations', ['UIInterfaceOrientationPortrait']);
-// 쓰지 않는 권한 문구 정리 (사진·카메라 API 를 쓰지 않는다)
+// 공유 카드 PNG 를 iOS 공유 시트의 '사진에 저장'으로 앨범에 넣는다 → 쓰기 권한 문구 필수
+next = setString(next, 'NSPhotoLibraryAddUsageDescription', '심문 결과 카드 이미지를 사진 앨범에 저장할 때 사용합니다.');
+// 쓰지 않는 권한 문구 정리 (사진 읽기·카메라 API 는 쓰지 않는다)
 next = next.replace(/\t<key>NSPhotoLibraryUsageDescription<\/key>\s*<string>[\s\S]*?<\/string>\n/g, '');
-next = next.replace(/\t<key>NSPhotoLibraryAddUsageDescription<\/key>\s*<string>[\s\S]*?<\/string>\n/g, '');
 next = next.replace(/\t<key>NSCameraUsageDescription<\/key>\s*<string>[\s\S]*?<\/string>\n/g, '');
 if (next !== xml) { fs.writeFileSync(INFO, next, 'utf8'); changed.push('Info.plist'); }
 
