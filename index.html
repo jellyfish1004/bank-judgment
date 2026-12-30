@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0A0A0A">
 <meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>통장심판</title>
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
   :root{
     --bg:#0A0A0A;
@@ -104,7 +108,7 @@
   .pick-img{ aspect-ratio: 3 / 4; overflow: hidden; background:#050505; }
   .pick-img img{ width:100%; height:100%; object-fit: cover; object-position: 50% 30%; display:block; }
   .pick-info{ padding: 11px 14px 0; display:flex; align-items:center; justify-content: space-between; gap: 6px; }
-  .pick-name{ font-family: var(--serif); font-size: 15.5px; font-weight: 700; letter-spacing: 0; }
+  .pick-name{ font-family: var(--serif); font-size: 15.5px; font-weight: 700; letter-spacing: 0; white-space: nowrap; }
   .pick-check{ font-family: var(--serif); font-size: 11.5px; font-weight: 700; color: #FF7A92; opacity: 0; transition: opacity .18s; flex: none; }
   .pick-desc{ padding: 4px 14px 0; font-family: var(--serif); font-size: 12.5px; font-weight: 400; color: var(--mute); line-height: 1.55; word-break: keep-all; overflow-wrap: anywhere; }
   .pick-card[aria-pressed="true"]{ border-color: var(--crimson); box-shadow: 0 0 0 1px var(--crimson), 0 12px 34px rgba(225,29,72,.2); }
@@ -154,9 +158,9 @@
   @keyframes dotTravel{ from{ transform: translateX(0); } to{ transform: translateX(320px); } }
 
   .form-card{ padding: 18px 16px 16px; margin-top: 14px; }
-  .form-head{ display:flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .form-head{ display:flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
   .form-head h2{ margin:0; font-family: var(--brush); font-size: 30px; font-weight: 400; letter-spacing: 0; line-height: 1.1; }
-  .form-head span{ font-family: var(--mono); font-size: 12px; color: var(--mute); font-weight: 600; }
+  .form-head span{ font-family: var(--mono); font-size: 12px; color: var(--mute); font-weight: 600; white-space: nowrap; }
   .field{ display:block; margin-bottom: 15px; }
   .field-label{ display:flex; align-items: center; justify-content: space-between; font-family: var(--serif); font-size: 13.5px; font-weight: 700; color:#C6C6C6; margin-bottom: 7px; letter-spacing: .02em; }
   .field-label .opt{ font-family: var(--serif); font-size: 11.5px; font-weight: 500; color:#7C7C7C; }
@@ -570,11 +574,151 @@
   @media (prefers-reduced-motion: reduce){
     .ecg-move, .flat-dot{ animation-duration: 6s; }
   }
+
+  /* ================= v1.0 iOS · welcome(Apple 로그인) · 언어/통화 · 클라우드 ================= */
+  #view-welcome.active{ display:flex; flex-direction:column; justify-content:center; min-height: 100vh; min-height: 100dvh; padding-top: calc(var(--safe-top) + 8px); padding-bottom: calc(var(--safe-bottom) + 12px); }
+  .welcome-hero{ margin-bottom: 12px; }
+  .welcome-emblem{
+    width: 88px; height: 88px; margin: 0 auto 12px; border-radius: 22px; overflow: hidden;
+    border: 1px solid rgba(255,45,85,.35); background:#0A0A0A;
+    box-shadow: 0 8px 24px rgba(225,29,72,.22), 0 0 22px rgba(255,45,85,.18);
+  }
+  .welcome-emblem img{ width: 100%; height: 100%; display:block; object-fit: cover; }
+  #view-welcome .select-quote{ margin-bottom: 14px; padding: 13px 16px; }
+  #view-welcome .select-quote p{ font-size: 17px; line-height: 1.5; }
+  #view-welcome .folklore-card{ padding: 11px 14px; margin-bottom: 12px; }
+  #view-welcome .folklore-card p{ font-size: 12.5px; line-height: 1.52; }
+  #view-welcome .folklore-tag{ margin-bottom: 4px; }
+  .welcome-cta{ margin-top: 2px; }
+  .apple-pill{
+    display:flex; align-items:center; justify-content:center; gap: 10px; width:100%; min-height: 56px; padding: 0 18px;
+    border-radius: 999px; background:#000; color:#fff; border: 1.5px solid #fff;
+    font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; cursor: pointer;
+    transition: background .12s ease, color .12s ease, transform .08s ease;
+  }
+  .apple-pill:active{ background:#fff; color:#000; }
+  .apple-pill:disabled{ opacity:.5; }
+  .apple-pill-ic{ display:inline-flex; align-items:center; justify-content:center; width: 18px; height: 18px; flex: none; }
+  .apple-pill-ic svg{ width: 18px; height: 18px; fill: currentColor; }
+  .apple-pill-sm{ min-height: 48px; font-size: 15px; margin-top: 12px; }
+  .welcome-note{ margin: 10px 0 0; font-family: var(--serif); font-size: 12.5px; font-weight: 600; color:#E3E3E3; line-height: 1.5; text-align:center; word-break: keep-all; overflow-wrap: anywhere; }
+  .welcome-micro{ margin: 4px 0 0; font-family: var(--serif); font-size: 11.5px; font-weight: 400; color:#7E7E7E; line-height: 1.5; text-align:center; word-break: keep-all; overflow-wrap: anywhere; }
+  .welcome-err{ margin: 10px 0 0; text-align: left; }
+  .welcome-local{ margin-top: 12px; padding-top: 6px; border-top: 1px solid #1A1A1A; }
+  .welcome-link{
+    display:flex; align-items:center; justify-content:center; width:100%; min-height: 44px; padding: 0 8px;
+    background: transparent; border: 0; color:#A9A9A9; font-family: var(--serif); font-size: 13.5px; font-weight: 600;
+    text-decoration: underline; text-underline-offset: 3px; text-decoration-color:#444; cursor: pointer; line-height: 1.45;
+  }
+  .welcome-link:active{ color:#fff; }
+  .welcome-foot-note{ margin: 4px 0 0; text-align:center; font-family: var(--serif); font-size: 11.5px; color:#5E5E5E; line-height: 1.55; }
+  .folklore-card{ padding: 14px 16px; margin-bottom: 16px; border-color:#2A1A20; background:#120D0F; }
+  .folklore-tag{ font-family: var(--mono); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: var(--crimson-soft); margin-bottom: 6px; }
+  .folklore-card p{ margin:0; font-family: var(--serif); font-size: 13.5px; font-weight: 500; line-height: 1.65; color:#CFCFCF; word-break: keep-all; overflow-wrap: anywhere; }
+
+  /* segmented control (언어 · 통화) */
+  .seg{ display:flex; gap: 8px; margin-top: 12px; }
+  .seg-btn{
+    flex: 1; min-height: 48px; padding: 0 8px; border-radius: 12px; border: 1px solid var(--line); background:#151515;
+    color:#CFCFCF; font-family: var(--serif); font-size: 14.5px; font-weight: 700; cursor: pointer;
+    transition: border-color .15s, background .15s, color .15s, transform .1s;
+  }
+  .seg-btn:active{ transform: scale(.97); }
+  .seg-btn[aria-pressed="true"]{ border-color: var(--crimson); background: rgba(225,29,72,.16); color:#fff; box-shadow: 0 0 0 3px rgba(225,29,72,.14); }
+
+  /* cloud card */
+  .cloud-state-row{ display:flex; align-items:center; gap: 8px; flex-wrap: wrap; }
+  .cloud-dot{ width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 8px rgba(52,211,153,.7); flex: none; }
+  .cloud-state-name{ font-family: var(--serif); font-size: 15px; font-weight: 700; }
+  .cloud-auto{ margin-left: auto; font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--crimson-soft); letter-spacing: .04em; white-space: nowrap; }
+  .cloud-last{ margin: 6px 0 0; font-family: var(--serif); font-size: 12.5px; color: var(--mute); line-height: 1.5; }
+  .cloud-err-line{ margin: 6px 0 0; font-family: var(--serif); font-size: 12px; color:#FF8FA3; line-height: 1.5; }
+  .cloud-actions{ display:grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .btn-sm{
+    min-height: 48px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--line); background:#161616; color:#E6E6E6;
+    font-family: var(--serif); font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .btn-sm:disabled{ opacity:.5; cursor: default; }
+  .btn-sm:active:not(:disabled){ background:#222; }
+  .cloud-signout{ margin-top: 10px; min-height: 48px; font-size: 14px; }
+  .cloud-delete{ margin-top: 8px; min-height: 48px; font-size: 14px; }
+  .cloud-err{ margin-top: 10px; }
+
+  /* bottom sheet */
+  .sheet-backdrop{ position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.64); display:flex; align-items:flex-end; justify-content:center; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+  .sheet{ width:100%; max-width: 520px; background:#141414; border:1px solid #2A2A2A; border-bottom:0; border-radius: 22px 22px 0 0; padding: 20px 18px calc(var(--safe-bottom) + 20px); animation: sheetIn .22s ease both; }
+  @keyframes sheetIn{ from{ transform: translateY(18px); opacity:.5; } to{ transform:none; opacity:1; } }
+  .sheet h3{ margin: 0 0 10px; font-family: var(--serif); font-size: 20px; font-weight: 800; line-height: 1.25; }
+  .sheet-msg{ margin: 0 0 14px; font-family: var(--serif); font-size: 14px; line-height: 1.65; color:#C9C9C9; word-break: keep-all; overflow-wrap: anywhere; }
+  .sheet-opt{
+    display:flex; flex-direction:column; align-items:flex-start; gap: 4px; width:100%; min-height: 58px; padding: 10px 14px; margin-bottom: 8px;
+    text-align: left; border-radius: 14px; border: 1px solid var(--line); background:#181818; color: var(--ink); cursor: pointer;
+  }
+  .sheet-opt[aria-pressed="true"]{ border-color: var(--crimson); background: rgba(225,29,72,.14); }
+  .sheet-opt-name{ font-family: var(--serif); font-size: 15px; font-weight: 700; }
+  .sheet-opt-sub{ font-family: var(--mono); font-size: 11.5px; color: var(--mute); }
+  .sheet-actions{ display:flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .sheet-actions .btn{ min-height: 50px; font-size: 15px; }
+
+  /* EN typography — brush/Hangul 서체 대신 명조 세리프 + 대문자 자간 */
+  html[lang="en"] .select-title, html[lang="en"] .welcome-title{ font-family: var(--serif); font-size: 34px; font-weight: 800; letter-spacing: .05em; line-height: 1.12; text-transform: uppercase; }
+  html[lang="en"] .page-head h1{ font-family: var(--serif); font-size: 30px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  html[lang="en"] .brand span{ font-family: var(--serif); font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  html[lang="en"] .form-head h2{ font-family: var(--serif); font-size: 21px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+  html[lang="en"] .list-head h2{ font-family: var(--serif); font-size: 21px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+  html[lang="en"] .verdict-tag{ font-family: var(--serif); font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; padding: 6px 14px 7px; min-height: 34px; }
+  html[lang="en"] .outcome-label{ font-family: var(--serif); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; min-height: 30px; }
+  html[lang="en"] .outcome-title{ font-family: var(--serif); font-size: 28px; font-weight: 800; letter-spacing: .01em; line-height: 1.22; }
+  html[lang="en"] .flat-title{ font-family: var(--serif); font-size: 32px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+  html[lang="en"] .empty p:first-child{ font-family: var(--serif); font-size: 20px; font-weight: 800; letter-spacing: .02em; }
+  html[lang="en"] .about-brand{ font-family: var(--serif); font-size: 14px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+  html[lang="en"] .badge.b-cut{ font-family: var(--serif); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+  html[lang="en"] .js-date{ text-transform: uppercase; }
+
+  /* 긴 Apple 오류 메시지 줄바꿈 (예: com.apple.AuthenticationServices.AuthorizationError:1000 …) */
+  .form-error{ word-break: break-word; overflow-wrap: anywhere; }
+  .welcome-err{ line-height: 1.55; }
+  .cloud-err-line, .set-desc{ overflow-wrap: anywhere; }
+
 </style>
 </head>
-<body data-view="select">
+<body data-view="welcome" data-lang="ko">
 
 <div id="app">
+
+  <!-- ============ 0. 환영 · Apple 로그인 ============ -->
+  <section id="view-welcome" class="view active" aria-label="시작">
+    <div class="select-hero welcome-hero">
+      <div class="welcome-emblem"><img src="assets/emblem.webp" width="256" height="256" alt="" aria-hidden="true"></div>
+      <h1 class="select-title welcome-title"><span data-i18n="doc_title">통장심판</span><span class="title-mark">.</span></h1>
+      <p class="select-sub" data-i18n="w_sub">당신의 결제, 먼저 심판받으십시오.</p>
+    </div>
+
+    <div class="card select-quote">
+      <span class="qmark" aria-hidden="true">“</span>
+      <p data-i18n-html="w_quote">당신의 충동은 감정이지만,<br>내 장부는 숫자입니다.</p>
+    </div>
+
+    <div class="card folklore-card" id="folklore-card" data-en-only hidden>
+      <div class="folklore-tag" data-i18n="w_folklore_tag">JEOSEUNG SAJA · K-FOLKLORE</div>
+      <p data-i18n="w_folklore">In Korean folklore, the Jeoseung Saja wears a black horsehair hat (gat) and dark robe (dopo) to guide souls to the afterlife. Here, he puts your next purchase on trial before your bank flatlines.</p>
+    </div>
+
+    <div class="welcome-cta">
+      <button type="button" class="apple-pill" id="welcome-apple">
+        <span class="apple-pill-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg></span>
+        <span id="welcome-apple-txt" data-i18n="w_apple">Apple로 시작하기</span>
+      </button>
+      <p class="welcome-note" data-i18n="w_apple_note">Apple 계정으로 시작하면 장부가 자동으로 백업되어 앱을 지워도 복원됩니다.</p>
+      <p class="welcome-micro" data-i18n="w_apple_micro">명부와 설정만 백업 · 최신·직전 2개 보관 · 로그아웃·계정 삭제는 설정에서</p>
+      <div class="form-error welcome-err" id="welcome-err" role="alert" hidden></div>
+    </div>
+
+    <div class="welcome-local">
+      <button type="button" class="welcome-link" id="welcome-local-btn" data-i18n="w_local">로그인 없이 기기에만 저장하고 시작하기</button>
+    </div>
+    <p class="welcome-foot-note" data-i18n="w_foot">로그인하지 않아도 모든 기능을 쓸 수 있습니다.</p>
+  </section>
 
   <!-- ============ 1. 선택 ============ -->
   <section id="view-select" class="view" aria-label="저승사자 선택">
@@ -585,29 +729,29 @@
           <path d="M8.2 7.6 20 17.5"/><path d="M8.2 16.4 20 6.5"/>
         </svg>
       </div>
-      <h1 class="select-title">통장심판<span class="title-mark">.</span></h1>
-      <p class="select-sub">당신의 결제, 먼저 심판받으십시오.</p>
+      <h1 class="select-title"><span data-i18n="doc_title">통장심판</span><span class="title-mark">.</span></h1>
+      <p class="select-sub" data-i18n="w_sub">당신의 결제, 먼저 심판받으십시오.</p>
     </div>
 
     <div class="card select-quote">
       <span class="qmark" aria-hidden="true">“</span>
-      <p>당신의 충동은 감정이지만,<br>내 장부는 숫자입니다.</p>
+      <p data-i18n-html="w_quote">당신의 충동은 감정이지만,<br>내 장부는 숫자입니다.</p>
     </div>
 
-    <div class="select-label">당신을 심문할 저승사자</div>
+    <div class="select-label" data-i18n="s_label">당신을 심문할 저승사자</div>
     <div class="pick-grid">
       <button class="pick-card" type="button" data-reaper="male" aria-pressed="false">
-        <div class="pick-img"><img src="reaper-male.png" alt="남성 저승사자"></div>
-        <div class="pick-info"><span class="pick-name">저승사자 · 남</span><span class="pick-check">선택됨</span></div>
-        <span class="pick-desc">장부 같은 말투. 감정은 계산하지 않습니다.</span>
+        <div class="pick-img"><img src="reaper-male.png" alt="남성 저승사자" data-i18n-alt="r_male_name"></div>
+        <div class="pick-info"><span class="pick-name" data-i18n="r_male_name">저승사자 · 남</span><span class="pick-check" data-i18n="r_chosen">선택됨</span></div>
+        <span class="pick-desc" data-i18n="r_male_desc">장부 같은 말투. 감정은 계산하지 않습니다.</span>
       </button>
       <button class="pick-card" type="button" data-reaper="female" aria-pressed="false">
-        <div class="pick-img"><img src="reaper-female.png" alt="여성 저승사자"></div>
-        <div class="pick-info"><span class="pick-name">저승사자 · 여</span><span class="pick-check">선택됨</span></div>
-        <span class="pick-desc">칼 같은 말투. 변명은 듣지 않습니다.</span>
+        <div class="pick-img"><img src="reaper-female.png" alt="여성 저승사자" data-i18n-alt="r_female_name"></div>
+        <div class="pick-info"><span class="pick-name" data-i18n="r_female_name">저승사자 · 여</span><span class="pick-check" data-i18n="r_chosen">선택됨</span></div>
+        <span class="pick-desc" data-i18n="r_female_desc">칼 같은 말투. 변명은 듣지 않습니다.</span>
       </button>
     </div>
-    <p class="select-foot">선택은 설정에서 언제든 바꿀 수 있습니다.</p>
+    <p class="select-foot" data-i18n="s_foot">선택은 설정에서 언제든 바꿀 수 있습니다.</p>
   </section>
 
   <!-- ============ 2. 메인 ============ -->
@@ -618,10 +762,10 @@
           <circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/>
           <path d="M8.2 7.6 20 17.5"/><path d="M8.2 16.4 20 6.5"/>
         </svg>
-        <span>통장심판</span>
+        <span data-i18n="doc_title">통장심판</span>
       </div>
       <div class="topbar-right">
-        <span class="topbar-tag">냉혈 소비 판독기</span>
+        <span class="topbar-tag" data-i18n="top_tag">냉혈 소비 판독기</span>
         <button id="mute-toggle" class="icon-btn mute-btn" type="button" aria-pressed="true" aria-label="소리 켜기 끄기">
           <svg class="ico-sound" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 9.5h3.2L12 5.5v13l-4.8-4H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.5a8 8 0 0 1 0 11"/>
@@ -639,13 +783,13 @@
         <div class="vital">
           <div class="hero-ecg" id="hero-ecg" aria-hidden="true"></div>
           <div>
-            <div class="saved-label">살아남은 돈</div>
-            <div class="saved-val"><span class="num" id="hero-saved">0</span><span class="unit">원</span></div>
+            <div class="saved-label" data-i18n="saved_label">살아남은 돈</div>
+            <div class="saved-val"><span class="num" id="hero-saved">0</span><span class="unit" id="hero-saved-unit">원</span></div>
           </div>
         </div>
       </div>
       <div class="hero-foot">
-        <span class="lost-label">심정지 손실액</span>
+        <span class="lost-label" data-i18n="lost_label">심정지 손실액</span>
         <span class="lost-val num" id="hero-lost">0원</span>
         <span class="hero-reaper" id="hero-reaper-name">저승사자 · 남</span>
       </div>
@@ -654,22 +798,22 @@
 
     <section class="card form-card" aria-label="심문 접수 양식">
       <div class="form-head">
-        <h2>심문 접수</h2>
-        <span>5문항 · 100점</span>
+        <h2 data-i18n="form_head">심문 접수</h2>
+        <span data-i18n="form_meta">5문항 · 100점</span>
       </div>
 
       <label class="field" for="in-name">
-        <span class="field-label">물건 이름</span>
-        <input id="in-name" type="text" maxlength="40" placeholder="예: 무선 이어폰" autocomplete="off" enterkeyhint="next">
+        <span class="field-label" data-i18n="f_name">물건 이름</span>
+        <input id="in-name" type="text" maxlength="40" placeholder="예: 무선 이어폰" autocomplete="off" enterkeyhint="next" data-i18n-ph="f_name_ph">
       </label>
 
       <label class="field" for="in-price">
-        <span class="field-label">가격</span>
+        <span class="field-label" data-i18n="f_price">가격</span>
         <div class="amount-input">
           <input id="in-price" type="text" inputmode="numeric" placeholder="0" autocomplete="off" enterkeyhint="next">
-          <span class="suffix">원</span>
+          <span class="suffix cur-suffix">원</span>
         </div>
-        <div class="chips" role="group" aria-label="가격 더하기">
+        <div class="chips" role="group" id="price-chips" aria-label="가격 더하기">
           <button type="button" class="chip" data-add="10000">+1만</button>
           <button type="button" class="chip" data-add="30000">+3만</button>
           <button type="button" class="chip" data-add="50000">+5만</button>
@@ -679,56 +823,56 @@
 
       <div class="field" id="field-wage">
         <div class="field-label">
-          <label for="in-wage">내 시급</label>
-          <button type="button" id="wage-calc-toggle" class="wage-toggle" aria-expanded="false" aria-controls="wage-calc-main">월급으로 계산</button>
+          <label for="in-wage" data-i18n="f_wage">내 시급</label>
+          <button type="button" id="wage-calc-toggle" class="wage-toggle" aria-expanded="false" aria-controls="wage-calc-main" data-i18n="wage_toggle">월급으로 계산</button>
         </div>
         <div class="amount-input sm">
           <input id="in-wage" type="text" inputmode="numeric" value="10,320" autocomplete="off" enterkeyhint="next">
-          <span class="suffix">원</span>
+          <span class="suffix cur-suffix">원</span>
         </div>
-        <div class="field-hint">기본값은 최저시급 10,320원입니다. 가격을 당신의 노동 시간으로 환산합니다.</div>
+        <div class="field-hint" id="wage-hint">기본값은 최저시급 10,320원입니다. 가격을 당신의 노동 시간으로 환산합니다.</div>
 
         <div class="wage-calc" id="wage-calc-main" hidden>
           <div class="wc-head">
-            <span class="wc-title">월급 → 시급</span>
-            <span class="wc-badge">세후 실수령 기준</span>
+            <span class="wc-title" data-i18n="wc_title">월급 → 시급</span>
+            <span class="wc-badge" data-i18n="wc_badge">세후 실수령 기준</span>
           </div>
           <label class="wc-field" for="wc-salary-main">
-            <span class="wc-label">월급 (원)</span>
+            <span class="wc-label" data-i18n="wc_salary_krw">월급 (원)</span>
             <div class="amount-input sm">
               <input id="wc-salary-main" class="wc-salary" type="text" inputmode="numeric" placeholder="예: 2,500,000" autocomplete="off" enterkeyhint="next">
-              <span class="suffix">원</span>
+              <span class="suffix cur-suffix">원</span>
             </div>
           </label>
           <label class="wc-field" for="wc-hours-main">
-            <span class="wc-label">월 근무시간</span>
+            <span class="wc-label" data-i18n="wc_hours">월 근무시간</span>
             <div class="amount-input sm">
               <input id="wc-hours-main" class="wc-hours" type="text" inputmode="numeric" value="209" autocomplete="off" enterkeyhint="done">
-              <span class="suffix">시간</span>
+              <span class="suffix" data-i18n="wc_hours_unit">시간</span>
             </div>
           </label>
           <div class="wc-chips" role="group" aria-label="월 근무시간 빠른 선택">
-            <button type="button" class="wc-chip" data-hours="209" aria-pressed="false">209h 주40</button>
-            <button type="button" class="wc-chip" data-hours="174" aria-pressed="false">174h 주휴X</button>
-            <button type="button" class="wc-chip" data-hours="160" aria-pressed="false">160h 주4일</button>
+            <button type="button" class="wc-chip" data-hours="209" aria-pressed="false" data-i18n="wc_chip_209">209h 주40</button>
+            <button type="button" class="wc-chip" data-hours="174" aria-pressed="false" data-i18n="wc_chip_174">174h 주휴X</button>
+            <button type="button" class="wc-chip" data-hours="160" aria-pressed="false" data-i18n="wc_chip_160">160h 주4일</button>
           </div>
-          <p class="wc-hint">세후 실수령 월급 기준. 209시간 = 주 40시간 + 주휴수당.</p>
+          <p class="wc-hint" data-i18n="wc_hint">세후 실수령 월급 기준. 209시간 = 주 40시간 + 주휴수당.</p>
           <div class="wc-result" aria-live="polite">
-            <span class="wc-res-label">시급 약</span>
+            <span class="wc-res-label" data-i18n="wc_res_label">시급 약</span>
             <span class="wc-res-val num">—</span>
           </div>
           <p class="wc-status" hidden></p>
-          <button type="button" class="btn primary wc-apply">이 시급 적용하기</button>
+          <button type="button" class="btn primary wc-apply" data-i18n="wc_apply">이 시급 적용하기</button>
         </div>
       </div>
 
       <label class="field" for="in-reason">
-        <span class="field-label">사고 싶은 이유<span class="opt">선택</span></span>
-        <input id="in-reason" type="text" maxlength="60" placeholder="한 줄이면 충분합니다" autocomplete="off" enterkeyhint="done">
+        <span class="field-label"><span data-i18n="f_reason">사고 싶은 이유</span><span class="opt" data-i18n="f_reason_opt">선택</span></span>
+        <input id="in-reason" type="text" maxlength="60" placeholder="한 줄이면 충분합니다" autocomplete="off" enterkeyhint="done" data-i18n-ph="f_reason_ph">
       </label>
 
       <div class="form-error" id="form-error" role="alert" hidden></div>
-      <button id="btn-start" class="btn primary" type="button">심문 시작하기</button>
+      <button id="btn-start" class="btn primary" type="button" data-i18n="btn_start">심문 시작하기</button>
     </section>
   </section>
 
@@ -764,7 +908,7 @@
       <div class="verdict-tag cut" id="v-tag">컷 · 즉시 차단</div>
       <div class="verdict-score-row">
         <div class="verdict-score" id="v-score">0</div>
-        <div class="verdict-score-max"><span>/ 100</span><span class="verdict-score-cap">심문 점수</span></div>
+        <div class="verdict-score-max"><span>/ 100</span><span class="verdict-score-cap" data-i18n="verdict_score_cap">심문 점수</span></div>
       </div>
       <div class="verdict-item" id="v-item"></div>
     </div>
@@ -780,13 +924,13 @@
     </div>
 
     <div class="labor">
-      <span class="labor-label">노동 환산</span>
-      <p class="labor-line">이 금액은 당신의 <strong>노동 <span class="num" id="v-hours">3.8</span><span id="v-hours-unit">시간</span></strong>입니다.</p>
+      <span class="labor-label" data-i18n="labor_label">노동 환산</span>
+      <p class="labor-line" id="v-labor-line">이 금액은 당신의 <strong>노동 <span class="num" id="v-hours">3.8</span><span id="v-hours-unit">시간</span></strong>입니다.</p>
     </div>
 
     <div class="verdict-actions">
       <div class="cooldown" id="cooldown-wrap" hidden>
-        <div class="cooldown-head"><span>냉혈 쿨다운</span><span class="num" id="cooldown-num">00:10</span></div>
+        <div class="cooldown-head"><span data-i18n="cooldown_head">냉혈 쿨다운</span><span class="num" id="cooldown-num">00:10</span></div>
         <div class="cooldown-bar"><div class="cooldown-fill" id="cooldown-fill"></div></div>
         <p class="cooldown-note" id="cooldown-note">10초 동안 감정이 가라앉기를 기다립니다. 그동안에는 살 수 없습니다.</p>
       </div>
@@ -795,47 +939,22 @@
     </div>
 
     <div class="card breakdown">
-      <div class="card-title">점수 내역</div>
+      <div class="card-title" data-i18n="bd_title">점수 내역</div>
       <div id="v-breakdown"></div>
     </div>
 
     <div class="card rubric">
       <button type="button" class="rubric-toggle" id="rubric-toggle" aria-expanded="false" aria-controls="rubric-body">
-        <span>점수 기준 보기</span>
+        <span data-i18n="rubric_toggle">점수 기준 보기</span>
         <span class="rubric-chev" aria-hidden="true"></span>
       </button>
       <div class="rubric-body" id="rubric-body" hidden>
-        <ul class="rubric-list">
-          <li class="rubric-row">
-            <div class="rubric-row-head"><span class="rubric-name">생존 필수도</span><span class="rubric-weight">30점</span></div>
-            <p class="rubric-opts">예 30 · 애매 15 · 아니오 0</p>
-          </li>
-          <li class="rubric-row">
-            <div class="rubric-row-head"><span class="rubric-name">대체재 유무</span><span class="rubric-weight">25점</span></div>
-            <p class="rubric-opts">전혀 없음 25 · 있긴 하지만 낡음 12 · 이미 있음 0</p>
-          </li>
-          <li class="rubric-row">
-            <div class="rubric-row-head"><span class="rubric-name">고민 기간</span><span class="rubric-weight">20점</span></div>
-            <p class="rubric-opts">7일 이상 20 · 2~6일 10 · 오늘 방금 0</p>
-          </li>
-          <li class="rubric-row">
-            <div class="rubric-row-head"><span class="rubric-name">사용 빈도</span><span class="rubric-weight">15점</span></div>
-            <p class="rubric-opts">확실함 15 · 가끔 7 · 기분 전환용 0</p>
-          </li>
-          <li class="rubric-row">
-            <div class="rubric-row-head"><span class="rubric-name">예산 여유</span><span class="rubric-weight">10점</span></div>
-            <p class="rubric-opts">여유 있음 10 · 조금 빠듯 4 · 무리함 0</p>
-          </li>
-        </ul>
-        <div class="rubric-scale" aria-label="판정 구간">
-          <div class="rubric-band survive"><span class="rubric-band-score">70점 ↑</span><span class="rubric-band-name">생존 · 구매 허가</span></div>
-          <div class="rubric-band hold"><span class="rubric-band-score">40~69점</span><span class="rubric-band-name">보류 · 24시간 냉각</span></div>
-          <div class="rubric-band cut"><span class="rubric-band-score">39점 ↓</span><span class="rubric-band-name">컷 · 즉시 차단</span></div>
-        </div>
+        <ul class="rubric-list" id="rubric-list"></ul>
+        <div class="rubric-scale" id="rubric-scale" aria-label="판정 구간"></div>
       </div>
     </div>
 
-    <p class="disclaimer" id="verdict-disclaimer"><strong>실제 결제를 차단하지 않는 소비 판단 보조 도구입니다.</strong><br>입력한 내용과 기록은 이 기기 안에만 저장됩니다.</p>
+    <p class="disclaimer" id="verdict-disclaimer"></p>
   </section>
 
   <!-- ============ 5. 결과 ============ -->
@@ -852,42 +971,42 @@
       </div>
     </div>
     <div class="outcome-actions">
-      <button id="o-records" class="btn line" type="button">명부 보기</button>
-      <button id="o-again" class="btn primary" type="button">새 심문 접수</button>
+      <button id="o-records" class="btn line" type="button" data-i18n="o_records">명부 보기</button>
+      <button id="o-again" class="btn primary" type="button" data-i18n="o_again">새 심문 접수</button>
     </div>
   </section>
 
   <!-- ============ 명부 ============ -->
   <section id="view-records" class="view" aria-label="명부">
     <header class="page-head">
-      <h1>명부</h1>
-      <p>살아남은 돈과 심정지한 돈의 기록입니다.</p>
+      <h1 data-i18n="rec_title">명부</h1>
+      <p data-i18n="rec_sub">살아남은 돈과 심정지한 돈의 기록입니다.</p>
     </header>
 
     <div class="sum-grid">
       <div class="card sum-card saved">
-        <div class="sum-label">살아남은 돈</div>
+        <div class="sum-label" data-i18n="saved_label">살아남은 돈</div>
         <div class="sum-val num" id="rec-saved">0원</div>
       </div>
       <div class="card sum-card lost">
-        <div class="sum-label">심정지 손실액</div>
+        <div class="sum-label" data-i18n="lost_label">심정지 손실액</div>
         <div class="sum-val num" id="rec-lost">0원</div>
       </div>
     </div>
 
     <div class="card rate-card">
-      <div class="rate-head"><span>방어율</span><span class="rate-val num" id="rec-rate">—</span></div>
+      <div class="rate-head"><span data-i18n="rec_rate">방어율</span><span class="rate-val num" id="rec-rate">—</span></div>
       <div class="rate-bar"><div class="rate-fill" id="rec-rate-bar"></div></div>
-      <p class="rate-note">심판에 오른 금액 중 살아남은 비율입니다.</p>
+      <p class="rate-note" data-i18n="rec_rate_note">심판에 오른 금액 중 살아남은 비율입니다.</p>
     </div>
 
     <div class="list-head">
-      <h2>영수증</h2>
+      <h2 data-i18n="rec_list_title">영수증</h2>
       <span id="rec-count" class="num">0건</span>
     </div>
     <div id="rec-empty" class="empty">
-      <p>장부가 비어 있습니다.</p>
-      <p>아직 살아남은 돈도,<br>심정지한 돈도 없습니다.</p>
+      <p data-i18n="rec_empty_title">장부가 비어 있습니다.</p>
+      <p data-i18n-html="rec_empty_desc">아직 살아남은 돈도,<br>심정지한 돈도 없습니다.</p>
     </div>
     <div id="rec-list" class="rec-list"></div>
   </section>
@@ -895,87 +1014,114 @@
   <!-- ============ 설정 ============ -->
   <section id="view-settings" class="view" aria-label="설정">
     <header class="page-head">
-      <h1>설정</h1>
-      <p>심문을 맡을 저승사자와 장부를 관리합니다.</p>
+      <h1 data-i18n="set_title">설정</h1>
+      <p data-i18n="set_sub">심문을 맡을 저승사자와 장부를 관리합니다.</p>
     </header>
 
     <section class="card set-card">
-      <div class="card-title">담당 저승사자</div>
+      <div class="card-title" data-i18n="set_reaper_title">담당 저승사자</div>
       <div class="pick-grid small">
         <button class="pick-card mini" type="button" data-reaper="male" aria-pressed="false">
-          <div class="pick-img"><img src="reaper-male.png" alt="남성 저승사자"></div>
-          <div class="pick-info"><span class="pick-name">저승사자 · 남</span><span class="pick-check">선택됨</span></div>
+          <div class="pick-img"><img src="reaper-male.png" alt="남성 저승사자" data-i18n-alt="r_male_name"></div>
+          <div class="pick-info"><span class="pick-name" data-i18n="r_male_name">저승사자 · 남</span><span class="pick-check" data-i18n="r_chosen">선택됨</span></div>
         </button>
         <button class="pick-card mini" type="button" data-reaper="female" aria-pressed="false">
-          <div class="pick-img"><img src="reaper-female.png" alt="여성 저승사자"></div>
-          <div class="pick-info"><span class="pick-name">저승사자 · 여</span><span class="pick-check">선택됨</span></div>
+          <div class="pick-img"><img src="reaper-female.png" alt="여성 저승사자" data-i18n-alt="r_female_name"></div>
+          <div class="pick-info"><span class="pick-name" data-i18n="r_female_name">저승사자 · 여</span><span class="pick-check" data-i18n="r_chosen">선택됨</span></div>
         </button>
       </div>
     </section>
 
+    <!-- Apple 계정 · 클라우드 백업 -->
+    <section class="card set-card" id="cloud-card" aria-label="Apple 계정과 클라우드 백업">
+      <div class="card-title" data-i18n="cloud_title">Apple 계정 · 클라우드 백업</div>
+      <div id="cloud-body"></div>
+    </section>
+
+    <!-- 언어 -->
+    <section class="card set-card" id="lang-card">
+      <div class="card-title" data-i18n="lang_title">언어</div>
+      <p class="set-desc" data-i18n="lang_desc">앱의 언어를 바꿉니다. 기록은 그대로 유지됩니다.</p>
+      <div class="seg" role="group" aria-label="Language">
+        <button type="button" class="seg-btn" id="lang-ko" data-setlang="ko" aria-pressed="true" data-i18n="lang_ko_btn">한국어</button>
+        <button type="button" class="seg-btn" id="lang-en" data-setlang="en" aria-pressed="false">English</button>
+      </div>
+    </section>
+
+    <!-- 표시 통화 -->
+    <section class="card set-card" id="currency-card">
+      <div class="card-title" data-i18n="cur_title">표시 통화</div>
+      <p class="set-desc" data-i18n="cur_desc">가격과 시급에 쓰는 통화를 고릅니다.</p>
+      <div class="seg" role="group" aria-label="Currency">
+        <button type="button" class="seg-btn" id="cur-krw" data-setcur="KRW" aria-pressed="true" data-i18n="cur_krw">₩ 원</button>
+        <button type="button" class="seg-btn" id="cur-usd" data-setcur="USD" aria-pressed="false" data-i18n="cur_usd">$ USD</button>
+      </div>
+    </section>
+
     <section class="card set-card" id="set-wage-card">
-      <div class="card-title">내 시급</div>
+      <div class="card-title" data-i18n="set_wage_title">내 시급</div>
       <div class="set-row">
         <div>
-          <div class="set-name">현재 시급</div>
-          <div class="set-desc">가격을 내 노동 시간으로 환산하는 기준입니다.</div>
+          <div class="set-name" data-i18n="set_wage_name">현재 시급</div>
+          <div class="set-desc" data-i18n="set_wage_desc">가격을 내 노동 시간으로 환산하는 기준입니다.</div>
         </div>
         <div class="set-wage-val num" id="set-wage-current">10,320원</div>
       </div>
       <div class="wage-calc" id="wage-calc-settings">
         <div class="wc-head">
-          <span class="wc-title">월급 → 시급</span>
-          <span class="wc-badge">세후 실수령 기준</span>
+          <span class="wc-title" data-i18n="wc_title">월급 → 시급</span>
+          <span class="wc-badge" data-i18n="wc_badge">세후 실수령 기준</span>
         </div>
         <label class="wc-field" for="wc-salary-settings">
-          <span class="wc-label">월급 (원)</span>
+          <span class="wc-label" data-i18n="wc_salary_krw">월급 (원)</span>
           <div class="amount-input sm">
             <input id="wc-salary-settings" class="wc-salary" type="text" inputmode="numeric" placeholder="예: 2,500,000" autocomplete="off" enterkeyhint="next">
-            <span class="suffix">원</span>
+            <span class="suffix cur-suffix">원</span>
           </div>
         </label>
         <label class="wc-field" for="wc-hours-settings">
-          <span class="wc-label">월 근무시간</span>
+          <span class="wc-label" data-i18n="wc_hours">월 근무시간</span>
           <div class="amount-input sm">
             <input id="wc-hours-settings" class="wc-hours" type="text" inputmode="numeric" value="209" autocomplete="off" enterkeyhint="done">
-            <span class="suffix">시간</span>
+            <span class="suffix" data-i18n="wc_hours_unit">시간</span>
           </div>
         </label>
         <div class="wc-chips" role="group" aria-label="월 근무시간 빠른 선택">
-          <button type="button" class="wc-chip" data-hours="209" aria-pressed="false">209h 주40</button>
-          <button type="button" class="wc-chip" data-hours="174" aria-pressed="false">174h 주휴X</button>
-          <button type="button" class="wc-chip" data-hours="160" aria-pressed="false">160h 주4일</button>
+          <button type="button" class="wc-chip" data-hours="209" aria-pressed="false" data-i18n="wc_chip_209">209h 주40</button>
+          <button type="button" class="wc-chip" data-hours="174" aria-pressed="false" data-i18n="wc_chip_174">174h 주휴X</button>
+          <button type="button" class="wc-chip" data-hours="160" aria-pressed="false" data-i18n="wc_chip_160">160h 주4일</button>
         </div>
-        <p class="wc-hint">세후 실수령 월급 기준. 209시간 = 주 40시간 + 주휴수당.</p>
+        <p class="wc-hint" data-i18n="wc_hint">세후 실수령 월급 기준. 209시간 = 주 40시간 + 주휴수당.</p>
         <div class="wc-result" aria-live="polite">
-          <span class="wc-res-label">시급 약</span>
+          <span class="wc-res-label" data-i18n="wc_res_label">시급 약</span>
           <span class="wc-res-val num">—</span>
         </div>
         <p class="wc-status" hidden></p>
-        <button type="button" class="btn primary wc-apply">이 시급 적용하기</button>
+        <button type="button" class="btn primary wc-apply" data-i18n="wc_apply">이 시급 적용하기</button>
       </div>
     </section>
 
     <section class="card set-card">
       <div class="set-row">
         <div>
-          <div class="set-name">소리</div>
-          <div class="set-desc">가위 컷 사운드 · 심정지 비프음</div>
+          <div class="set-name" data-i18n="set_sound_name">소리</div>
+          <div class="set-desc" data-i18n="set_sound_desc">가위 컷 사운드 · 심정지 비프음</div>
         </div>
         <button id="sound-switch" class="switch" type="button" role="switch" aria-checked="true" aria-label="소리 켜기 끄기"><span></span></button>
       </div>
     </section>
 
     <section class="card set-card">
-      <div class="card-title">장부</div>
-      <p class="set-desc">명부에 기록된 모든 영수증을 지웁니다. 지운 기록은 되돌릴 수 없습니다.</p>
-      <button id="btn-clear-all" class="btn danger-line" type="button">명부 전체 비우기</button>
+      <div class="card-title" data-i18n="set_ledger_title">장부</div>
+      <p class="set-desc" data-i18n="set_ledger_desc">명부에 기록된 모든 영수증을 지웁니다. 지운 기록은 되돌릴 수 없습니다.</p>
+      <button id="btn-clear-all" class="btn danger-line" type="button" data-i18n="set_clear_btn">명부 전체 비우기</button>
     </section>
 
     <section class="card set-card" aria-label="안내">
-      <div class="card-title">안내</div>
-      <p class="notice-text"><strong>실제 결제를 차단하지 않는 소비 판단 보조 도구입니다.</strong></p>
-      <p class="notice-text">입력한 내용과 기록은 이 기기 안에만 저장되며, 외부로 전송되지 않습니다.</p>
+      <div class="card-title" data-i18n="notice_title">안내</div>
+      <p class="notice-text"><strong data-i18n="notice_1">실제 결제를 차단하지 않는 소비 판단 보조 도구입니다.</strong></p>
+      <p class="notice-text" data-i18n="notice_2">입력한 내용과 기록은 이 기기에 저장되며, Apple 로그인 시에만 클라우드에 백업됩니다.</p>
+      <p class="notice-text" id="notice-folklore" data-en-only hidden data-i18n="w_folklore">In Korean folklore, the Jeoseung Saja wears a black horsehair hat (gat) and dark robe (dopo) to guide souls to the afterlife. Here, he puts your next purchase on trial before your bank flatlines.</p>
     </section>
 
     <footer class="about">
@@ -984,9 +1130,9 @@
           <circle cx="6" cy="6" r="2.6"/><circle cx="6" cy="18" r="2.6"/>
           <path d="M8.2 7.6 20 17.5"/><path d="M8.2 16.4 20 6.5"/>
         </svg>
-        <span>통장심판</span>
+        <span data-i18n="doc_title">통장심판</span>
       </div>
-      <p>당신의 충동은 감정이지만, 내 장부는 숫자입니다.</p>
+      <p data-i18n="about_quote">당신의 충동은 감정이지만, 내 장부는 숫자입니다.</p>
       <p class="about-ver num">v1.0</p>
     </footer>
   </section>
@@ -999,23 +1145,32 @@
         <path d="M12 3v18M5 7h14M8 21h8"/>
         <path d="M7 7l-3 6a3 3 0 0 0 6 0L7 7z"/><path d="M17 7l-3 6a3 3 0 0 0 6 0l-3-6z"/>
       </svg>
-      <span>심문</span>
+      <span data-i18n="tab_main">심문</span>
     </button>
     <button type="button" class="tab" data-tab="records">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/><path d="M9 16h3"/>
       </svg>
-      <span>명부</span>
+      <span data-i18n="tab_records">명부</span>
     </button>
     <button type="button" class="tab" data-tab="settings">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="3"/>
         <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.11-1.56 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.08A1.7 1.7 0 0 0 10.5 3.1V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.03 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.08a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1.03z"/>
       </svg>
-      <span>설정</span>
+      <span data-i18n="tab_settings">설정</span>
     </button>
   </div>
 </nav>
+
+<!-- ============ 시트 (복원 · 계정 삭제 확인) ============ -->
+<div id="sheet" class="sheet-backdrop" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h3 id="sheet-title"></h3>
+    <div id="sheet-body"></div>
+    <div class="sheet-actions" id="sheet-actions"></div>
+  </div>
+</div>
 
 <!-- ============ 연출 오버레이 ============ -->
 <div id="overlay-slash" class="overlay" hidden aria-hidden="true">
@@ -1023,7 +1178,7 @@
   <i class="sl sl2"></i>
   <div class="cut-wrap">
     <div class="cut-stamp">CUT</div>
-    <div class="cut-sub">통장심판 · 손실 방어</div>
+    <div class="cut-sub" data-i18n="cut_sub">통장심판 · 손실 방어</div>
   </div>
 </div>
 
@@ -1031,9 +1186,9 @@
   <div class="flat-flash"></div>
   <div class="flat-inner">
     <div class="flat-ecg" id="flat-ecg"></div>
-    <div class="flat-caption" aria-label="삐————"><span class="beep-txt" aria-hidden="true">삐</span><i class="beep-bar" aria-hidden="true"></i></div>
-    <div class="flat-title">통장 심정지</div>
-    <p class="flat-sub">심전도가 일직선으로 평탄해졌습니다</p>
+    <div class="flat-caption" aria-label="삐————"><span class="beep-txt" aria-hidden="true" data-i18n="flat_beep">삐</span><i class="beep-bar" aria-hidden="true"></i></div>
+    <div class="flat-title" data-i18n="flat_title">통장 심정지</div>
+    <p class="flat-sub" data-i18n="flat_sub">심전도가 일직선으로 평탄해졌습니다</p>
   </div>
 </div>
 
@@ -1042,6 +1197,7 @@
 <audio id="bgm-audio" src="bgm.mp3" loop preload="auto" playsinline></audio>
 <audio id="sfx-cut" src="cut.mp3" preload="auto" playsinline></audio>
 <audio id="sfx-flatline" src="flatline.mp3" preload="auto" playsinline></audio>
+<audio id="voice-audio" preload="auto" playsinline></audio>
 
 <script>
 (function(){
@@ -1050,23 +1206,760 @@
   /* ---------- helpers ---------- */
   var $ = function(s, r){ return (r || document).querySelector(s); };
   var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var APP_VERSION = '1.0.0';
 
   var LS = {
     reaper: 'sobicut_reaper',
     wage: 'sobicut_wage',
+    wageUsd: 'sobicut_wage_usd',
     salary: 'sobicut_salary',
+    salaryUsd: 'sobicut_salary_usd',
     hours: 'sobicut_work_hours',
     records: 'sobicut_records',
-    sound: 'sobicut_sound'
+    sound: 'sobicut_sound',
+    lang: 'sobicut_lang',
+    currency: 'sobicut_currency'
   };
   var DEFAULT_WAGE = 10320;
+  var DEFAULT_WAGE_USD = 15;
   var DEFAULT_HOURS = 209;
+  var Q_SCORES = [[30,15,0],[25,12,0],[20,10,0],[15,7,0],[10,4,0]];
 
   function lsGet(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+
+  var I18N = {
+ "ko": {
+  "doc_title": "통장심판",
+  "tab_main": "심문",
+  "tab_records": "명부",
+  "tab_settings": "설정",
+  "w_sub": "당신의 결제, 먼저 심판받으십시오.",
+  "w_quote": "당신의 충동은 감정이지만,<br>내 장부는 숫자입니다.",
+  "w_apple": "Apple로 시작하기",
+  "w_apple_busy": "Apple 계정 확인 중…",
+  "w_apple_note": "Apple 계정으로 시작하면 장부가 자동으로 백업되어 앱을 지워도 복원됩니다.",
+  "w_apple_micro": "명부와 설정만 백업 · 최신·직전 2개 보관 · 로그아웃·계정 삭제는 설정에서",
+  "w_local": "로그인 없이 기기에만 저장하고 시작하기",
+  "w_foot": "로그인하지 않아도 모든 기능을 쓸 수 있습니다.",
+  "w_apple_err": "Apple로 시작하지 못했습니다. 잠시 후 다시 시도해 주십시오.",
+  "s_label": "당신을 심문할 저승사자",
+  "s_foot": "선택은 설정에서 언제든 바꿀 수 있습니다.",
+  "r_male_name": "저승사자 · 남",
+  "r_male_desc": "장부 같은 말투. 감정은 계산하지 않습니다.",
+  "r_female_name": "저승사자 · 여",
+  "r_female_desc": "칼 같은 말투. 변명은 듣지 않습니다.",
+  "r_chosen": "선택됨",
+  "r_male_intro": "장부를 펼치겠습니다. 다섯 문항, 짧게 답하십시오.",
+  "r_female_intro": "변명은 필요 없습니다. 예, 아니오로만 답하십시오.",
+  "r_male_hero": "“숫자는 거짓말을 하지 않습니다. 당신의 지갑도 마찬가지입니다.”",
+  "r_female_hero": "“변명은 짧게, 계산은 정확하게 하십시오.”",
+  "top_tag": "냉혈 소비 판독기",
+  "mute_aria_on": "소리 끄기",
+  "mute_aria_off": "소리 켜기",
+  "saved_label": "살아남은 돈",
+  "lost_label": "심정지 손실액",
+  "form_head": "심문 접수",
+  "form_meta": "5문항 · 100점",
+  "f_name": "물건 이름",
+  "f_name_ph": "예: 무선 이어폰",
+  "f_price": "가격",
+  "f_wage": "내 시급",
+  "wage_toggle": "월급으로 계산",
+  "wage_hint_krw": "기본값은 최저시급 10,320원입니다. 가격을 당신의 노동 시간으로 환산합니다.",
+  "wage_hint_usd": "기본값은 시급 $15입니다. 가격을 당신의 노동 시간으로 환산합니다.",
+  "f_reason": "사고 싶은 이유",
+  "f_reason_opt": "선택",
+  "f_reason_ph": "한 줄이면 충분합니다",
+  "btn_start": "심문 시작하기",
+  "err_name": "물건 이름을 먼저 적어 주십시오.",
+  "err_price": "가격을 원 단위 숫자로 적어 주십시오.",
+  "err_price_usd": "가격을 숫자로 적어 주십시오. 예: 39.99",
+  "err_wage": "시급을 숫자로 적어 주십시오.",
+  "wc_title": "월급 → 시급",
+  "wc_badge": "세후 실수령 기준",
+  "wc_salary_krw": "월급 (원)",
+  "wc_salary_usd": "월급 ($)",
+  "wc_salary_ph_krw": "예: 2,500,000",
+  "wc_salary_ph_usd": "예: 2,500",
+  "wc_hours": "월 근무시간",
+  "wc_hours_unit": "시간",
+  "wc_chip_209": "209h 주40",
+  "wc_chip_174": "174h 주휴X",
+  "wc_chip_160": "160h 주4일",
+  "wc_hint": "세후 실수령 월급 기준. 209시간 = 주 40시간 + 주휴수당.",
+  "wc_res_label": "시급 약",
+  "wc_blank_salary": "월급을 입력해 주세요",
+  "wc_blank_hours": "근무시간을 확인해 주세요",
+  "wc_status_applied": "지금 시급으로 적용 중입니다.",
+  "wc_apply": "이 시급 적용하기",
+  "wc_toast_salary": "월급을 먼저 입력해 주십시오.",
+  "wc_toast_hours": "월 근무시간을 입력해 주십시오.",
+  "wc_toast_calc": "시급을 계산할 수 없습니다. 금액을 확인해 주십시오.",
+  "wc_toast_applied": "시급 {v}을 적용했습니다.",
+  "cur_suffix_krw": "원",
+  "cur_suffix_usd": "USD",
+  "quiz_back_aria": "이전",
+  "q_pts": "+{n}점",
+  "verdict_score_cap": "심문 점수",
+  "labor_label": "노동 환산",
+  "labor_tpl_long": "이 금액은 당신의 <strong>노동 <span class=\"num\">{h}</span>시간</strong>입니다.",
+  "labor_tpl_short": "이 금액은 당신의 <strong>노동 0.1시간 미만</strong>입니다.",
+  "bd_title": "점수 내역",
+  "rubric_toggle": "점수 기준 보기",
+  "cooldown_head": "냉혈 쿨다운",
+  "cooldown_note": "10초 동안 감정이 가라앉기를 기다립니다. 그동안에는 살 수 없습니다.",
+  "cooldown_done": "냉각 완료. 그래도 사고 싶다면, 직접 누르십시오.",
+  "btn_buy": "그래도 삽니다",
+  "btn_buy_count": "그래도 삽니다 · {s}초",
+  "btn_buy_survive": "삽니다 · 승인",
+  "btn_save": "안 삽니다 · 생존",
+  "disclaimer": "<strong>실제 결제를 차단하지 않는 소비 판단 보조 도구입니다.</strong><br>입력한 내용과 기록은 이 기기 안에 저장되며, Apple 로그인 시에만 클라우드에 백업됩니다.",
+  "o_label_saved": "생존",
+  "o_label_flat": "심정지",
+  "o_label_appr": "승인",
+  "o_saved_title": "합리적입니다.",
+  "o_saved_msg": "{amount}의 손실을 방어했습니다.",
+  "o_flat_title": "통장 심정지.",
+  "o_flat_msg": "장례식은 다음 달 카드값 명세서에서 뵙겠습니다.",
+  "o_appr_title": "구매 승인 기록",
+  "o_appr_msg": "합리적인 지출입니다. 명부에 승인으로 남겼습니다.",
+  "o_sub_tpl": "심문 {score}점 · {tag}",
+  "o_records": "명부 보기",
+  "o_again": "새 심문 접수",
+  "cut_sub": "통장심판 · 손실 방어",
+  "flat_beep": "삐",
+  "flat_title": "통장 심정지",
+  "flat_sub": "심전도가 일직선으로 평탄해졌습니다",
+  "rec_title": "명부",
+  "rec_sub": "살아남은 돈과 심정지한 돈의 기록입니다.",
+  "rec_rate": "방어율",
+  "rec_rate_note": "심판에 오른 금액 중 살아남은 비율입니다.",
+  "rec_list_title": "영수증",
+  "rec_count": "{n}건",
+  "rec_empty_title": "장부가 비어 있습니다.",
+  "rec_empty_desc": "아직 살아남은 돈도,<br>심정지한 돈도 없습니다.",
+  "rec_meta_tpl": "심문 {score}점 · 노동 {hours}",
+  "rec_del": "삭제",
+  "rec_del_armed": "정말 삭제?",
+  "rec_del_done": "명부에서 지웠습니다.",
+  "badge_flatline": "심정지",
+  "badge_approved": "승인",
+  "badge_hold": "보류",
+  "badge_survive": "생존",
+  "badge_cut": "CUT",
+  "set_title": "설정",
+  "set_sub": "심문을 맡을 저승사자와 장부를 관리합니다.",
+  "set_reaper_title": "담당 저승사자",
+  "set_wage_title": "내 시급",
+  "set_wage_name": "현재 시급",
+  "set_wage_desc": "가격을 내 노동 시간으로 환산하는 기준입니다.",
+  "set_sound_name": "소리",
+  "set_sound_desc": "가위 컷 사운드 · 심정지 비프음",
+  "set_ledger_title": "장부",
+  "set_ledger_desc": "명부에 기록된 모든 영수증을 지웁니다. 지운 기록은 되돌릴 수 없습니다.",
+  "set_clear_btn": "명부 전체 비우기",
+  "set_clear_armed": "정말 전부 비울까요? 한 번 더 누르십시오",
+  "set_clear_none": "비울 명부가 없습니다.",
+  "set_clear_done": "명부를 전부 비웠습니다.",
+  "set_reaper_changed": "담당 저승사자를 바꿨습니다.",
+  "sound_on_toast": "소리를 켰습니다.",
+  "sound_off_toast": "소리를 껐습니다.",
+  "notice_title": "안내",
+  "notice_1": "실제 결제를 차단하지 않는 소비 판단 보조 도구입니다.",
+  "notice_2": "입력한 내용과 기록은 이 기기에 저장되며, Apple 로그인 시에만 클라우드에 백업됩니다.",
+  "about_quote": "당신의 충동은 감정이지만, 내 장부는 숫자입니다.",
+  "lang_title": "언어",
+  "lang_desc": "앱의 언어를 바꿉니다. 기록은 그대로 유지됩니다.",
+  "lang_ko_btn": "한국어",
+  "cur_title": "표시 통화",
+  "cur_desc": "가격과 시급에 쓰는 통화를 고릅니다.",
+  "cur_krw": "₩ 원",
+  "cur_usd": "$ USD",
+  "cloud_title": "Apple 계정 · 클라우드 백업",
+  "cloud_unavailable": "Apple 로그인과 클라우드 백업은 iOS 앱에서 열려요.",
+  "cloud_notconfigured": "클라우드 백업 설정이 아직 완료되지 않았습니다 (Firebase 설정 필요).",
+  "cloud_signin_desc": "Apple로 로그인하면 명부와 설정이 자동으로 백업되어 앱을 지워도 복원됩니다.",
+  "cloud_signin_btn": "Apple로 로그인",
+  "cloud_signin_busy": "Apple 계정 확인 중…",
+  "cloud_connected": "Apple 계정으로 연결됨",
+  "cloud_auto_on": "자동 백업 켜짐",
+  "cloud_last_prefix": "마지막 백업 ",
+  "cloud_never": "아직 백업하지 않았어요",
+  "cloud_backup_now": "지금 백업",
+  "cloud_backing_up": "백업 중…",
+  "cloud_restore_btn": "백업에서 복원",
+  "cloud_signout": "로그아웃",
+  "cloud_delete_btn": "계정 삭제(탈퇴)",
+  "cloud_err_prefix": "방금 백업하지 못했어요 · ",
+  "cloud_backup_ok": "클라우드에 백업했습니다 · 명부 {n}건",
+  "cloud_backup_skip": "변경된 내용이 없어요 · 마지막 백업 ",
+  "cloud_signin_done": "Apple 로그인 완료 · 자동 백업을 켰습니다.",
+  "cloud_signout_done": "로그아웃했습니다. 기기의 명부는 그대로 있습니다.",
+  "cloud_delete_title": "계정 삭제(탈퇴)",
+  "cloud_delete_msg": "Apple 로그인으로 만든 클라우드 계정과 백업(최신·직전)을 삭제합니다. 이 기기의 명부는 그대로 남습니다. 되돌릴 수 없습니다.",
+  "cloud_delete_done": "클라우드 계정과 백업을 삭제했습니다.",
+  "cloud_restore_title": "백업에서 복원",
+  "cloud_restore_msg": "이 기기의 명부를 선택한 백업 내용으로 덮어씁니다. 되돌릴 수 없습니다.",
+  "cloud_restore_latest": "최신 백업",
+  "cloud_restore_prev": "직전 백업",
+  "cloud_restore_go": "이 백업으로 복원",
+  "cloud_restore_done": "백업을 복원했습니다 · 명부 {n}건",
+  "cloud_restore_meta": "{date} · 명부 {n}건",
+  "cloud_cancel": "취소",
+  "cloud_confirm_delete": "계정 삭제",
+  "cloud_deleting": "삭제 중…",
+  "cloud_restoring": "복원 중…",
+  "err_cancel": "Apple 로그인을 취소했습니다.",
+  "err_apple_prefix": "Apple 로그인에 실패했습니다",
+  "err_apple_suffix": ". 잠시 후 다시 시도해 주십시오.",
+  "err_apple_code": "코드 {c}",
+  "err_offline": "인터넷에 연결되어 있지 않습니다. 연결되면 다시 시도해 주십시오.",
+  "err_auth": "다시 Apple 로그인해 주십시오.",
+  "err_differentAccount": "지금 로그인한 Apple 계정이 연결된 계정과 다릅니다. 삭제하지 않았습니다.",
+  "err_tooBig": "기록이 너무 많아 클라우드에 한 번에 담지 못했습니다.",
+  "err_noBackup": "복원할 클라우드 백업이 없습니다.",
+  "err_corrupt": "백업이 손상되어 복원할 수 없습니다. 기존 데이터는 그대로입니다.",
+  "err_busy": "백업하는 중입니다. 잠시 후 다시 시도해 주십시오.",
+  "err_unavailable": "Apple 로그인은 iOS 앱에서 열려요.",
+  "err_notConfigured": "클라우드 백업 설정이 아직 완료되지 않았습니다.",
+  "err_unknown": "잠시 후 다시 시도해 주십시오.",
+  "questions": [
+   {
+    "cat": "생존 필수도",
+    "max": 30,
+    "text": "없으면 내일 당장 생활이나 업무에 지장이 있습니까?",
+    "opts": [
+     "예",
+     "애매",
+     "아니오"
+    ],
+    "react": {
+     "male": [
+      "생존 사유를 접수하겠습니다.",
+      "경계선이군요. 반올림은 하지 않겠습니다.",
+      "필수가 아니라고 스스로 말씀하셨습니다."
+     ],
+     "female": [
+      "생존권은 인정해 드리지요.",
+      "애매함은 대개 변명입니다.",
+      "그 문장, 방금 환불 신청할까요."
+     ]
+    }
+   },
+   {
+    "cat": "대체재 유무",
+    "max": 25,
+    "text": "집에 비슷한 기능의 물건이 있습니까?",
+    "opts": [
+     "전혀 없음",
+     "있긴 하지만 낡음",
+     "이미 있음"
+    ],
+    "react": {
+     "male": [
+      "공백을 확인했습니다.",
+      "교체 사유로는 부족합니다.",
+      "이미 있는 것을 또 사시겠다고요."
+     ],
+     "female": [
+      "장부에 빈칸은 없습니다.",
+      "낡았다고 다 새것은 아닙니다.",
+      "같은 것을 두 번 사는 취미가 있으신가요."
+     ]
+    }
+   },
+   {
+    "cat": "고민 기간",
+    "max": 20,
+    "text": "이 물건을 얼마나 생각했습니까?",
+    "opts": [
+     "7일 이상",
+     "2~6일",
+     "오늘 방금"
+    ],
+    "react": {
+     "male": [
+      "숙고의 흔적을 인정합니다.",
+      "정도는 짧군요.",
+      "오늘 방금. 장부에 적겠습니다."
+     ],
+     "female": [
+      "참을 만큼 참으셨군요.",
+      "6일은 7일이 아니지요.",
+      "오늘 산다고 오늘 필요하진 않습니다."
+     ]
+    }
+   },
+   {
+    "cat": "사용 빈도",
+    "max": 15,
+    "text": "한 달 뒤에도 주 3회 이상 쓸 것 같습니까?",
+    "opts": [
+     "확실함",
+     "가끔",
+     "기분 전환용"
+    ],
+    "react": {
+     "male": [
+      "쓰레기통에 들어갈 확률은 제외했습니다.",
+      "가끔은 결국 안 씁니다.",
+      "기분 전환은 과세 대상입니다."
+     ],
+     "female": [
+      "기대는 하겠습니다. 기록도 하겠습니다.",
+      "‘가끔’은 장부에서 0으로 씁니다.",
+      "기분은 다음 달 카드값부터 갚으세요."
+     ]
+    }
+   },
+   {
+    "cat": "예산 여유",
+    "max": 10,
+    "text": "지금 결제해도 이번 달 생활에 무리가 없습니까?",
+    "opts": [
+     "여유 있음",
+     "조금 빠듯",
+     "무리함"
+    ],
+    "react": {
+     "male": [
+      "생활은 유지됩니다.",
+      "빠듯함은 변명이 되지 못합니다.",
+      "이번 달은 이미 경고장을 받았군요."
+     ],
+     "female": [
+      "재정은 견딥니다.",
+      "빠듯한데, 왜 사려 하십니까.",
+      "통장이 이미 비명을 질렀습니다."
+     ]
+    }
+   }
+  ],
+  "rubric_opts": [
+   "예 30 · 애매 15 · 아니오 0",
+   "전혀 없음 25 · 있긴 하지만 낡음 12 · 이미 있음 0",
+   "7일 이상 20 · 2~6일 10 · 오늘 방금 0",
+   "확실함 15 · 가끔 7 · 기분 전환용 0",
+   "여유 있음 10 · 조금 빠듯 4 · 무리함 0"
+  ],
+  "verdicts": {
+   "cut": {
+    "tag": "컷 · 즉시 차단",
+    "quote": "충동입니다. 지금 가위를 들겠습니다.",
+    "advice": {
+     "male": "이 금액은 당신이 흘린 노동의 대가입니다. 굳이 남의 장례식을 치를 필요는 없습니다. 명부에는 컷 도장을 찍어 두겠습니다.",
+     "female": "충동에 지갑을 넘겨주시겠습니까. 가위는 제가 들겠습니다. 지금 자르면 다음 달 명세서가 조용해집니다."
+    }
+   },
+   "hold": {
+    "tag": "보류 · 24시간 냉각",
+    "quote": "감정이 섞여 있습니다. 내일 같은 시각까지 봉인하십시오.",
+    "advice": {
+     "male": "24시간 뒤에도 같은 마음이라면 그때 다시 장부에 올리십시오. 그사이 냉각되지 않으면 제가 직접 자르겠습니다.",
+     "female": "지금 결제하면 숨이 넘어갑니다. 내일 같은 시각에 살아 계시면, 그때 다시 이야기하시지요."
+    }
+   },
+   "survive": {
+    "tag": "생존 · 구매 허가",
+    "quote": "합리적인 지출입니다. 명부에서 제외하겠습니다.",
+    "advice": {
+     "male": "판단 근거가 충분합니다. 지출로 기록하되, 손실로는 세지 않겠습니다. 다음 결제도 이 정도로만 하십시오.",
+     "female": "드물게 이성적인 선택이군요. 승인 도장을 찍어 드리겠습니다. 기준을 지킨 지출은 제 장부에도 예쁘게 남습니다."
+    }
+   }
+  },
+  "bands": {
+   "survive": {
+    "score": "70점 ↑",
+    "name": "생존 · 구매 허가"
+   },
+   "hold": {
+    "score": "40~69점",
+    "name": "보류 · 24시간 냉각"
+   },
+   "cut": {
+    "score": "39점 ↓",
+    "name": "컷 · 즉시 차단"
+   }
+  },
+  "weight_unit": "{n}점"
+ },
+ "en": {
+  "doc_title": "BANK JUDGMENT",
+  "tab_main": "Trial",
+  "tab_records": "Ledger",
+  "tab_settings": "Settings",
+  "w_sub": "Your payment goes on trial first.",
+  "w_quote": "Your impulse is a feeling.<br>My ledger is a number.",
+  "w_folklore_tag": "JEOSEUNG SAJA · K-FOLKLORE",
+  "w_folklore": "In Korean folklore, the Jeoseung Saja wears a black horsehair hat (gat) and dark robe (dopo) to guide souls to the afterlife. Here, he puts your next purchase on trial before your bank flatlines.",
+  "w_apple": "Sign in with Apple",
+  "w_apple_busy": "Checking Apple account…",
+  "w_apple_note": "Start with Apple and your ledger is backed up automatically — reinstall and restore.",
+  "w_apple_micro": "Ledger and settings only · latest and previous backup kept · sign out or delete your account in Settings",
+  "w_local": "Continue without signing in — save on this device only",
+  "w_foot": "Every feature works without signing in.",
+  "w_apple_err": "Could not start with Apple. Please try again.",
+  "s_label": "The Reaper who will interrogate you",
+  "s_foot": "You can change this anytime in Settings.",
+  "r_male_name": "Reaper · M",
+  "r_male_desc": "Voice like a ledger. Feelings don’t compute.",
+  "r_female_name": "Reaper · F",
+  "r_female_desc": "Voice like a blade. Excuses are not heard.",
+  "r_chosen": "Selected",
+  "r_male_intro": "Opening the ledger. Five questions. Answer briefly.",
+  "r_female_intro": "No excuses. Answer only what is asked.",
+  "r_male_hero": "“Numbers don’t lie. Neither does your wallet.”",
+  "r_female_hero": "“Keep your excuses short and your math exact.”",
+  "top_tag": "COLD-BLOODED AUDIT",
+  "mute_aria_on": "Mute sound",
+  "mute_aria_off": "Unmute sound",
+  "saved_label": "Money that survived",
+  "lost_label": "Flatline loss",
+  "form_head": "Interrogation",
+  "form_meta": "5 questions · 100 pts",
+  "f_name": "Item",
+  "f_name_ph": "e.g. Wireless earbuds",
+  "f_price": "Price",
+  "f_wage": "My hourly wage",
+  "wage_toggle": "From monthly pay",
+  "wage_hint_krw": "Default: Korea’s minimum wage (₩10,320/hr). The price is converted into hours of your labor.",
+  "wage_hint_usd": "Default: $15.00/hr. The price is converted into hours of your labor.",
+  "f_reason": "Why do you want it?",
+  "f_reason_opt": "optional",
+  "f_reason_ph": "One line is enough",
+  "btn_start": "Begin the interrogation",
+  "err_name": "Enter the item’s name first.",
+  "err_price": "Enter the price as a number. e.g. 39.99",
+  "err_price_usd": "Enter the price as a number. e.g. 39.99",
+  "err_wage": "Enter your hourly wage as a number.",
+  "wc_title": "Monthly → Hourly",
+  "wc_badge": "Net (take-home) pay",
+  "wc_salary_krw": "Monthly pay (₩)",
+  "wc_salary_usd": "Monthly pay ($)",
+  "wc_salary_ph_krw": "e.g. 2,500,000",
+  "wc_salary_ph_usd": "e.g. 2,500",
+  "wc_hours": "Monthly hours",
+  "wc_hours_unit": "hrs",
+  "wc_chip_209": "209h · 40h/wk",
+  "wc_chip_174": "174h · no holiday",
+  "wc_chip_160": "160h · 4-day wk",
+  "wc_hint": "Based on take-home monthly pay. 209 h = 40 h/week + weekly holiday pay (KR standard).",
+  "wc_res_label": "Hourly ≈",
+  "wc_blank_salary": "Enter your monthly pay",
+  "wc_blank_hours": "Check your work hours",
+  "wc_status_applied": "Now applied as your hourly wage.",
+  "wc_apply": "Apply this hourly wage",
+  "wc_toast_salary": "Enter your monthly pay first.",
+  "wc_toast_hours": "Enter your monthly work hours.",
+  "wc_toast_calc": "Could not calculate an hourly wage. Check the amount.",
+  "wc_toast_applied": "Applied an hourly wage of {v}.",
+  "cur_suffix_krw": "KRW",
+  "cur_suffix_usd": "USD",
+  "quiz_back_aria": "Back",
+  "q_pts": "+{n} pts",
+  "verdict_score_cap": "Interrogation score",
+  "labor_label": "LABOR CONVERSION",
+  "labor_tpl_long": "This price costs you <strong><span class=\"num\">{h}</span> hours</strong> of labor.",
+  "labor_tpl_short": "This price costs you <strong>less than 0.1 hours</strong> of labor.",
+  "bd_title": "SCORE BREAKDOWN",
+  "rubric_toggle": "View scoring criteria",
+  "cooldown_head": "COLD-BLOODED COOLDOWN",
+  "cooldown_note": "Wait 10 seconds for the feeling to settle. You cannot buy while it runs.",
+  "cooldown_done": "Cooldown over. If you still want it, press it yourself.",
+  "btn_buy": "Buy anyway",
+  "btn_buy_count": "Buy anyway · {s}s",
+  "btn_buy_survive": "Buy · Approved",
+  "btn_save": "Don’t buy · Survive",
+  "disclaimer": "<strong>A spending-judgment aid. It does not block real payments.</strong><br>Your entries and records stay on this device, and are backed up to the cloud only when you sign in with Apple.",
+  "o_label_saved": "Survived",
+  "o_label_flat": "Flatline",
+  "o_label_appr": "Approved",
+  "o_saved_title": "Rational.",
+  "o_saved_msg": "You defended {amount}.",
+  "o_flat_title": "Account flatline.",
+  "o_flat_msg": "We’ll hold the funeral at next month’s statement.",
+  "o_appr_title": "Purchase approved",
+  "o_appr_msg": "A rational expense. Logged as approved.",
+  "o_sub_tpl": "Score {score} · {tag}",
+  "o_records": "View the ledger",
+  "o_again": "New interrogation",
+  "cut_sub": "BANK JUDGMENT · LOSS DEFENDED",
+  "flat_beep": "BEEP",
+  "flat_title": "ACCOUNT FLATLINE",
+  "flat_sub": "The ECG has flatlined.",
+  "rec_title": "The ledger",
+  "rec_sub": "A record of money that survived and money that flatlined.",
+  "rec_rate": "Defense rate",
+  "rec_rate_note": "Share of the total judged that survived.",
+  "rec_list_title": "Receipts",
+  "rec_count": "{n}",
+  "rec_empty_title": "The ledger is empty.",
+  "rec_empty_desc": "No money saved yet.<br>No money flatlined yet.",
+  "rec_meta_tpl": "Score {score} · labor {hours}",
+  "rec_del": "Delete",
+  "rec_del_armed": "Really delete?",
+  "rec_del_done": "Removed from the ledger.",
+  "badge_flatline": "FLATLINE",
+  "badge_approved": "APPROVED",
+  "badge_hold": "HOLD",
+  "badge_survive": "SURVIVE",
+  "badge_cut": "CUT",
+  "set_title": "Settings",
+  "set_sub": "Manage your Reaper, your ledger, and your account.",
+  "set_reaper_title": "Your Reaper",
+  "set_wage_title": "My hourly wage",
+  "set_wage_name": "Current hourly wage",
+  "set_wage_desc": "The basis for converting prices into hours of your labor.",
+  "set_sound_name": "Sound",
+  "set_sound_desc": "Scissor cut · flatline beep",
+  "set_ledger_title": "Ledger",
+  "set_ledger_desc": "Erases every receipt recorded in the ledger. Deleted records cannot be restored.",
+  "set_clear_btn": "Clear the entire ledger",
+  "set_clear_armed": "Really clear it all? Press once more",
+  "set_clear_none": "Nothing to clear.",
+  "set_clear_done": "Ledger cleared.",
+  "set_reaper_changed": "Reaper changed.",
+  "sound_on_toast": "Sound on.",
+  "sound_off_toast": "Sound off.",
+  "notice_title": "Notice",
+  "notice_1": "A spending-judgment aid. It does not block real payments.",
+  "notice_2": "Your entries and records are stored on this device and backed up to the cloud only when you sign in with Apple.",
+  "about_quote": "Your impulse is a feeling. My ledger is a number.",
+  "lang_title": "Language",
+  "lang_desc": "Change the app language. Your records are kept.",
+  "lang_ko_btn": "한국어",
+  "cur_title": "Currency",
+  "cur_desc": "Choose the currency used for prices and your hourly wage.",
+  "cur_krw": "₩ KRW",
+  "cur_usd": "$ USD",
+  "cloud_title": "Apple account · Cloud backup",
+  "cloud_unavailable": "Sign in with Apple and cloud backup are available in the iOS app.",
+  "cloud_notconfigured": "Cloud backup is not configured yet (Firebase settings required).",
+  "cloud_signin_desc": "Sign in with Apple and your ledger and settings are backed up automatically — reinstall and restore.",
+  "cloud_signin_btn": "Sign in with Apple",
+  "cloud_signin_busy": "Checking Apple account…",
+  "cloud_connected": "Connected with Apple",
+  "cloud_auto_on": "AUTO BACKUP ON",
+  "cloud_last_prefix": "Last backup ",
+  "cloud_never": "No backup yet",
+  "cloud_backup_now": "Back up now",
+  "cloud_backing_up": "Backing up…",
+  "cloud_restore_btn": "Restore from backup",
+  "cloud_signout": "Sign out",
+  "cloud_delete_btn": "Delete account",
+  "cloud_err_prefix": "Last backup failed · ",
+  "cloud_backup_ok": "Backed up to the cloud · {n} record(s)",
+  "cloud_backup_skip": "Nothing changed · last backup ",
+  "cloud_signin_done": "Signed in with Apple · auto backup is on.",
+  "cloud_signout_done": "Signed out. Your ledger stays on this device.",
+  "cloud_delete_title": "Delete account",
+  "cloud_delete_msg": "Deletes the cloud account created with Apple sign-in and its backups (latest and previous). Your ledger on this device stays. This cannot be undone.",
+  "cloud_delete_done": "Cloud account and backups deleted.",
+  "cloud_restore_title": "Restore from backup",
+  "cloud_restore_msg": "This overwrites the ledger on this device with the selected backup. Cannot be undone.",
+  "cloud_restore_latest": "Latest backup",
+  "cloud_restore_prev": "Previous backup",
+  "cloud_restore_go": "Restore this backup",
+  "cloud_restore_done": "Backup restored · {n} record(s)",
+  "cloud_restore_meta": "{date} · {n} record(s)",
+  "cloud_cancel": "Cancel",
+  "cloud_confirm_delete": "Delete account",
+  "cloud_deleting": "Deleting…",
+  "cloud_restoring": "Restoring…",
+  "err_cancel": "Apple sign-in canceled.",
+  "err_apple_prefix": "Apple sign-in failed",
+  "err_apple_suffix": ". Please try again.",
+  "err_apple_code": "code {c}",
+  "err_offline": "You’re offline. Please try again once connected.",
+  "err_auth": "Please sign in with Apple again.",
+  "err_differentAccount": "The Apple account you signed in with differs from the linked account. Nothing was deleted.",
+  "err_tooBig": "Too many records to back up at once.",
+  "err_noBackup": "No cloud backup to restore.",
+  "err_corrupt": "The backup is corrupt and cannot be restored. Your local data is untouched.",
+  "err_busy": "Backup in progress. Please try again shortly.",
+  "err_unavailable": "Apple sign-in is available in the iOS app.",
+  "err_notConfigured": "Cloud backup is not configured yet.",
+  "err_unknown": "Something went wrong. Please try again.",
+  "questions": [
+   {
+    "cat": "Survival necessity",
+    "max": 30,
+    "text": "Without it, will your daily life or work suffer starting tomorrow?",
+    "opts": [
+     "Yes",
+     "Maybe",
+     "No"
+    ],
+    "react": {
+     "male": [
+      "Survival claim logged.",
+      "On the borderline. I won’t round in your favor.",
+      "You just told me it isn’t essential."
+     ],
+     "female": [
+      "Fine. Your right to survive is granted.",
+      "“Maybe” is usually an excuse.",
+      "That sentence just applied for a refund."
+     ]
+    }
+   },
+   {
+    "cat": "Substitute available?",
+    "max": 25,
+    "text": "Do you already own something at home that does the same job?",
+    "opts": [
+     "None at all",
+     "Yes, but worn out",
+     "Already have it"
+    ],
+    "react": {
+     "male": [
+      "Gap confirmed.",
+      "Not enough to justify a replacement.",
+      "You want to buy what you already own. Again."
+     ],
+     "female": [
+      "There are no blank cells in my ledger.",
+      "Old is not the same as obsolete.",
+      "Buying the same thing twice is a hobby?"
+     ]
+    }
+   },
+   {
+    "cat": "Time deliberated",
+    "max": 20,
+    "text": "How long have you thought about this item?",
+    "opts": [
+     "7+ days",
+     "2–6 days",
+     "Just today"
+    ],
+    "react": {
+     "male": [
+      "Signs of deliberation noted.",
+      "That is brief.",
+      "Just today. Into the ledger."
+     ],
+     "female": [
+      "You waited as long as you could.",
+      "Six days is not seven.",
+      "Needing it today is not the same as needing it."
+     ]
+    }
+   },
+   {
+    "cat": "Frequency of use",
+    "max": 15,
+    "text": "A month from now, will you still use it 3+ times a week?",
+    "opts": [
+     "Definitely",
+     "Sometimes",
+     "Just a mood lift"
+    ],
+    "react": {
+     "male": [
+      "I excluded the odds it ends up in the trash.",
+      "“Sometimes” ends up as never.",
+      "Mood lifts are taxable."
+     ],
+     "female": [
+      "I’ll take your word. And file it.",
+      "“Sometimes” is written as zero in my ledger.",
+      "Pay off the mood with next month’s statement."
+     ]
+    }
+   },
+   {
+    "cat": "Budget headroom",
+    "max": 10,
+    "text": "If you pay now, can you still get through this month comfortably?",
+    "opts": [
+     "Comfortable",
+     "A bit tight",
+     "Can’t afford it"
+    ],
+    "react": {
+     "male": [
+      "Your living costs remain covered.",
+      "Tight does not count as an excuse.",
+      "This month you’ve already received a warning."
+     ],
+     "female": [
+      "Your finances can bear it.",
+      "It’s tight. So why are you buying?",
+      "Your account is already screaming."
+     ]
+    }
+   }
+  ],
+  "rubric_opts": [
+   "Yes 30 · Maybe 15 · No 0",
+   "None 25 · Worn out 12 · Already own 0",
+   "7+ days 20 · 2–6 days 10 · Just today 0",
+   "Definitely 15 · Sometimes 7 · Mood lift 0",
+   "Comfortable 10 · A bit tight 4 · Can’t afford 0"
+  ],
+  "verdicts": {
+   "cut": {
+    "tag": "CUT · BLOCKED NOW",
+    "quote": "This is impulse. I’m picking up the shears.",
+    "advice": {
+     "male": "That money is the price of your own labor. There is no need to hold someone else’s funeral. The ledger gets the CUT stamp.",
+     "female": "Will you hand your wallet to an impulse? I’ll hold the shears. Cut it now and next month’s statement stays quiet."
+    }
+   },
+   "hold": {
+    "tag": "HOLD · 24H COOLDOWN",
+    "quote": "Emotion is mixed in. Seal it until this time tomorrow.",
+    "advice": {
+     "male": "If you feel the same in 24 hours, bring it back to the ledger. If it hasn’t cooled by then, I will cut it myself.",
+     "female": "Pay now and you’ll stop breathing. If you’re still alive at this time tomorrow, we’ll talk again."
+    }
+   },
+   "survive": {
+    "tag": "SURVIVE · PURCHASE APPROVED",
+    "quote": "A rational expense. Struck from the ledger.",
+    "advice": {
+     "male": "Your reasoning holds. Logged as an expense, not as a loss. Keep this standard for the next payment too.",
+     "female": "A rare rational choice. Approved. A purchase that meets the standard sits cleanly in my ledger."
+    }
+   }
+  },
+  "bands": {
+   "survive": {
+    "score": "70+",
+    "name": "Survive · Purchase approved"
+   },
+   "hold": {
+    "score": "40–69",
+    "name": "Hold · 24h cooldown"
+   },
+   "cut": {
+    "score": "39 or below",
+    "name": "Cut · Blocked now"
+   }
+  },
+  "weight_unit": "{n} pts"
+ }
+};
+
+
+  function t(k){
+    var d = I18N[state.lang] || I18N.ko;
+    return (d[k] != null) ? d[k] : (I18N.ko[k] != null ? I18N.ko[k] : k);
+  }
+  function tpl(k, map){
+    var s = t(k);
+    Object.keys(map || {}).forEach(function(key){ s = s.split('{' + key + '}').join(String(map[key])); });
+    return s;
+  }
+  function curLangData(){ return I18N[state.lang] || I18N.ko; }
+
   function formatNum(n){
     n = Number(n) || 0;
-    try { return n.toLocaleString('ko-KR'); } catch (e) { return String(n); }
+    try { return n.toLocaleString(state.lang === 'ko' ? 'ko-KR' : 'en-US'); } catch (e) { return String(n); }
   }
   function digitsOnly(s){ return String(s == null ? '' : s).replace(/[^0-9]/g, '').replace(/^0+(?=\d)/, ''); }
   function esc(s){
@@ -1085,148 +1978,122 @@
     return (Math.round(h * 10) / 10).toFixed(1);
   }
   function hoursLabel(h){
-    if (!isFinite(h) || h < 0.1) return '0.1시간 미만';
-    return formatHours(h) + '시간';
+    if (!isFinite(h) || h < 0.1) return state.lang === 'ko' ? '0.1시간 미만' : '<0.1 h';
+    return state.lang === 'ko' ? formatHours(h) + '시간' : formatHours(h) + ' h';
   }
 
-  /* ---------- data ---------- */
-  var REAPERS = {
-    male: {
-      key: 'male',
-      name: '저승사자 · 남',
-      img: 'reaper-male.png',
-      intro: '장부를 펼치겠습니다. 다섯 문항, 짧게 답하십시오.',
-      heroLine: '“숫자는 거짓말을 하지 않습니다. 당신의 지갑도 마찬가지입니다.”'
-    },
-    female: {
-      key: 'female',
-      name: '저승사자 · 여',
-      img: 'reaper-female.png',
-      intro: '변명은 필요 없습니다. 예, 아니오로만 답하십시오.',
-      heroLine: '“변명은 짧게, 계산은 정확하게 하십시오.”'
+  /* ---------- money (통화: KRW / USD) ---------- */
+  function sanitizeAmountStr(s){
+    if (state.currency === 'USD'){
+      var v = String(s == null ? '' : s).replace(/[^0-9.]/g, '');
+      var i = v.indexOf('.');
+      if (i >= 0) v = v.slice(0, i + 1) + v.slice(i + 1).replace(/\./g, '').slice(0, 2);
+      v = v.replace(/^0+(?=\d)/, '');
+      return v;
     }
-  };
-
-  var QUESTIONS = [
-    {
-      cat: '생존 필수도', max: 30,
-      text: '없으면 내일 당장 생활이나 업무에 지장이 있습니까?',
-      opts: [
-        { label: '예', score: 30 },
-        { label: '애매', score: 15 },
-        { label: '아니오', score: 0 }
-      ],
-      react: {
-        male:   ['생존 사유를 접수하겠습니다.', '경계선이군요. 반올림은 하지 않겠습니다.', '필수가 아니라고 스스로 말씀하셨습니다.'],
-        female: ['생존권은 인정해 드리지요.', '애매함은 대개 변명입니다.', '그 문장, 방금 환불 신청할까요.']
-      }
-    },
-    {
-      cat: '대체재 유무', max: 25,
-      text: '집에 비슷한 기능의 물건이 있습니까?',
-      opts: [
-        { label: '전혀 없음', score: 25 },
-        { label: '있긴 하지만 낡음', score: 12 },
-        { label: '이미 있음', score: 0 }
-      ],
-      react: {
-        male:   ['공백을 확인했습니다.', '교체 사유로는 부족합니다.', '이미 있는 것을 또 사시겠다고요.'],
-        female: ['장부에 빈칸은 없습니다.', '낡았다고 다 새것은 아닙니다.', '같은 것을 두 번 사는 취미가 있으신가요.']
-      }
-    },
-    {
-      cat: '고민 기간', max: 20,
-      text: '이 물건을 얼마나 생각했습니까?',
-      opts: [
-        { label: '7일 이상', score: 20 },
-        { label: '2~6일', score: 10 },
-        { label: '오늘 방금', score: 0 }
-      ],
-      react: {
-        male:   ['숙고의 흔적을 인정합니다.', '정도는 짧군요.', '오늘 방금. 장부에 적겠습니다.'],
-        female: ['참을 만큼 참으셨군요.', '6일은 7일이 아니지요.', '오늘 산다고 오늘 필요하진 않습니다.']
-      }
-    },
-    {
-      cat: '사용 빈도', max: 15,
-      text: '한 달 뒤에도 주 3회 이상 쓸 것 같습니까?',
-      opts: [
-        { label: '확실함', score: 15 },
-        { label: '가끔', score: 7 },
-        { label: '기분 전환용', score: 0 }
-      ],
-      react: {
-        male:   ['쓰레기통에 들어갈 확률은 제외했습니다.', '가끔은 결국 안 씁니다.', '기분 전환은 과세 대상입니다.'],
-        female: ['기대는 하겠습니다. 기록도 하겠습니다.', '‘가끔’은 장부에서 0으로 씁니다.', '기분은 다음 달 카드값부터 갚으세요.']
-      }
-    },
-    {
-      cat: '예산 여유', max: 10,
-      text: '지금 결제해도 이번 달 생활에 무리가 없습니까?',
-      opts: [
-        { label: '여유 있음', score: 10 },
-        { label: '조금 빠듯', score: 4 },
-        { label: '무리함', score: 0 }
-      ],
-      react: {
-        male:   ['생활은 유지됩니다.', '빠듯함은 변명이 되지 못합니다.', '이번 달은 이미 경고장을 받았군요.'],
-        female: ['재정은 견딥니다.', '빠듯한데, 왜 사려 하십니까.', '통장이 이미 비명을 질렀습니다.']
-      }
+    return digitsOnly(s);
+  }
+  function parseAmount(s){
+    if (state.currency === 'USD'){
+      var f = parseFloat(sanitizeAmountStr(s));
+      return isFinite(f) ? f : 0;
     }
-  ];
-
-  var VERDICTS = {
-    cut: {
-      tag: '컷 · 즉시 차단',
-      quote: '충동입니다. 지금 가위를 들겠습니다.',
-      advice: {
-        male: '이 금액은 당신이 흘린 노동의 대가입니다. 굳이 남의 장례식을 치를 필요는 없습니다. 명부에는 컷 도장을 찍어 두겠습니다.',
-        female: '충동에 지갑을 넘겨주시겠습니까. 가위는 제가 들겠습니다. 지금 자르면 다음 달 명세서가 조용해집니다.'
-      }
-    },
-    hold: {
-      tag: '보류 · 24시간 냉각',
-      quote: '감정이 섞여 있습니다. 내일 같은 시각까지 봉인하십시오.',
-      advice: {
-        male: '24시간 뒤에도 같은 마음이라면 그때 다시 장부에 올리십시오. 그사이 냉각되지 않으면 제가 직접 자르겠습니다.',
-        female: '지금 결제하면 숨이 넘어갑니다. 내일 같은 시각에 살아 계시면, 그때 다시 이야기하시지요.'
-      }
-    },
-    survive: {
-      tag: '생존 · 구매 허가',
-      quote: '합리적인 지출입니다. 명부에서 제외하겠습니다.',
-      advice: {
-        male: '판단 근거가 충분합니다. 지출로 기록하되, 손실로는 세지 않겠습니다. 다음 결제도 이 정도로만 하십시오.',
-        female: '드물게 이성적인 선택이군요. 승인 도장을 찍어 드리겠습니다. 기준을 지킨 지출은 제 장부에도 예쁘게 남습니다.'
-      }
+    return parseInt(digitsOnly(s), 10) || 0;
+  }
+  function fmtAmount(n, cur){
+    cur = cur || state.currency;
+    n = Number(n) || 0;
+    if (cur === 'USD'){
+      var r = Math.round(n * 100) / 100;
+      try { return r.toLocaleString('en-US', { minimumFractionDigits: (Math.abs(r % 1) > 1e-9 ? 2 : 0), maximumFractionDigits: 2 }); }
+      catch (e) { return String(r); }
     }
-  };
-
-  function verdictOf(score){
-    if (score >= 70) return 'survive';
-    if (score >= 40) return 'hold';
-    return 'cut';
+    var k = Math.round(n);
+    try { return k.toLocaleString(state.lang === 'ko' ? 'ko-KR' : 'en-US'); } catch (e) { return String(k); }
+  }
+  function fmtInputAmount(n, cur){
+    cur = cur || state.currency;
+    if (cur === 'USD'){
+      var r = Math.round((Number(n) || 0) * 100) / 100;
+      try { return r.toLocaleString('en-US', { maximumFractionDigits: 2 }); } catch (e) { return String(r); }
+    }
+    return formatNum(Math.round(Number(n) || 0));
+  }
+  function money(n, cur){
+    cur = cur || state.currency;
+    if (cur === 'USD') return '$' + fmtAmount(n, 'USD');
+    return state.lang === 'ko' ? fmtAmount(n, 'KRW') + '원' : '₩' + fmtAmount(n, 'KRW');
+  }
+  function signedMoney(n, sign, cur){
+    cur = cur || state.currency;
+    if (cur === 'USD') return sign + '$' + fmtAmount(n, 'USD');
+    return sign + (state.lang === 'ko' ? fmtAmount(n, 'KRW') + '원' : '₩' + fmtAmount(n, 'KRW'));
+  }
+  function heroMoneyParts(n){
+    var cur = state.currency;
+    if (cur === 'USD') return { num: '$' + fmtAmount(n, 'USD'), unit: '' };
+    if (state.lang === 'ko') return { num: fmtAmount(n, 'KRW'), unit: '원' };
+    return { num: '₩' + fmtAmount(n, 'KRW'), unit: '' };
+  }
+  function curSuffix(){
+    if (state.currency === 'USD') return 'USD';
+    return state.lang === 'ko' ? '원' : 'KRW';
   }
 
   /* ---------- state ---------- */
   var state = {
     reaper: null,
-    wage: DEFAULT_WAGE,
-    salary: 0,
+    lang: 'ko',
+    currency: 'KRW',
+    curTouched: false,
+    wageByCur: { KRW: DEFAULT_WAGE, USD: DEFAULT_WAGE_USD },
+    salaryByCur: { KRW: 0, USD: 0 },
     hours: DEFAULT_HOURS,
     records: [],
     sound: true,
-    view: 'select',
+    view: 'welcome',
     quiz: null,
     verdict: null,
+    lastOutcome: null,
     cdTimer: null,
     reviveUntil: 0,
     reviveTimer: null,
     delTimer: null,
     clearArmed: false,
     clearTimer: null,
+    bgmResumeTimer: null,
+    bgmFadeTimer: null,
+    flatVoiceTimer: null,
     locked: false
   };
+  function defaultWage(){ return state.currency === 'USD' ? DEFAULT_WAGE_USD : DEFAULT_WAGE; }
+  function wageOf(){ var w = state.wageByCur[state.currency]; return (w && w > 0) ? w : defaultWage(); }
+  function salaryOf(){ var s = state.salaryByCur[state.currency]; return (s && s > 0) ? s : 0; }
+
+  function persistState(){
+    lsSet(LS.wage, String(state.wageByCur.KRW));
+    lsSet(LS.wageUsd, String(state.wageByCur.USD));
+    lsSet(LS.salary, String(state.salaryByCur.KRW || 0));
+    lsSet(LS.salaryUsd, String(state.salaryByCur.USD || 0));
+    lsSet(LS.hours, String(state.hours));
+    lsSet(LS.sound, state.sound ? 'on' : 'off');
+    lsSet(LS.lang, state.lang);
+    lsSet(LS.currency, state.currency);
+    if (state.reaper) lsSet(LS.reaper, state.reaper);
+  }
+
+  /* ---------- reaper meta ---------- */
+  var REAPER_IMG = { male: 'reaper-male.png', female: 'reaper-female.png' };
+  function reaperName(key){ return t(key === 'female' ? 'r_female_name' : 'r_male_name'); }
+  function reaperHero(key){ return t(key === 'female' ? 'r_female_hero' : 'r_male_hero'); }
+  function reaperIntro(key){ return t(key === 'female' ? 'r_female_intro' : 'r_male_intro'); }
+
+  function verdictOf(score){
+    if (score >= 70) return 'survive';
+    if (score >= 40) return 'hold';
+    return 'cut';
+  }
+  function verdictData(){ return curLangData().verdicts; }
 
   /* ---------- ECG builders ---------- */
   function ecgD(w, mid, amp, period){
@@ -1274,11 +2141,11 @@
     var el = bgmElement();
     if (!el || !state.sound) return;
     try {
-      el.volume = BGM_VOLUME;
       if (el.paused){
         var p = el.play();
         if (p && typeof p.catch === 'function') p.catch(function(){});
       }
+      el.volume = BGM_VOLUME;
     } catch (e) {}
   }
   function stopBgm(){
@@ -1312,16 +2179,109 @@
       }
     } catch (e) { try { onFail(); } catch (e2) {} }
   }
+  // BGM 덕킹: 잠깐 볼륨을 낮췄다가 원래대로
+  function duckBgm(toVol, ms){
+    var el = bgmElement();
+    if (!el) return;
+    try {
+      if (el.paused) return;
+      el.volume = toVol;
+      setTimeout(function(){
+        try { if (state.sound && !el.paused) el.volume = BGM_VOLUME; } catch (e) {}
+      }, ms);
+    } catch (e) {}
+  }
   // 실음원 우선 재생, 실패하면 기존 AudioContext 합성음으로 대체
   function playCut(){
     if (!state.sound) return;
     ensureAudio();
+    duckBgm(0.12, 420);   // 가위 컷 순간 살짝 덕킹
     playMedia(sfxElement('sfx-cut'), 1, playScissorSynth);
+  }
+  /* 저승사자 보이스: 남/여 × 한/영 × 4상황 (start · flatline · survive · saved) */
+  var VOICE_DIR = 'assets/voices/';
+  var VOICE_VOLUME = 0.95;
+  var FLAT_VOICE_DELAY = 1100;
+  function voiceElement(){ return document.getElementById('voice-audio'); }
+  function voiceFile(kind){
+    var lang = state.lang === 'en' ? 'en' : 'ko';
+    var sex = state.reaper === 'female' ? 'f' : 'm';
+    return VOICE_DIR + kind + '-' + lang + '-' + sex + '.mp3';
+  }
+  function stopVoice(){
+    clearTimeout(state.flatVoiceTimer); state.flatVoiceTimer = null;
+    var el = voiceElement();
+    if (!el) return;
+    try { el.onended = null; el.onerror = null; el.pause(); } catch (e) {}
+  }
+  function playVoice(kind, onDone){
+    if (!state.sound) return null;
+    var el = voiceElement();
+    if (!el) return null;
+    stopVoice();
+    var finish = function(failed){
+      if (!el.onended && !el.onerror) return;   // 이미 정리된 콜백은 무시
+      try { el.onended = null; el.onerror = null; } catch (e) {}
+      if (typeof onDone === 'function') onDone(!!failed);
+    };
+    try {
+      el.onended = function(){ finish(false); };
+      el.onerror = function(){ finish(true); };
+      el.src = voiceFile(kind);
+      el.volume = VOICE_VOLUME;
+      el.currentTime = 0;
+      var p = el.play();
+      if (p && typeof p.catch === 'function'){
+        p.catch(function(){ finish(true); });
+      }
+    } catch (e) { try { finish(true); } catch (e2) {} }
+    return el;
+  }
+  // BGM 부드럽게 재개 (심정지 보이스가 끝난 뒤)
+  function resumeBgmSmooth(){
+    clearTimeout(state.bgmResumeTimer); state.bgmResumeTimer = null;
+    if (!state.sound) return;
+    var el = bgmElement();
+    if (!el) return;
+    clearInterval(state.bgmFadeTimer); state.bgmFadeTimer = null;
+    var t0 = Date.now(), dur = 650;
+    try {
+      el.volume = 0;
+      if (el.paused){
+        var p = el.play();
+        if (p && typeof p.catch === 'function') p.catch(function(){});
+      }
+    } catch (e) {}
+    state.bgmFadeTimer = setInterval(function(){
+      var e = bgmElement();
+      if (!e || !state.sound){ clearInterval(state.bgmFadeTimer); state.bgmFadeTimer = null; return; }
+      var k = Math.min(1, (Date.now() - t0) / dur);
+      try { if (k < 1) e.volume = Math.min(BGM_VOLUME, BGM_VOLUME * k); else e.volume = BGM_VOLUME; } catch (er) {}
+      if (k >= 1){ clearInterval(state.bgmFadeTimer); state.bgmFadeTimer = null; }
+    }, 40);
   }
   function playFlatline(){
     if (!state.sound) return;
     ensureAudio();
+    stopVoice();
+    // 심정지 순간 BGM을 즉시 끊어 정적 속에 '삐————'만 울리게 →
+    // 1.1초 뒤 저승사자 '사망 선고' 보이스, 대사가 끝나면 BGM을 부드럽게 재개
+    var el = bgmElement();
+    if (el){ try { el.pause(); } catch (e) {} }
+    clearTimeout(state.bgmResumeTimer);
+    clearInterval(state.bgmFadeTimer); state.bgmFadeTimer = null;
+    // 보이스 종료 이벤트가 오지 않더라도 가장 긴 대사(약 4.1초) 뒤에는 BGM 재개 (폴백)
+    state.bgmResumeTimer = setTimeout(function(){ resumeBgmSmooth(); }, FLAT_VOICE_DELAY + 5000);
     playMedia(sfxElement('sfx-flatline'), 0.55, playFlatlineSynth);
+    state.flatVoiceTimer = setTimeout(function(){
+      state.flatVoiceTimer = null;
+      if (!state.sound) return;
+      playVoice('flatline', function(failed){
+        clearTimeout(state.bgmResumeTimer);
+        // 대사가 끝나면 0.16초 뒤 BGM을 부드럽게 재개 · 재생 실패 시엔 0.4초 뒤 원래대로 재개
+        state.bgmResumeTimer = setTimeout(function(){ resumeBgmSmooth(); }, failed ? 400 : 160);
+      });
+    }, FLAT_VOICE_DELAY);
   }
   function playScissorSynth(){
     try {
@@ -1331,8 +2291,8 @@
       var buf = ac.createBuffer(1, len, ac.sampleRate);
       var data = buf.getChannelData(0);
       for (var i = 0; i < len; i++){
-        var t = i / len;
-        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 1.8);
+        var tt = i / len;
+        data[i] = (Math.random() * 2 - 1) * Math.pow(1 - tt, 1.8);
       }
       var mk = function(offset, freq, vol){
         var src = ac.createBufferSource(); src.buffer = buf;
@@ -1370,7 +2330,10 @@
     el.textContent = msg;
     el.classList.add('show');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 1900);
+    toastTimer = setTimeout(function(){
+      el.classList.remove('show');
+      setTimeout(function(){ if (el.textContent === msg) el.textContent = ''; }, 260);
+    }, 2200);
   }
 
   /* ---------- records storage ---------- */
@@ -1383,16 +2346,118 @@
       return arr.filter(function(r){ return r && typeof r === 'object' && r.id && typeof r.price === 'number'; });
     } catch (e) { return []; }
   }
-  function saveRecords(){ lsSet(LS.records, JSON.stringify(state.records)); }
+  function saveRecords(){
+    lsSet(LS.records, JSON.stringify(state.records));
+    scheduleAutoBackup();
+  }
+  function recCur(r){ return (r && r.cur === 'USD') ? 'USD' : 'KRW'; }
 
   function totals(){
     var saved = 0, lost = 0, approved = 0;
     state.records.forEach(function(r){
+      if (recCur(r) !== state.currency) return;
       if (r.action === 'saved') saved += r.price;
       else if (r.action === 'flatline') lost += r.price;
       else if (r.action === 'approved') approved += r.price;
     });
     return { saved: saved, lost: lost, approved: approved };
+  }
+
+  /* ---------- i18n static apply ---------- */
+  function applyI18nStatic(){
+    var lang = state.lang;
+    document.documentElement.lang = lang;
+    document.body.dataset.lang = lang;
+    document.title = t('doc_title');
+    $$('[data-i18n]').forEach(function(el){ var k = el.dataset.i18n; if (k) el.textContent = t(k); });
+    $$('[data-i18n-html]').forEach(function(el){ var k = el.dataset.i18nHtml; if (k) el.innerHTML = t(k); });
+    $$('[data-i18n-ph]').forEach(function(el){ var k = el.dataset.i18nPh; if (k) el.placeholder = t(k); });
+    $$('[data-i18n-alt]').forEach(function(el){ var k = el.dataset.i18nAlt; if (k) el.alt = t(k); });
+    $$('[data-i18n-aria]').forEach(function(el){ var k = el.dataset.i18nAria; if (k) el.setAttribute('aria-label', t(k)); });
+    $$('[data-en-only]').forEach(function(el){ el.hidden = lang !== 'en'; });
+    var disc = $('#verdict-disclaimer'); if (disc) disc.innerHTML = t('disclaimer');
+    var qb = $('#quiz-back'); if (qb) qb.setAttribute('aria-label', t('quiz_back_aria'));
+    refreshCurrencyTexts();
+    syncLangButtons();
+    syncSoundUi();
+  }
+  function refreshCurrencyTexts(){
+    var cur = state.currency;
+    $$('.cur-suffix').forEach(function(el){ el.textContent = curSuffix(); });
+    var hint = $('#wage-hint'); if (hint) hint.textContent = t(cur === 'USD' ? 'wage_hint_usd' : 'wage_hint_krw');
+    $$('.wc-salary').forEach(function(inp){
+      inp.placeholder = t(cur === 'USD' ? 'wc_salary_ph_usd' : 'wc_salary_ph_krw');
+      inp.setAttribute('inputmode', cur === 'USD' ? 'decimal' : 'numeric');
+      var lbl = inp.closest ? inp.closest('.wc-field') : null;
+      var lb = lbl ? lbl.querySelector('.wc-label') : null;
+      if (lb) lb.textContent = t(cur === 'USD' ? 'wc_salary_usd' : 'wc_salary_krw');
+    });
+    var ip = $('#in-price'); if (ip) ip.setAttribute('inputmode', cur === 'USD' ? 'decimal' : 'numeric');
+    var iw = $('#in-wage'); if (iw) iw.setAttribute('inputmode', cur === 'USD' ? 'decimal' : 'numeric');
+    renderPriceChips();
+  }
+  function syncLangButtons(){
+    $$('[data-setlang]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.setlang === state.lang ? 'true' : 'false'); });
+    $$('[data-setcur]').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.setcur === state.currency ? 'true' : 'false'); });
+  }
+  function renderPriceChips(){
+    var box = $('#price-chips'); if (!box) return;
+    var cur = state.currency, L = state.lang;
+    var defs = cur === 'USD'
+      ? [['+$10', 10], ['+$25', 25], ['+$50', 50], ['+$100', 100]]
+      : (L === 'ko'
+        ? [['+1만', 10000], ['+3만', 30000], ['+5만', 50000], ['+10만', 100000]]
+        : [['+₩10K', 10000], ['+₩30K', 30000], ['+₩50K', 50000], ['+₩100K', 100000]]);
+    box.innerHTML = defs.map(function(d){
+      return '<button type="button" class="chip" data-add="' + d[1] + '">' + esc(d[0]) + '</button>';
+    }).join('');
+  }
+
+  /* ---------- language / currency switch ---------- */
+  function setLang(lang){
+    if (lang !== 'ko' && lang !== 'en') return;
+    if (state.lang === lang){ syncLangButtons(); return; }
+    state.lang = lang;
+    lsSet(LS.lang, lang);
+    if (!state.curTouched){
+      state.currency = (lang === 'en') ? 'USD' : 'KRW';
+      lsSet(LS.currency, state.currency);
+    }
+    applyI18nStatic();
+    syncWageInputsFromState();
+    rerenderCurrentView();
+    if (state.view === 'settings') renderSettings();
+  }
+  function setCurrency(cur){
+    if (cur !== 'KRW' && cur !== 'USD') return;
+    if (state.currency === cur){ syncLangButtons(); return; }
+    state.currency = cur;
+    state.curTouched = true;
+    lsSet(LS.currency, cur);
+    applyI18nStatic();
+    syncWageInputsFromState();
+    var ip = $('#in-price'); if (ip) ip.value = '';
+    syncWageDisplays();
+    rerenderCurrentView();
+    if (state.view === 'settings') renderSettings();
+  }
+  function syncWageInputsFromState(){
+    var iw = $('#in-wage'); if (iw) iw.value = fmtInputAmount(wageOf());
+    wcRoots().forEach(function(root){
+      var e = wcEls(root);
+      if (e.salary && document.activeElement !== e.salary) e.salary.value = salaryOf() > 0 ? fmtInputAmount(salaryOf()) : '';
+      if (e.hours && document.activeElement !== e.hours) e.hours.value = String(state.hours);
+    });
+  }
+  function rerenderCurrentView(){
+    if (state.view === 'welcome') renderWelcome();
+    if (state.view === 'select') renderSelect();
+    if (state.view === 'main') renderHero();
+    if (state.view === 'quiz' && state.quiz) renderQuiz();
+    if (state.view === 'verdict' && state.verdict) renderVerdict();
+    if (state.view === 'outcome' && state.lastOutcome) renderOutcome(state.lastOutcome, true);
+    if (state.view === 'records') renderRecords();
+    if (state.view === 'settings') renderSettings();
   }
 
   /* ---------- view switching ---------- */
@@ -1409,37 +2474,100 @@
       if (b.dataset.tab === name) b.setAttribute('aria-current', 'page');
       else b.removeAttribute('aria-current');
     });
+    if (name === 'welcome') renderWelcome();
+    if (name === 'select') renderSelect();
     if (name === 'main') renderHero();
     if (name === 'records') renderRecords();
     if (name === 'settings') renderSettings();
-    if (name === 'select') renderSelect();
     try { window.scrollTo(0, 0); } catch (e) {}
   }
 
+  /* ---------- welcome (Apple 로그인 첫 화면) ---------- */
+  var appleBusy = false;
+  function setWelcomeErr(msg){
+    var e = $('#welcome-err'); if (!e) return;
+    e.textContent = msg || '';
+    e.hidden = !msg;
+  }
+  function setAppleBtnBusy(busy){
+    appleBusy = !!busy;
+    var b = $('#welcome-apple'); if (b) b.disabled = !!busy;
+    var tx = $('#welcome-apple-txt'); if (tx) tx.textContent = busy ? t('w_apple_busy') : t('w_apple');
+    var sb = $('#cloud-signin-btn'); if (sb) sb.disabled = !!busy;
+  }
+  function renderWelcome(){
+    setAppleBtnBusy(appleBusy);
+    applyReaperPortraits();
+  }
+  function continueIntoApp(){
+    showView(state.reaper ? 'main' : 'select');
+  }
+  function welcomeLocalStart(){
+    setWelcomeErr('');
+    continueIntoApp();
+  }
+  async function welcomeAppleStart(){
+    if (appleBusy) return;
+    setWelcomeErr('');
+    var c = cloudApi();
+    if (!c || !c.available){
+      var code0 = (c && c.configured === false) ? 'notConfigured' : 'unavailable';
+      var m0 = cloudErrText(code0);
+      setWelcomeErr(m0); toast(m0);
+      return;
+    }
+    setAppleBtnBusy(true);
+    try {
+      var r = await cloudSignInFlow();
+      if (!r.ok){
+        var code = r.code || 'unknown';
+        if (code !== 'cancel'){                 // 취소는 조용히 · 오류 1000(ASAuthorizationError.unknown) 등은 코드·메시지 그대로 안내
+          var msg = cloudErrText(code, r.err);
+          setWelcomeErr(msg); toast(msg);
+        } else {
+          toast(cloudErrText('cancel'));
+        }
+        return;
+      }
+      toast(t('cloud_signin_done'));
+      await cloudAfterSignIn();
+      continueIntoApp();
+    } catch (e) {
+      var m2 = t('w_apple_err');
+      setWelcomeErr(m2); toast(m2);
+    } finally {
+      setAppleBtnBusy(false);
+      renderWelcome();
+    }
+  }
+
   /* ---------- reaper ---------- */
-  function applyReaper(){
-    var rp = REAPERS[state.reaper || 'male'];
+  function applyReaperPortraits(){
+    var key = state.reaper || 'male';
+    var img = REAPER_IMG[key];
     $$('.pick-card').forEach(function(c){
       c.setAttribute('aria-pressed', c.dataset.reaper === state.reaper ? 'true' : 'false');
     });
-    var hp = $('#hero-portrait'); if (hp){ hp.src = rp.img; hp.alt = rp.name; }
-    var qp = $('#quiz-portrait'); if (qp) qp.src = rp.img;
-    var vp = $('#v-portrait'); if (vp) vp.src = rp.img;
-    var hn = $('#hero-reaper-name'); if (hn) hn.textContent = rp.name;
-    var hq = $('#hero-quote'); if (hq) hq.textContent = rp.heroLine;
+    var hp = $('#hero-portrait'); if (hp){ hp.src = img; hp.alt = reaperName(key); }
+    var qp = $('#quiz-portrait'); if (qp){ qp.src = img; qp.alt = reaperName(key); }
+    var vp = $('#v-portrait'); if (vp){ vp.src = img; vp.alt = reaperName(key); }
+    var hn = $('#hero-reaper-name'); if (hn) hn.textContent = reaperName(key);
+    var hq = $('#hero-quote'); if (hq) hq.textContent = reaperHero(key);
   }
-  function renderSelect(){ applyReaper(); }
+  function renderSelect(){ applyReaperPortraits(); }
 
   /* ---------- hero ---------- */
   function renderHero(){
-    var t = totals();
-    $('#hero-saved').textContent = formatNum(t.saved);
+    var tt = totals();
+    var parts = heroMoneyParts(tt.saved);
+    $('#hero-saved').textContent = parts.num;
+    var unit = $('#hero-saved-unit'); if (unit) unit.textContent = parts.unit;
     var lostEl = $('#hero-lost');
-    lostEl.textContent = formatNum(t.lost) + '원';
-    lostEl.classList.toggle('has-loss', t.lost > 0);
+    lostEl.textContent = money(tt.lost);
+    lostEl.classList.toggle('has-loss', tt.lost > 0);
     var fast = state.reviveUntil && Date.now() < state.reviveUntil;
     $('#hero-ecg').innerHTML = aliveEcgSvg(fast ? 'fast' : '');
-    applyReaper();
+    applyReaperPortraits();
     clearTimeout(state.reviveTimer);
     if (fast){
       state.reviveTimer = setTimeout(function(){
@@ -1458,46 +2586,52 @@
     $('#form-error').hidden = true;
     $$('#view-main input').forEach(function(i){ i.classList.remove('invalid'); });
   }
+  function priceErrorText(){
+    if (state.currency === 'USD') return t('err_price_usd');
+    if (state.currency === 'KRW' && state.lang === 'en') return t('err_price_usd');
+    return t('err_price');
+  }
 
   function bindPriceInput(){
     var el = $('#in-price');
-    el.addEventListener('focus', function(){ el.value = digitsOnly(el.value); });
+    el.addEventListener('focus', function(){ el.value = sanitizeAmountStr(el.value); });
     el.addEventListener('input', function(){
-      var pos = el.value.length;
-      el.value = digitsOnly(el.value).slice(0, 10);
+      el.value = sanitizeAmountStr(el.value).slice(0, state.currency === 'USD' ? 9 : 10);
       el.classList.remove('invalid');
       hideFormError();
-      if (pos !== el.value.length) { /* keep simple */ }
     });
     el.addEventListener('blur', function(){
-      var n = parseInt(digitsOnly(el.value), 10) || 0;
-      el.value = n > 0 ? formatNum(n) : '';
+      var n = parseAmount(el.value);
+      el.value = n > 0 ? fmtInputAmount(n) : '';
     });
-    $$('.chip').forEach(function(ch){
-      ch.addEventListener('click', function(){
-        ensureAudio();
-        var add = parseInt(ch.dataset.add, 10) || 0;
-        var cur = parseInt(digitsOnly(el.value), 10) || 0;
-        var next = Math.min(cur + add, 9999999999);
-        el.value = formatNum(next);
-        el.classList.remove('invalid');
-        hideFormError();
-      });
-    });
+  }
+  function onChipClick(ev){
+    var ch = ev.target && ev.target.closest ? ev.target.closest('.chip') : null;
+    if (!ch) return;
+    ensureAudio();
+    var el = $('#in-price');
+    var add = parseFloat(ch.dataset.add) || 0;
+    var cur = parseAmount(el.value) || 0;
+    var max = state.currency === 'USD' ? 99999999 : 9999999999;
+    var next = Math.min(cur + add, max);
+    el.value = fmtInputAmount(next);
+    el.classList.remove('invalid');
+    hideFormError();
   }
 
   function bindWageInput(){
     var el = $('#in-wage');
-    el.addEventListener('focus', function(){ el.value = digitsOnly(el.value); });
-    el.addEventListener('input', function(){ el.value = digitsOnly(el.value).slice(0, 7); });
+    el.addEventListener('focus', function(){ el.value = sanitizeAmountStr(el.value); });
+    el.addEventListener('input', function(){ el.value = sanitizeAmountStr(el.value).slice(0, state.currency === 'USD' ? 7 : 7); });
     var commit = function(){
-      var n = parseInt(digitsOnly(el.value), 10);
+      var n = parseAmount(el.value);
       if (n && n > 0){
-        if (n !== state.wage){ state.wage = n; lsSet(LS.wage, String(n)); }
-        el.value = formatNum(n);
+        if (n !== wageOf()){ state.wageByCur[state.currency] = n; persistState(); }
+        el.value = fmtInputAmount(n);
         syncWageDisplays();
+        scheduleAutoBackup();
       } else {
-        el.value = formatNum(state.wage);
+        el.value = fmtInputAmount(wageOf());
       }
     };
     el.addEventListener('blur', commit);
@@ -1520,39 +2654,38 @@
   }
   function calcHourly(salary, hours){
     if (!(salary > 0) || !(hours > 0)) return null;
-    var w = Math.round(salary / hours);
+    var raw = salary / hours;
+    var w = state.currency === 'USD' ? Math.round(raw * 100) / 100 : Math.round(raw);
     return w > 0 ? w : null;
   }
   function wcIsApplied(salary, hours, wage){
-    return state.wage === wage
-      && parseInt(digitsOnly(lsGet(LS.salary)), 10) === salary
-      && parseInt(digitsOnly(lsGet(LS.hours)), 10) === hours;
+    return wageOf() === wage && salaryOf() === salary && state.hours === hours;
   }
   function renderWageCalc(){
-    var salary = state.salary, hours = state.hours;
+    var salary = salaryOf(), hours = state.hours;
     var w = calcHourly(salary, hours);
     wcRoots().forEach(function(root){
       var e = wcEls(root);
       e.val.classList.remove('blank');
       var applied = false;
       if (!(salary > 0)){
-        e.label.textContent = '시급';
-        e.val.textContent = '월급을 입력해 주세요';
+        e.label.textContent = t('wc_res_label');
+        e.val.textContent = t('wc_blank_salary');
         e.val.classList.add('blank');
       } else if (!(hours > 0)){
-        e.label.textContent = '시급';
-        e.val.textContent = '근무시간을 확인해 주세요';
+        e.label.textContent = t('wc_res_label');
+        e.val.textContent = t('wc_blank_hours');
         e.val.classList.add('blank');
       } else if (w === null){
-        e.label.textContent = '시급 약';
-        e.val.textContent = '0원';
+        e.label.textContent = t('wc_res_label');
+        e.val.textContent = money(0);
       } else {
-        e.label.textContent = '시급 약';
-        e.val.textContent = formatNum(w) + '원';
+        e.label.textContent = t('wc_res_label');
+        e.val.textContent = money(w);
         applied = wcIsApplied(salary, hours, w);
       }
       e.status.hidden = !applied;
-      e.status.textContent = applied ? '지금 시급으로 적용 중입니다.' : '';
+      e.status.textContent = applied ? t('wc_status_applied') : '';
       e.chips.forEach(function(c){
         var on = parseInt(c.dataset.hours, 10) === hours;
         c.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -1560,13 +2693,13 @@
     });
   }
   function syncWageDisplays(){
-    var cur = $('#set-wage-current'); if (cur) cur.textContent = formatNum(state.wage) + '원';
+    var cur = $('#set-wage-current'); if (cur) cur.textContent = money(wageOf());
     renderWageCalc();
   }
-  function mirrorWageInputs(source, skipSalary, skipHours){
+  function mirrorWageInputs(skipSalary, skipHours){
     wcRoots().forEach(function(root){
       var e = wcEls(root);
-      if (!skipSalary && document.activeElement !== e.salary) e.salary.value = state.salary > 0 ? formatNum(state.salary) : '';
+      if (!skipSalary && document.activeElement !== e.salary) e.salary.value = salaryOf() > 0 ? fmtInputAmount(salaryOf()) : '';
       if (!skipHours && document.activeElement !== e.hours) e.hours.value = state.hours > 0 ? String(state.hours) : '';
     });
     renderWageCalc();
@@ -1574,67 +2707,67 @@
   function applyWageCalc(root){
     ensureAudio();
     var e = wcEls(root);
-    var salaryN = parseInt(digitsOnly(e.salary.value), 10) || 0;
+    var salaryN = parseAmount(e.salary.value);
     var hoursN = parseInt(digitsOnly(e.hours.value), 10) || 0;
     e.salary.classList.remove('invalid'); e.hours.classList.remove('invalid');
     if (!(salaryN > 0)){
       e.salary.classList.add('invalid');
       e.salary.focus();
-      toast('월급을 먼저 입력해 주십시오.');
+      toast(t('wc_toast_salary'));
       return;
     }
     if (!(hoursN > 0)){
       e.hours.classList.add('invalid');
       e.hours.focus();
-      toast('월 근무시간을 입력해 주십시오.');
+      toast(t('wc_toast_hours'));
       return;
     }
-    var w = Math.round(salaryN / hoursN);
+    var raw = salaryN / hoursN;
+    var w = state.currency === 'USD' ? Math.round(raw * 100) / 100 : Math.round(raw);
     if (!(w > 0)){
       e.salary.classList.add('invalid');
-      toast('시급을 계산할 수 없습니다. 금액을 확인해 주십시오.');
+      toast(t('wc_toast_calc'));
       return;
     }
-    state.salary = salaryN;
+    state.salaryByCur[state.currency] = salaryN;
     state.hours = hoursN;
-    state.wage = w;
-    lsSet(LS.wage, String(w));
-    lsSet(LS.salary, String(salaryN));
-    lsSet(LS.hours, String(hoursN));
+    state.wageByCur[state.currency] = w;
+    persistState();
     var wageEl = $('#in-wage');
-    if (wageEl){ wageEl.value = formatNum(w); wageEl.classList.remove('invalid'); }
+    if (wageEl){ wageEl.value = fmtInputAmount(w); wageEl.classList.remove('invalid'); }
     wcRoots().forEach(function(r){
       var x = wcEls(r);
-      x.salary.value = formatNum(salaryN); x.salary.classList.remove('invalid');
+      x.salary.value = fmtInputAmount(salaryN); x.salary.classList.remove('invalid');
       x.hours.value = String(hoursN); x.hours.classList.remove('invalid');
     });
     syncWageDisplays();
-    toast('시급 ' + formatNum(w) + '원을 적용했습니다.');
+    toast(tpl('wc_toast_applied', { v: money(w) }));
+    scheduleAutoBackup();
   }
   function bindWageCalc(){
     wcRoots().forEach(function(root){
       var e = wcEls(root);
-      e.salary.addEventListener('focus', function(){ e.salary.value = digitsOnly(e.salary.value); });
+      e.salary.addEventListener('focus', function(){ e.salary.value = sanitizeAmountStr(e.salary.value); });
       e.salary.addEventListener('input', function(){
-        e.salary.value = digitsOnly(e.salary.value).slice(0, 10);
+        e.salary.value = sanitizeAmountStr(e.salary.value).slice(0, state.currency === 'USD' ? 9 : 10);
         e.salary.classList.remove('invalid');
-        state.salary = parseInt(e.salary.value, 10) || 0;
-        mirrorWageInputs(root, true, false);
+        state.salaryByCur[state.currency] = parseAmount(e.salary.value);
+        mirrorWageInputs(true, false);
       });
       e.salary.addEventListener('blur', function(){
-        e.salary.value = state.salary > 0 ? formatNum(state.salary) : '';
+        e.salary.value = salaryOf() > 0 ? fmtInputAmount(salaryOf()) : '';
       });
       e.hours.addEventListener('focus', function(){ e.hours.value = digitsOnly(e.hours.value); });
       e.hours.addEventListener('input', function(){
         e.hours.value = digitsOnly(e.hours.value).slice(0, 3);
         e.hours.classList.remove('invalid');
         state.hours = parseInt(e.hours.value, 10) || 0;
-        mirrorWageInputs(root, false, true);
+        mirrorWageInputs(false, true);
       });
       e.hours.addEventListener('blur', function(){
         if (!(state.hours > 0)) state.hours = DEFAULT_HOURS;
         e.hours.value = String(state.hours);
-        mirrorWageInputs(root, false, false);
+        mirrorWageInputs(false, false);
       });
       e.chips.forEach(function(c){
         c.addEventListener('click', function(){
@@ -1659,58 +2792,60 @@
     ensureAudio();
     var nameEl = $('#in-name'), priceEl = $('#in-price'), wageEl = $('#in-wage'), reasonEl = $('#in-reason');
     var name = nameEl.value.trim();
-    var price = parseInt(digitsOnly(priceEl.value), 10) || 0;
-    var wageN = parseInt(digitsOnly(wageEl.value), 10) || 0;
+    var price = parseAmount(priceEl.value);
+    var wageN = parseAmount(wageEl.value);
     nameEl.classList.remove('invalid'); priceEl.classList.remove('invalid');
     if (!name){
       nameEl.classList.add('invalid');
-      showFormError('물건 이름을 먼저 적어 주십시오.');
+      showFormError(t('err_name'));
       nameEl.focus();
       return;
     }
-    if (!price || price < 1){
+    if (!(price > 0)){
       priceEl.classList.add('invalid');
-      showFormError('가격을 원 단위 숫자로 적어 주십시오.');
+      showFormError(priceErrorText());
       priceEl.focus();
       return;
     }
     hideFormError();
-    if (wageN && wageN > 0 && wageN !== state.wage){
-      state.wage = wageN;
-      lsSet(LS.wage, String(wageN));
+    if (wageN && wageN > 0 && wageN !== wageOf()){
+      state.wageByCur[state.currency] = wageN;
+      persistState();
       syncWageDisplays();
     }
-    state.quiz = { name: name, price: price, reason: reasonEl.value.trim(), i: 0, answers: [] };
+    state.quiz = { name: name, price: price, cur: state.currency, reason: reasonEl.value.trim(), i: 0, answers: [] };
     state.verdict = null;
     state.locked = false;
     renderQuiz();
     showView('quiz');
+    playVoice('start');
   }
 
   /* ---------- quiz ---------- */
   function renderQuiz(){
     var qz = state.quiz;
-    var q = QUESTIONS[qz.i];
+    var qd = curLangData().questions[qz.i];
+    var scores = Q_SCORES[qz.i];
     $('#quiz-step').textContent = String(qz.i + 1);
-    $('#quiz-item-tag').textContent = qz.name + ' · ' + formatNum(qz.price) + '원';
-    $('#quiz-bar').style.width = ((qz.i + 1) / QUESTIONS.length * 100) + '%';
-    $('#q-cat').textContent = q.cat;
-    $('#q-max').textContent = '+' + q.max + '점';
-    $('#q-text').textContent = q.text;
+    $('#quiz-item-tag').textContent = qz.name + ' · ' + money(qz.price, qz.cur);
+    $('#quiz-bar').style.width = ((qz.i + 1) / 5 * 100) + '%';
+    $('#q-cat').textContent = qd.cat;
+    $('#q-max').textContent = tpl('q_pts', { n: qd.max });
+    $('#q-text').textContent = qd.text;
     var box = $('#q-options');
     box.innerHTML = '';
-    q.opts.forEach(function(o, idx){
+    qd.opts.forEach(function(label, idx){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'q-opt';
       b.dataset.idx = String(idx);
-      b.innerHTML = '<span class="q-opt-label">' + esc(o.label) + '</span><span class="q-opt-score num">+' + o.score + '</span>';
+      b.innerHTML = '<span class="q-opt-label">' + esc(label) + '</span><span class="q-opt-score num">+' + scores[idx] + '</span>';
       b.addEventListener('click', function(){ answer(idx, b); });
       box.appendChild(b);
     });
-    var rp = REAPERS[state.reaper || 'male'];
-    $('#quiz-portrait').src = rp.img;
-    if (qz.i === 0 && qz.answers.length === 0) $('#q-reaction').textContent = rp.intro;
+    var key = state.reaper || 'male';
+    $('#quiz-portrait').src = REAPER_IMG[key];
+    if (qz.i === 0 && qz.answers.length === 0) $('#q-reaction').textContent = reaperIntro(key);
     var card = $('#quiz-card');
     card.classList.remove('enter');
     void card.offsetWidth;
@@ -1722,24 +2857,25 @@
     state.locked = true;
     ensureAudio();
     var qz = state.quiz;
-    var q = QUESTIONS[qz.i];
-    var o = q.opts[idx];
+    var qd = curLangData().questions[qz.i];
+    var scores = Q_SCORES[qz.i];
+    var score = scores[idx];
     $$('#q-options .q-opt').forEach(function(b){
       b.disabled = true;
       if (b === btn) b.classList.add('picked');
     });
-    var rp = REAPERS[state.reaper || 'male'];
-    var line = q.react[state.reaper || 'male'][idx] || '';
+    var key = state.reaper || 'male';
+    var line = (qd.react[key] || [])[idx] || '';
     var bubble = $('#q-reaction');
     bubble.textContent = line;
     bubble.classList.remove('pop');
     void bubble.offsetWidth;
     bubble.classList.add('pop');
-    qz.answers.push({ q: qz.i, idx: idx, score: o.score, label: o.label });
+    qz.answers.push({ q: qz.i, idx: idx, score: score, label: qd.opts[idx] });
     setTimeout(function(){
       state.locked = false;
       if (state.view !== 'quiz') return;
-      if (qz.i < QUESTIONS.length - 1){
+      if (qz.i < 4){
         qz.i++;
         renderQuiz();
         scrollToTop();
@@ -1767,9 +2903,10 @@
     var qz = state.quiz;
     var score = qz.answers.reduce(function(a, b){ return a + b.score; }, 0);
     var v = verdictOf(score);
-    var wage = state.wage > 0 ? state.wage : DEFAULT_WAGE;
+    var wage = wageOf() > 0 ? wageOf() : defaultWage();
     state.verdict = {
       score: score, v: v, hours: qz.price / wage, name: qz.name, price: qz.price,
+      cur: qz.cur || state.currency,
       reason: qz.reason, answers: qz.answers.slice(), reaper: state.reaper || 'male', acted: false
     };
     showView('verdict');
@@ -1791,30 +2928,55 @@
     el._raf = requestAnimationFrame(step);
   }
 
+  function renderLabor(hours){
+    var el = $('#v-labor-line');
+    if (!el) return;
+    if (!isFinite(hours) || hours < 0.1){
+      el.innerHTML = t('labor_tpl_short');
+    } else {
+      el.innerHTML = tpl('labor_tpl_long', { h: formatHours(hours) });
+    }
+  }
+
+  function renderRubric(){
+    var qd = curLangData();
+    var list = $('#rubric-list');
+    if (list){
+      list.innerHTML = qd.questions.map(function(q, i){
+        return '<li class="rubric-row">' +
+          '<div class="rubric-row-head"><span class="rubric-name">' + esc(q.cat) + '</span><span class="rubric-weight">' + esc(tpl('weight_unit', { n: q.max })) + '</span></div>' +
+          '<p class="rubric-opts">' + esc(qd.rubric_opts[i]) + '</p>' +
+        '</li>';
+      }).join('');
+    }
+    var scale = $('#rubric-scale');
+    if (scale){
+      scale.innerHTML = ['survive','hold','cut'].map(function(k){
+        var b = qd.bands[k];
+        return '<div class="rubric-band ' + k + '"><span class="rubric-band-score">' + esc(b.score) + '</span><span class="rubric-band-name">' + esc(b.name) + '</span></div>';
+      }).join('');
+    }
+  }
+
   function renderVerdict(){
     var d = state.verdict;
-    var vd = VERDICTS[d.v];
+    if (!d) return;
+    var vd = verdictData()[d.v];
     document.body.dataset.verdict = d.v;
     var tag = $('#v-tag');
     tag.textContent = vd.tag;
     tag.className = 'verdict-tag ' + (d.v === 'survive' ? 'survive' : d.v);
-    $('#v-item').textContent = d.name + ' · ' + formatNum(d.price) + '원';
+    $('#v-item').textContent = d.name + ' · ' + money(d.price, d.cur || state.currency);
     $('#v-quote').textContent = vd.quote;
-    $('#v-advice').textContent = vd.advice[d.reaper];
-    $('#v-portrait').src = REAPERS[d.reaper].img;
+    $('#v-advice').textContent = vd.advice[d.reaper] || '';
+    $('#v-portrait').src = REAPER_IMG[d.reaper || 'male'];
+    $('#v-portrait').alt = reaperName(d.reaper || 'male');
 
-    var hours = d.hours;
-    if (!isFinite(hours) || hours < 0.1){
-      $('#v-hours').textContent = '0.1';
-      $('#v-hours-unit').textContent = '시간 미만';
-    } else {
-      $('#v-hours').textContent = formatHours(hours);
-      $('#v-hours-unit').textContent = '시간';
-    }
+    renderLabor(d.hours);
 
     var bd = $('#v-breakdown');
     bd.innerHTML = '';
-    QUESTIONS.forEach(function(q, i){
+    curLangData().questions.forEach(function(q, i){
       var a = null;
       d.answers.forEach(function(x){ if (x.q === i) a = x; });
       var got = a ? a.score : 0;
@@ -1828,6 +2990,7 @@
       bd.appendChild(row);
     });
 
+    renderRubric();
     var rubricBody = $('#rubric-body'), rubricToggle = $('#rubric-toggle');
     if (rubricBody && rubricToggle){
       rubricBody.hidden = true;
@@ -1844,23 +3007,24 @@
 
     var buy = $('#btn-buy'), save = $('#btn-save'), cd = $('#cooldown-wrap');
     cd.classList.remove('done');
-    $('#cooldown-note').textContent = '10초 동안 감정이 가라앉기를 기다립니다. 그동안에는 살 수 없습니다.';
+    $('#cooldown-note').textContent = t('cooldown_note');
     $('#cooldown-fill').style.width = '100%';
     $('#cooldown-num').textContent = '00:10';
     buy.classList.remove('ready');
     if (d.v === 'survive'){
       cd.hidden = true;
       buy.disabled = false;
-      buy.textContent = '삽니다 · 승인';
+      buy.textContent = t('btn_buy_survive');
       buy.className = 'btn approve';
-      save.textContent = '안 삽니다 · 생존';
+      save.textContent = t('btn_save');
       save.className = 'btn line';
+      if (!d.surviveVoiced){ d.surviveVoiced = true; playVoice('survive'); }
     } else {
       cd.hidden = false;
       buy.disabled = true;
-      buy.textContent = '그래도 삽니다';
+      buy.textContent = t('btn_buy');
       buy.className = 'btn ghost-danger';
-      save.textContent = '안 삽니다 · 생존';
+      save.textContent = t('btn_save');
       save.className = 'btn primary';
       startCooldown(10000);
     }
@@ -1876,15 +3040,15 @@
       num.textContent = '00:' + pad2(Math.min(10, sec));
       fill.style.width = (left / ms * 100) + '%';
       if (left > 0){
-        buy.textContent = '그래도 삽니다 · ' + (left / 1000).toFixed(1) + '초';
+        buy.textContent = tpl('btn_buy_count', { s: (left / 1000).toFixed(1) });
       } else {
         stopCooldown();
-        buy.textContent = '그래도 삽니다';
+        buy.textContent = t('btn_buy');
         buy.disabled = false;
         buy.classList.add('ready');
         $('#cooldown-wrap').classList.add('done');
         $('#cooldown-num').textContent = '00:00';
-        $('#cooldown-note').textContent = '냉각 완료. 그래도 사고 싶다면, 직접 누르십시오.';
+        $('#cooldown-note').textContent = t('cooldown_done');
       }
     }
     tick();
@@ -1905,21 +3069,25 @@
     }
     return 'b-cut';
   }
+  function badgeText(r){
+    if (r.action === 'flatline') return t('badge_flatline');
+    if (r.action === 'approved') return t('badge_approved');
+    if (r.verdict === 'cut') return t('badge_cut');
+    if (r.verdict === 'hold') return t('badge_hold');
+    return t('badge_survive');
+  }
   function addRecord(d, action){
-    var badge = action === 'flatline' ? '심정지'
-      : action === 'approved' ? '승인'
-      : (d.v === 'cut' ? 'CUT' : d.v === 'hold' ? '보류' : '생존');
     var rec = {
       id: 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
       ts: Date.now(),
       name: d.name,
       price: d.price,
+      cur: d.cur || state.currency,
       reason: d.reason || '',
       verdict: d.v,
       score: d.score,
       hours: Math.round(d.hours * 10) / 10,
       action: action,
-      badge: badge,
       reaper: d.reaper
     };
     state.records.push(rec);
@@ -1928,35 +3096,38 @@
     return rec;
   }
 
-  function renderOutcome(rec){
+  function renderOutcome(rec, keepView){
+    state.lastOutcome = rec;
     var card = $('#outcome-card');
     card.dataset.kind = rec.action;
     var ecg = $('#o-ecg'), label = $('#o-label'), amt = $('#o-amount'), title = $('#o-title'), msg = $('#o-msg');
-    $('#o-item').textContent = rec.name + ' · ' + formatNum(rec.price) + '원';
-    $('#o-sub').textContent = '심문 ' + rec.score + '점 · ' + VERDICTS[rec.verdict].tag;
+    var cur = rec.cur || 'KRW';
+    $('#o-item').textContent = rec.name + ' · ' + money(rec.price, cur);
+    $('#o-sub').textContent = tpl('o_sub_tpl', { score: rec.score, tag: verdictData()[rec.verdict].tag });
     if (rec.action === 'saved'){
       ecg.innerHTML = aliveEcgSvg('fast');
-      label.textContent = '생존';
-      amt.textContent = '+' + formatNum(rec.price) + '원';
+      label.textContent = t('o_label_saved');
+      amt.textContent = signedMoney(rec.price, '+', cur);
       amt.className = 'outcome-amount num';
-      title.textContent = '합리적입니다.';
-      msg.textContent = formatNum(rec.price) + '원의 손실을 방어했습니다.';
+      title.textContent = t('o_saved_title');
+      msg.textContent = tpl('o_saved_msg', { amount: money(rec.price, cur) });
     } else if (rec.action === 'flatline'){
       ecg.innerHTML = flatEcgSvg('out');
-      label.textContent = '심정지';
-      amt.textContent = '-' + formatNum(rec.price) + '원';
+      label.textContent = t('o_label_flat');
+      amt.textContent = signedMoney(rec.price, '-', cur);
       amt.className = 'outcome-amount num';
-      title.textContent = '통장 심정지.';
-      msg.textContent = '장례식은 다음 달 카드값 명세서에서 뵙겠습니다.';
+      title.textContent = t('o_flat_title');
+      msg.textContent = t('o_flat_msg');
     } else {
       ecg.innerHTML = aliveEcgSvg('calm');
-      label.textContent = '승인';
-      amt.textContent = formatNum(rec.price) + '원';
+      label.textContent = t('o_label_appr');
+      amt.textContent = money(rec.price, cur);
       amt.className = 'outcome-amount num';
-      title.textContent = '구매 승인 기록';
-      msg.textContent = '합리적인 지출입니다. 명부에 승인으로 남겼습니다.';
+      title.textContent = t('o_appr_title');
+      msg.textContent = t('o_appr_msg');
     }
-    showView('outcome');
+    if (!keepView) showView('outcome');
+    if (!keepView && rec.action === 'saved') playVoice('saved');
   }
 
   function showSlashOverlay(cb){
@@ -2021,7 +3192,7 @@
     if (mt){
       mt.setAttribute('aria-pressed', state.sound ? 'true' : 'false');
       mt.classList.toggle('muted', !state.sound);
-      mt.setAttribute('aria-label', state.sound ? '소리 끄기' : '소리 켜기');
+      mt.setAttribute('aria-label', state.sound ? t('mute_aria_on') : t('mute_aria_off'));
     }
   }
   function setSound(on, announce){
@@ -2034,20 +3205,24 @@
       playCut();
     } else {
       stopBgm();
+      stopVoice();
+      clearTimeout(state.bgmResumeTimer); state.bgmResumeTimer = null;
+      clearInterval(state.bgmFadeTimer); state.bgmFadeTimer = null;
     }
-    if (announce) toast(state.sound ? '소리를 켰습니다.' : '소리를 껐습니다.');
+    if (announce) toast(state.sound ? t('sound_on_toast') : t('sound_off_toast'));
+    scheduleAutoBackup();
   }
 
   /* ---------- records view ---------- */
   function renderRecords(){
-    var t = totals();
-    $('#rec-saved').textContent = formatNum(t.saved) + '원';
-    $('#rec-lost').textContent = formatNum(t.lost) + '원';
-    var denom = t.saved + t.lost;
-    var rate = denom > 0 ? Math.round(t.saved / denom * 1000) / 10 : null;
+    var tt = totals();
+    $('#rec-saved').textContent = money(tt.saved);
+    $('#rec-lost').textContent = money(tt.lost);
+    var denom = tt.saved + tt.lost;
+    var rate = denom > 0 ? Math.round(tt.saved / denom * 1000) / 10 : null;
     $('#rec-rate').textContent = rate === null ? '—' : (rate % 1 === 0 ? rate.toFixed(0) : rate.toFixed(1)) + '%';
     $('#rec-rate-bar').style.width = (rate === null ? 0 : Math.max(0, Math.min(100, rate))) + '%';
-    $('#rec-count').textContent = state.records.length + '건';
+    $('#rec-count').textContent = tpl('rec_count', { n: state.records.length });
     var list = $('#rec-list'), empty = $('#rec-empty');
     list.innerHTML = '';
     if (!state.records.length){
@@ -2060,21 +3235,22 @@
       var el = document.createElement('article');
       el.className = 'rec';
       el.dataset.id = r.id;
+      var cur = recCur(r);
       var amtCls = r.action === 'saved' ? 'saved' : r.action === 'flatline' ? 'lost' : 'approved';
-      var amtTxt = r.action === 'saved' ? '+' + formatNum(r.price) + '원'
-        : r.action === 'flatline' ? '-' + formatNum(r.price) + '원'
-        : formatNum(r.price) + '원';
+      var amtTxt = r.action === 'saved' ? signedMoney(r.price, '+', cur)
+        : r.action === 'flatline' ? signedMoney(r.price, '-', cur)
+        : money(r.price, cur);
       el.innerHTML =
         '<div class="rec-top">' +
-          '<span class="badge ' + badgeClass(r) + '">' + esc(r.badge) + '</span>' +
+          '<span class="badge ' + badgeClass(r) + '">' + esc(badgeText(r)) + '</span>' +
           '<span class="rec-date num">' + fmtDate(r.ts) + '</span>' +
         '</div>' +
         '<div class="rec-name">' + esc(r.name) + '</div>' +
         (r.reason ? '<div class="rec-reason">“' + esc(r.reason) + '”</div>' : '') +
-        '<div class="rec-meta">심문 ' + (Number(r.score) || 0) + '점 · 노동 ' + hoursLabel(Number(r.hours)) + '</div>' +
+        '<div class="rec-meta">' + esc(tpl('rec_meta_tpl', { score: Number(r.score) || 0, hours: hoursLabel(Number(r.hours)) })) + '</div>' +
         '<div class="rec-bot">' +
           '<div class="rec-amount num ' + amtCls + '">' + amtTxt + '</div>' +
-          '<button type="button" class="rec-del" data-id="' + esc(r.id) + '">삭제</button>' +
+          '<button type="button" class="rec-del" data-id="' + esc(r.id) + '">' + esc(t('rec_del')) + '</button>' +
         '</div>';
       list.appendChild(el);
     });
@@ -2088,18 +3264,18 @@
       state.records = state.records.filter(function(r){ return r.id !== id; });
       saveRecords();
       renderRecords();
-      toast('명부에서 지웠습니다.');
+      toast(t('rec_del_done'));
       return;
     }
     $$('#rec-list .rec-del').forEach(function(b){
-      if (b !== btn){ b.dataset.armed = '0'; b.textContent = '삭제'; b.classList.remove('armed'); }
+      if (b !== btn){ b.dataset.armed = '0'; b.textContent = t('rec_del'); b.classList.remove('armed'); }
     });
     btn.dataset.armed = '1';
-    btn.textContent = '정말 삭제?';
+    btn.textContent = t('rec_del_armed');
     btn.classList.add('armed');
     clearTimeout(state.delTimer);
     state.delTimer = setTimeout(function(){
-      if (btn.isConnected){ btn.dataset.armed = '0'; btn.textContent = '삭제'; btn.classList.remove('armed'); }
+      if (btn.isConnected){ btn.dataset.armed = '0'; btn.textContent = t('rec_del'); btn.classList.remove('armed'); }
     }, 2600);
   }
 
@@ -2108,37 +3284,437 @@
     state.clearArmed = false;
     clearTimeout(state.clearTimer);
     var b = $('#btn-clear-all');
-    b.textContent = '명부 전체 비우기';
+    if (!b) return;
+    b.textContent = t('set_clear_btn');
     b.classList.remove('armed');
   }
   function renderSettings(){
     syncSoundUi();
     resetClearBtn();
-    applyReaper();
+    applyReaperPortraits();
     syncWageDisplays();
+    syncLangButtons();
+    renderCloudCard();
+  }
+
+  /* ============================================================
+     Apple 로그인 · 클라우드 백업 (iOS 네이티브 전용 · 웹에서는 안내만)
+     ============================================================ */
+  var cloudUi = { ready: false, signedIn: false, uid: '', busy: false, signingIn: false, lastBackupAt: 0, lastError: '', lastCounts: null, autoTimer: null, subscribed: false };
+
+  function cloudApi(){ return window.BankJudgmentCloud || null; }
+  function cloudAvailable(){ var c = cloudApi(); return !!(c && c.available); }
+
+  function cloudErrText(code, errObj){
+    var appleCode = '', errMsg = '';
+    if (code && typeof code === 'object'){ errObj = code; code = errObj.code || 'unknown'; }
+    if (errObj && typeof errObj === 'object'){
+      appleCode = String(errObj.appleCode || errObj.errorCode || '');
+      errMsg = String(errObj.message || '');
+    }
+    switch (code){
+      case 'cancel': return t('err_cancel');
+      case 'apple_error': {
+        var bits = [];
+        if (appleCode && appleCode !== 'unknown') bits.push(tpl('err_apple_code', { c: appleCode }));
+        if (errMsg) bits.push(errMsg.length > 110 ? errMsg.slice(0, 110) + '…' : errMsg);
+        return t('err_apple_prefix') + (bits.length ? ' (' + bits.join(' · ') + ')' : '') + t('err_apple_suffix');
+      }
+      case 'offline': return t('err_offline');
+      case 'auth': return t('err_auth');
+      case 'differentAccount': return t('err_differentAccount');
+      case 'tooBig': return t('err_tooBig');
+      case 'noBackup': return t('err_noBackup');
+      case 'corrupt': return t('err_corrupt');
+      case 'busy': return t('err_busy');
+      case 'unavailable': return t('err_unavailable');
+      case 'notConfigured': return t('err_notConfigured');
+      default: return t('err_unknown');
+    }
+  }
+  function cloudErrShort(code){
+    var ko = state.lang === 'ko';
+    if (code === 'offline') return ko ? '인터넷 연결 확인' : 'Check connection';
+    if (code === 'auth') return ko ? '다시 Apple 로그인' : 'Sign in with Apple again';
+    if (code === 'apple_error') return ko ? 'Apple 로그인 오류' : 'Apple sign-in error';
+    if (code === 'tooBig') return ko ? '기록이 너무 많아요' : 'Too many records';
+    return ko ? '잠시 후 다시 시도' : 'Try again shortly';
+  }
+
+  function buildBackupPayload(){
+    return {
+      schema: 1,
+      app: 'bankjudgment',
+      appVersion: APP_VERSION,
+      exportedAt: Date.now(),
+      reaper: state.reaper || 'male',
+      lang: state.lang,
+      currency: state.currency,
+      wageByCur: { KRW: state.wageByCur.KRW, USD: state.wageByCur.USD },
+      salaryByCur: { KRW: state.salaryByCur.KRW || 0, USD: state.salaryByCur.USD || 0 },
+      hours: state.hours,
+      sound: state.sound,
+      records: state.records
+    };
+  }
+  function applyBackupPayload(p){
+    if (!p || typeof p !== 'object' || p.app !== 'bankjudgment') return 0;
+    var recs = Array.isArray(p.records)
+      ? p.records.filter(function(r){ return r && typeof r === 'object' && r.id && typeof r.price === 'number'; })
+      : [];
+    state.records = recs;
+    if (p.reaper === 'male' || p.reaper === 'female') state.reaper = p.reaper;
+    if (p.wageByCur && typeof p.wageByCur === 'object'){
+      ['KRW','USD'].forEach(function(k){ var w = Number(p.wageByCur[k]); if (w > 0) state.wageByCur[k] = w; });
+    }
+    if (p.salaryByCur && typeof p.salaryByCur === 'object'){
+      ['KRW','USD'].forEach(function(k){ var s = Number(p.salaryByCur[k]); if (s >= 0) state.salaryByCur[k] = s; });
+    }
+    if (Number(p.hours) > 0) state.hours = Number(p.hours);
+    if (p.sound === true || p.sound === false) state.sound = p.sound;
+    lsSet(LS.records, JSON.stringify(state.records));
+    persistState();
+    syncWageInputsFromState();
+    syncWageDisplays();
+    syncSoundUi();
+    return state.records.length;
+  }
+
+  function sha256Hex(str){
+    if (window.crypto && crypto.subtle && crypto.subtle.digest){
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)).then(function(buf){
+        var u = new Uint8Array(buf), hex = '';
+        for (var i = 0; i < u.length; i++) hex += u[i].toString(16).padStart(2, '0');
+        return hex;
+      });
+    }
+    return Promise.reject(new Error('sha256-unavailable'));
+  }
+
+  function scheduleAutoBackup(){
+    if (!cloudUi.signedIn) return;
+    clearTimeout(cloudUi.autoTimer);
+    cloudUi.autoTimer = setTimeout(function(){ cloudBackupNow({ manual: false }); }, 1200);
+  }
+
+  async function cloudBackupNow(opts){
+    opts = opts || {};
+    var c = cloudApi();
+    if (!c || !c.available || !cloudUi.signedIn) return { ok: false, code: 'auth' };
+    if (cloudUi.busy) return { ok: false, code: 'busy' };
+    if (typeof c.saveBackup !== 'function') return { ok: false, code: 'unavailable' };
+    cloudUi.busy = true;
+    if (state.view === 'settings') renderCloudCard();
+    try {
+      var payload = buildBackupPayload();
+      var jsonStr = JSON.stringify(payload);
+      var hash = await sha256Hex(jsonStr);
+      var res = await c.saveBackup({ jsonStr: jsonStr, checksum: hash, counts: { records: state.records.length } });
+      cloudUi.busy = false;
+      if (res && res.ok){
+        cloudUi.lastBackupAt = res.at || Date.now();
+        cloudUi.lastCounts = res.counts || { records: state.records.length };
+        cloudUi.lastError = '';
+        if (state.view === 'settings') renderCloudCard();
+        if (opts.manual) toast(res.skipped ? (t('cloud_backup_skip') + fmtDate(cloudUi.lastBackupAt)) : tpl('cloud_backup_ok', { n: state.records.length }));
+        return res;
+      }
+      cloudUi.lastError = (res && res.code) || 'unknown';
+      if (state.view === 'settings') renderCloudCard();
+      if (opts.manual) toast(cloudErrText(res || 'unknown'));
+      return res || { ok: false, code: 'unknown' };
+    } catch (e) {
+      cloudUi.busy = false;
+      cloudUi.lastError = 'unknown';
+      if (state.view === 'settings') renderCloudCard();
+      if (opts.manual) toast(cloudErrText('unknown'));
+      return { ok: false, code: 'unknown' };
+    }
+  }
+
+  async function cloudSignInFlow(){
+    var c = cloudApi();
+    if (!c || !c.available) return { ok: false, code: (c && c.configured === false) ? 'notConfigured' : 'unavailable' };
+    if (cloudUi.signingIn) return { ok: false, code: 'busy' };
+    cloudUi.signingIn = true;
+    try {
+      var r;
+      try { r = await c.signIn(); } catch (e) { r = { ok: false, code: 'unknown' }; }
+      if (!r || !r.ok) return { ok: false, code: (r && r.code) || 'unknown', err: r };
+      cloudUi.signedIn = true;
+      cloudUi.uid = r.uid || '';
+      cloudUi.ready = true;
+      cloudUi.lastError = '';
+      return { ok: true, uid: cloudUi.uid };
+    } finally { cloudUi.signingIn = false; }
+  }
+
+  async function cloudAfterSignIn(){
+    var c = cloudApi();
+    if (!c || !c.available || !cloudUi.signedIn) return;
+    if (typeof c.ensureProfile === 'function'){ try { await c.ensureProfile(); } catch (e) {} }
+    if (typeof c.loadBackups === 'function'){
+      try {
+        var r = await c.loadBackups();
+        if (r && r.ok && r.latest){ cloudUi.lastBackupAt = r.latest.createdAt || 0; cloudUi.lastCounts = r.latest.counts || null; }
+      } catch (e) {}
+    }
+    if (state.view === 'settings') renderCloudCard();
+    var res = await cloudBackupNow({ manual: false });
+    if (res && res.ok && res.skipped && res.at){
+      cloudUi.lastBackupAt = res.at;
+      if (state.view === 'settings') renderCloudCard();
+    }
+  }
+
+  async function cloudSettingsSignIn(){
+    if (appleBusy) return;
+    var c = cloudApi();
+    var errEl = $('#cloud-err');
+    if (errEl){ errEl.textContent = ''; errEl.hidden = true; }
+    if (!c || !c.available){
+      var code0 = (c && c.configured === false) ? 'notConfigured' : 'unavailable';
+      toast(cloudErrText(code0));
+      if (errEl){ errEl.textContent = cloudErrText(code0); errEl.hidden = false; }
+      return;
+    }
+    setAppleBtnBusy(true);
+    try {
+      var r = await cloudSignInFlow();
+      if (!r.ok){
+        var code = r.code || 'unknown';
+        if (code !== 'cancel'){
+          var msg = cloudErrText(code, r.err);
+          toast(msg);
+          if (errEl){ errEl.textContent = msg; errEl.hidden = false; }
+        } else {
+          toast(cloudErrText('cancel'));
+        }
+        renderCloudCard();
+        return;
+      }
+      toast(t('cloud_signin_done'));
+      await cloudAfterSignIn();
+      renderSettings();
+    } catch (e) {
+      toast(cloudErrText('unknown'));
+    } finally {
+      setAppleBtnBusy(false);
+      renderSettings();
+    }
+  }
+
+  async function cloudSignOut(){
+    var c = cloudApi(); if (!c || !c.available) return;
+    try { await c.signOut(); } catch (e) {}
+    cloudUi.signedIn = false; cloudUi.uid = ''; cloudUi.lastBackupAt = 0; cloudUi.lastError = '';
+    toast(t('cloud_signout_done'));
+    renderSettings();
+  }
+
+  async function doDeleteAccount(){
+    var c = cloudApi(); if (!c || !c.available || !cloudUi.signedIn) return;
+    if (cloudUi.busy) return;
+    cloudUi.busy = true; renderCloudCard();
+    var r;
+    try { r = await c.deleteAccount(); } catch (e) { r = { ok: false, code: 'unknown' }; }
+    cloudUi.busy = false;
+    if (!r || !r.ok){
+      var code = (r && r.code) || 'unknown';
+      if (code !== 'cancel') toast(cloudErrText(code, r));
+      renderCloudCard();
+      return;
+    }
+    cloudUi.signedIn = false; cloudUi.uid = ''; cloudUi.lastBackupAt = 0; cloudUi.lastError = '';
+    toast(t('cloud_delete_done'));
+    renderSettings();
+  }
+
+  function openSheet(opt){
+    var sheet = $('#sheet');
+    if (!sheet) return;
+    $('#sheet-title').textContent = opt.title || '';
+    $('#sheet-body').innerHTML = opt.bodyHtml || '';
+    var box = $('#sheet-actions');
+    box.innerHTML = '';
+    (opt.actions || []).forEach(function(a){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = a.cls || 'btn line';
+      b.id = a.id || '';
+      b.textContent = a.label || '';
+      b.addEventListener('click', function(){ if (typeof a.onClick === 'function') a.onClick(); });
+      box.appendChild(b);
+    });
+    sheet.hidden = false;
+  }
+  function closeSheet(){
+    var sheet = $('#sheet');
+    if (sheet) sheet.hidden = true;
+  }
+
+  function openDeleteConfirm(){
+    openSheet({
+      title: t('cloud_delete_title'),
+      bodyHtml: '<p class="sheet-msg">' + esc(t('cloud_delete_msg')) + '</p>',
+      actions: [
+        { id: 'sheet-cancel', label: t('cloud_cancel'), cls: 'btn line', onClick: closeSheet },
+        { id: 'sheet-confirm-delete', label: t('cloud_confirm_delete'), cls: 'btn danger-line armed', onClick: function(){ closeSheet(); doDeleteAccount(); } }
+      ]
+    });
+  }
+
+  async function openRestoreSheet(){
+    var c = cloudApi(); if (!c || !c.available || !cloudUi.signedIn) return;
+    if (cloudUi.busy) return;
+    cloudUi.busy = true; if (state.view === 'settings') renderCloudCard();
+    var r;
+    try { r = await c.loadBackups(); } catch (e) { r = { ok: false, code: 'unknown' }; }
+    cloudUi.busy = false; if (state.view === 'settings') renderCloudCard();
+    if (!r || !r.ok){ toast(cloudErrText(r)); return; }
+    if (!r.latest && !r.prev){ toast(t('err_noBackup')); return; }
+    var selected = r.latest ? 'latest' : 'prev';
+    function draw(){
+      var html = '<p class="sheet-msg">' + esc(t('cloud_restore_msg')) + '</p>';
+      ['latest', 'prev'].forEach(function(slot){
+        var m = r[slot];
+        if (!m) return;
+        html += '<button type="button" class="sheet-opt" data-slot="' + slot + '" aria-pressed="' + (selected === slot ? 'true' : 'false') + '">' +
+          '<span class="sheet-opt-name">' + esc(t(slot === 'latest' ? 'cloud_restore_latest' : 'cloud_restore_prev')) + '</span>' +
+          '<span class="sheet-opt-sub">' + esc(tpl('cloud_restore_meta', { date: fmtDate(m.createdAt), n: (m.counts && m.counts.records) || 0 })) + '</span>' +
+        '</button>';
+      });
+      openSheet({
+        title: t('cloud_restore_title'),
+        bodyHtml: html,
+        actions: [
+          { id: 'sheet-cancel', label: t('cloud_cancel'), cls: 'btn line', onClick: closeSheet },
+          { id: 'sheet-restore-go', label: t('cloud_restore_go'), cls: 'btn primary', onClick: function(){ closeSheet(); doRestore(selected); } }
+        ]
+      });
+      $$('#sheet .sheet-opt').forEach(function(b){
+        b.addEventListener('click', function(){ selected = b.dataset.slot; draw(); });
+      });
+    }
+    draw();
+  }
+
+  async function doRestore(slot){
+    var c = cloudApi(); if (!c || !c.available || !cloudUi.signedIn) return;
+    if (cloudUi.busy) return;
+    cloudUi.busy = true; renderCloudCard();
+    var r;
+    try { r = await c.loadBackupPayload(slot); } catch (e) { r = { ok: false, code: 'unknown' }; }
+    cloudUi.busy = false;
+    if (!r || !r.ok){ toast(cloudErrText(r)); renderCloudCard(); return; }
+    var n = applyBackupPayload(r.payload);
+    cloudUi.lastBackupAt = (r.meta && r.meta.createdAt) || cloudUi.lastBackupAt;
+    toast(tpl('cloud_restore_done', { n: n }));
+    if (state.view === 'settings') renderSettings();
+    else rerenderCurrentView();
+  }
+
+  function renderCloudCard(){
+    var box = $('#cloud-body');
+    if (!box) return;
+    var c = cloudApi();
+    if (!c || !c.available){
+      var desc = (c && c.configured === false) ? t('cloud_notconfigured') : t('cloud_unavailable');
+      box.innerHTML = '<p class="set-desc">' + esc(desc) + '</p>';
+      return;
+    }
+    if (!cloudUi.signedIn){
+      box.innerHTML =
+        '<p class="set-desc">' + esc(t('cloud_signin_desc')) + '</p>' +
+        '<button type="button" class="apple-pill apple-pill-sm" id="cloud-signin-btn"' + (appleBusy ? ' disabled' : '') + '>' +
+          '<span class="apple-pill-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"/></svg></span>' +
+          '<span>' + esc(t('cloud_signin_btn')) + '</span>' +
+        '</button>' +
+        '<div class="form-error cloud-err" id="cloud-err" role="alert" hidden></div>';
+      var sb = $('#cloud-signin-btn');
+      if (sb) sb.addEventListener('click', cloudSettingsSignIn);
+      return;
+    }
+    var lastTxt = cloudUi.lastBackupAt ? (t('cloud_last_prefix') + fmtDate(cloudUi.lastBackupAt)) : t('cloud_never');
+    box.innerHTML =
+      '<div class="cloud-state-row"><span class="cloud-dot" aria-hidden="true"></span><span class="cloud-state-name">' + esc(t('cloud_connected')) + '</span><span class="cloud-auto">' + esc(t('cloud_auto_on')) + '</span></div>' +
+      '<p class="cloud-last" id="cloud-last">' + esc(lastTxt) + '</p>' +
+      (cloudUi.lastError ? '<p class="cloud-err-line">' + esc(t('cloud_err_prefix') + cloudErrShort(cloudUi.lastError)) + '</p>' : '') +
+      '<div class="cloud-actions">' +
+        '<button type="button" class="btn-sm" id="cloud-backup-now"' + (cloudUi.busy ? ' disabled' : '') + '>' + esc(cloudUi.busy ? t('cloud_backing_up') : t('cloud_backup_now')) + '</button>' +
+        '<button type="button" class="btn-sm" id="cloud-restore"' + (cloudUi.busy ? ' disabled' : '') + '>' + esc(t('cloud_restore_btn')) + '</button>' +
+      '</div>' +
+      '<button type="button" class="btn line cloud-signout" id="cloud-signout">' + esc(t('cloud_signout')) + '</button>' +
+      '<button type="button" class="btn danger-line cloud-delete" id="cloud-delete">' + esc(t('cloud_delete_btn')) + '</button>';
+    var bn = $('#cloud-backup-now'); if (bn) bn.addEventListener('click', function(){ cloudBackupNow({ manual: true }); });
+    var br = $('#cloud-restore'); if (br) br.addEventListener('click', openRestoreSheet);
+    var so = $('#cloud-signout'); if (so) so.addEventListener('click', cloudSignOut);
+    var dl = $('#cloud-delete'); if (dl) dl.addEventListener('click', openDeleteConfirm);
+  }
+
+  function initCloud(){
+    var c = cloudApi();
+    if (!c) return;
+    if (typeof c.onState === 'function' && !cloudUi.subscribed){
+      cloudUi.subscribed = true;
+      c.onState(function(s){
+        cloudUi.ready = true;
+        cloudUi.signedIn = !!(s && s.signedIn);
+        cloudUi.uid = (s && s.uid) || '';
+        if (state.view === 'settings') renderCloudCard();
+      });
+    }
+    if (typeof c.restoreSession === 'function'){
+      Promise.resolve(c.restoreSession()).then(function(s){
+        cloudUi.ready = true;
+        cloudUi.signedIn = !!(s && s.signedIn);
+        cloudUi.uid = (s && s.uid) || '';
+        if (cloudUi.signedIn) cloudAfterSignIn();
+        if (state.view === 'settings') renderCloudCard();
+      }).catch(function(){});
+    }
   }
 
   /* ---------- init & events ---------- */
   function init(){
+    // 언어: 저장값 → 시스템 언어(navigator.language) 자동 감지
+    var savedLang = lsGet(LS.lang);
+    if (savedLang === 'ko' || savedLang === 'en') state.lang = savedLang;
+    else {
+      var nav = '';
+      try { nav = String((navigator.languages && navigator.languages[0]) || navigator.language || 'ko'); } catch (e) { nav = 'ko'; }
+      state.lang = /^ko/i.test(nav) ? 'ko' : 'en';
+    }
+    var savedCur = lsGet(LS.currency);
+    if (savedCur === 'KRW' || savedCur === 'USD'){ state.currency = savedCur; state.curTouched = true; }
+    else state.currency = (state.lang === 'en') ? 'USD' : 'KRW';
+
     var savedReaper = lsGet(LS.reaper);
     if (savedReaper === 'male' || savedReaper === 'female') state.reaper = savedReaper;
     var rawWage = parseInt(digitsOnly(lsGet(LS.wage)), 10);
-    if (rawWage && rawWage > 0) state.wage = rawWage;
+    if (rawWage && rawWage > 0) state.wageByCur.KRW = rawWage;
+    var rawWageUsd = parseFloat(String(lsGet(LS.wageUsd) || '').replace(/[^0-9.]/g, ''));
+    if (isFinite(rawWageUsd) && rawWageUsd > 0) state.wageByCur.USD = rawWageUsd;
     var rawSalary = parseInt(digitsOnly(lsGet(LS.salary)), 10);
-    if (rawSalary && rawSalary > 0) state.salary = rawSalary;
+    if (rawSalary && rawSalary > 0) state.salaryByCur.KRW = rawSalary;
+    var rawSalaryUsd = parseFloat(String(lsGet(LS.salaryUsd) || '').replace(/[^0-9.]/g, ''));
+    if (isFinite(rawSalaryUsd) && rawSalaryUsd > 0) state.salaryByCur.USD = rawSalaryUsd;
     var rawHours = parseInt(digitsOnly(lsGet(LS.hours)), 10);
     if (rawHours && rawHours > 0) state.hours = rawHours;
     state.records = loadRecords();
     state.sound = lsGet(LS.sound) !== 'off';
-    $('#in-wage').value = formatNum(state.wage);
+
+    applyI18nStatic();
+    $('#in-wage').value = fmtInputAmount(wageOf());
     $('#flat-ecg').innerHTML = flatEcgSvg('big');
 
     bindPriceInput();
     bindWageInput();
     bindWageCalc();
+    $('#price-chips').addEventListener('click', onChipClick);
     wcRoots().forEach(function(root){
       var e = wcEls(root);
-      e.salary.value = state.salary > 0 ? formatNum(state.salary) : '';
+      e.salary.value = salaryOf() > 0 ? fmtInputAmount(salaryOf()) : '';
       e.hours.value = String(state.hours);
     });
     renderWageCalc();
@@ -2166,6 +3742,8 @@
       });
     }
 
+    $('#welcome-apple').addEventListener('click', function(){ welcomeAppleStart(); });
+    $('#welcome-local-btn').addEventListener('click', function(){ ensureAudio(); welcomeLocalStart(); });
     $('#btn-start').addEventListener('click', startInterrogation);
     $('#quiz-back').addEventListener('click', quizBack);
     $('#btn-save').addEventListener('click', onSaveAction);
@@ -2196,7 +3774,7 @@
       var fromSelect = !!card.closest('#view-select');
       state.reaper = g;
       lsSet(LS.reaper, g);
-      applyReaper();
+      applyReaperPortraits();
       if (fromSelect){
         card.classList.add('chosen');
         setTimeout(function(){
@@ -2204,8 +3782,17 @@
           showView('main');
         }, 240);
       } else {
-        toast('담당 저승사자를 바꿨습니다.');
+        toast(t('set_reaper_changed'));
+        scheduleAutoBackup();
       }
+    });
+
+    // 언어 · 통화 전환 (설정 탭)
+    document.addEventListener('click', function(e){
+      var lb = e.target && e.target.closest ? e.target.closest('[data-setlang]') : null;
+      if (lb){ ensureAudio(); setLang(lb.dataset.setlang); return; }
+      var cb = e.target && e.target.closest ? e.target.closest('[data-setcur]') : null;
+      if (cb){ ensureAudio(); setCurrency(cb.dataset.setcur); }
     });
 
     $('#sound-switch').addEventListener('click', function(){
@@ -2229,23 +3816,23 @@
     document.addEventListener('keydown', armBgm, true);
 
     $('#btn-clear-all').addEventListener('click', function(){
-      if (!state.records.length){ toast('비울 명부가 없습니다.'); return; }
+      if (!state.records.length){ toast(t('set_clear_none')); return; }
       if (state.clearArmed){
         state.records = [];
         saveRecords();
         resetClearBtn();
         renderRecords();
         renderSettings();
-        toast('명부를 전부 비웠습니다.');
+        toast(t('set_clear_done'));
       } else {
         state.clearArmed = true;
-        this.textContent = '정말 전부 비울까요? 한 번 더 누르십시오';
+        this.textContent = t('set_clear_armed');
         this.classList.add('armed');
         clearTimeout(state.clearTimer);
         var self = this;
         state.clearTimer = setTimeout(function(){
           state.clearArmed = false;
-          if (self.isConnected){ self.textContent = '명부 전체 비우기'; self.classList.remove('armed'); }
+          if (self.isConnected){ self.textContent = t('set_clear_btn'); self.classList.remove('armed'); }
         }, 3200);
       }
     });
@@ -2258,9 +3845,16 @@
       });
     });
 
-    applyReaper();
+    // 시트 바깥을 누르면 닫기
+    var sheet = $('#sheet');
+    if (sheet){
+      sheet.addEventListener('click', function(e){ if (e.target === sheet) closeSheet(); });
+    }
+
+    applyReaperPortraits();
+    initCloud();
     if (state.reaper) showView('main');
-    else showView('select');
+    else showView('welcome');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
@@ -2269,3 +3863,4 @@
 </script>
 </body>
 </html>
+
