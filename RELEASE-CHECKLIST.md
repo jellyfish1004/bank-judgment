@@ -1,6 +1,6 @@
 # 🍎 통장심판 (BANK JUDGMENT) iOS 1.0 — 출시 체크리스트
 
-> 번들 ID `com.anna.bankjudgment` · 버전 `1.0.0` · 유료 앱 **한국 ₩3,300 / 미국 $1.99** · iPhone 전용 · 세로
+> 번들 ID `com.anna.bankjudgment` · 버전 `1.0.0` · 현재 무료 앱 **한국 ₩0 / 미국 $0** (175개국 · 2027-01-01 전환) · iPhone 전용 · 세로
 > 이 문서는 **사람이 직접 해야 하는 남은 수동 단계**만 모아 둔 것입니다. 코드·아이콘·워크플로 초안은 모두 이 폴더에 준비되어 있습니다.
 
 ---
@@ -28,7 +28,7 @@
 1. [ ] **Identifiers → App IDs → +** 로 새 App ID 생성
    - Description: `통장심판` · Bundle ID: **Explicit `com.anna.bankjudgment`**
 2. [ ] Capabilities 에서 **Sign In with Apple** 체크 → Save
-   - (다른 capability 는 필요 없음: Push·IAP 등 없음. 유료 앱은 인앱결제 없이 판매)
+   - (다른 capability 는 필요 없음: Push·IAP 등 없음. 인앱결제 없음)
 3. [ ] (확인만) 팀 ID `APPLE_TEAM_ID` 시크릿이 기존과 같은 팀인지 확인 — 기존 소통·무제·LIFE 빌드에 쓰는 팀 그대로
 
 > 참고: 클라우드 서명(기본)에서는 Xcode 가 위 App ID 와 capability 를 보고 Sign in with Apple 프로파일을 자동 생성합니다.
@@ -82,12 +82,12 @@
 
 ## 4. App Store Connect (appstoreconnect.apple.com)
 
-1. [ ] **Agreements, Tax, and Banking** — 유료 앱(Paid Apps) 계약이 활성이고 은행·세금 정보가 완료 상태인지 확인 (LIFE 출시 때와 동일)
+1. [ ] **Agreements, Tax, and Banking** — 2027-01-01 무료 전환 결정으로 무료 앱은 유료 앱 계약·세금 양식 없이 배포 (한국 세금 양식 제출 안 함)
 2. [ ] **My Apps → + → New App**
    - Platform: iOS · Name: **`통장심판`**(한국어 기본 언어. 미국 스토어용 이름은 아래 로컬라이제이션에 `BANK JUDGMENT`)
    - Primary Language: Korean · Bundle ID: **`com.anna.bankjudgment`** · SKU: `bankjudgment-ios-001`
 3. [ ] **가격 및 판매 가능 여부 (Pricing)**
-   - **한국: ₩3,300** / **미국: $1.99** (Price Schedule 의 국가별 가격 지정 · “다른 통화로 자동 변환” 대신 직접 가격)
+   - **무료: 한국 ₩0 / 미국 $0 · 175개국** (2027-01-01 Price Schedule 무료 전환 완료 — baseTerritory KOR, 한국 무료 price point `100000` 수동 + 나머지 174개국 자동 0원. 기존 수동 한국 ₩3,300 · 미국 $1.99 제거됨)
    - 판매 국가: 한국 · 미국(필요 시 더 추가) · 앱 배포: App Store
 4. [ ] **앱 정보 → 카테고리 / 연령 등급**
    - 카테고리: **금융(Finance)** (또는 유틸리티) · 콘텐츠 등급: 4+ (폭력·성·도박 등 없음)
@@ -107,7 +107,7 @@
    - 최소 구성 제안: ① 첫 화면(Apple 로그인, `bj-ios-apple-login.png` 참고) ② 심문 화면 ③ 판정 화면 ④ 영문 첫 화면 ⑤ 설정(백업/언어)
    - 기존 웹 스크린샷(`work/sobicut-shots/sobicut-*.png`, 390×844 → 2x 780×1688)은 크기가 작으니 1290×2796 프레임으로 다시 캡처해 올리세요.
 9. [ ] **심사 메모(App Review Notes)** — `appstore/APP-STORE-METADATA.md` 의 “App Review Notes” 그대로
-   - Apple 로그인은 **선택**(로그인 없이도 전체 기능) · **계정 삭제(탈퇴)** 는 설정 → Apple 계정 · 클라우드 백업 → 계정 삭제(탈퇴)에서 즉시 가능 · 실제 결제를 차단하지 않는 보조 도구 · 유료 앱(인앱결제 없음) · 신규 계정 로그인 정보 불필요
+   - Apple 로그인은 **선택**(로그인 없이도 전체 기능) · **계정 삭제(탈퇴)** 는 설정 → Apple 계정 · 클라우드 백업 → 계정 삭제(탈퇴)에서 즉시 가능 · 실제 결제를 차단하지 않는 보조 도구 · 무료 앱(인앱결제 없음) · 신규 계정 로그인 정보 불필요
 10. [ ] **빌드 선택** — 처리 완료된 1.0.0 (빌드 번호 = 워크플로 실행 번호) 선택 → **심사 제출(Submit for Review)**
 
 ---
@@ -130,5 +130,5 @@
 | Firebase placeholder | `ios-wrapper/cloud/bankjudgment-cloud.src.js` — 설정 전에는 `available:false, reason:'notConfigured'` 로 앱이 로컬 전용 동작 |
 | 클라우드 백엔드 | Firebase Auth(Apple) + Firestore REST (서울 `asia-northeast3`) · 문서 `users/{uid}`, `users/{uid}/backups/latest·prev` |
 | 백업 내용 | 명부 영수증·담당 저승사자·시급/월급/시간·소리 설정 (언어/통화는 표시 설정이라 복원 시 기기 값 유지) |
-| 무료/유료 | 유료 앱 1회 구매(₩3,300 / $1.99) · 인앱결제·구독 없음 · 광고·분석 없음 |
+| 무료/유료 | 무료 앱(₩0 / $0 · 175개국) · 인앱결제·구독 없음 · 광고·분석 없음 |
 | 이 키트에서 하지 않은 것 | App Store 제출, 결제, GitHub 푸시·워크플로 실행, Firebase/Apple 포털 실제 등록 |

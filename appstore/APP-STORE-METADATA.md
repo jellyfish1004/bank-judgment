@@ -1,7 +1,7 @@
 # App Store 제출용 메타데이터 초안 — 통장심판 (BANK JUDGMENT) 1.0
 
 > App Store Connect → 버전 정보 / 앱 정보에 그대로 붙여넣을 수 있게 정리한 초안입니다.
-> 가격: 한국 **₩3,300** · 미국 **$1.99** · 유료 앱(인앱결제 없음) · iPhone 전용
+> 가격: 무료 — 한국 **₩0** · 미국 **$0** · 175개국 (2027-01-01 전환) · 인앱결제 없음 · iPhone 전용
 
 ## 기본 정보
 
@@ -37,7 +37,7 @@
 5. 명부에서 살아남은 돈, 심정지 손실액, 방어율과 영수증을 확인합니다.
 
 ■ 이런 점이 다릅니다
-· 광고 없음 · 분석(트래킹) 도구 없음 · 로그인 없이도 모든 기능 사용 가능
+· 현재 무료로 이용할 수 있습니다 — 광고 없음 · 분석(트래킹) 도구 없음 · 로그인 없이도 모든 기능 사용 가능
 · 기록은 이 기기에만 저장되며, Apple로 로그인하면 명부와 설정이 클라우드에 자동 백업되어 앱을 지워도 복원됩니다.
 · 한국어 / English · ₩ KRW / $ USD 전환 지원
 · 가위 컷 사운드와 심정지 비프음 — 순간의 충동을 식혀 주는 냉혈 연출
@@ -67,7 +67,7 @@ HOW IT WORKS
 5. Open the ledger for money that survived, flatline losses, your defense rate, and every receipt.
 
 WHAT MAKES IT DIFFERENT
-· No ads, no analytics or tracking, every feature works without signing in
+· Currently free to use — no ads, no analytics or tracking, every feature works without signing in
 · Records stay on your device. Sign in with Apple (optional) to back up your ledger and settings to the cloud and restore after reinstalling.
 · Korean / English · ₩ KRW / $ USD currency switch
 · Scissor-cut and flatline-beep sound design for the cold-blooded verdict
@@ -84,15 +84,15 @@ BANK JUDGMENT is a spending-judgment aid and does not block real payments. Entri
 
 ## 프로모션 문구 (170자)
 
-- ko: `사고 싶은 물건, 먼저 다섯 문항으로 심문받으십시오. 100점 만점 판정과 노동 시간 환산으로 충동을 냉혈하게 가려냅니다.`
-- en: `Put your next impulse buy on trial — five questions, a score out of 100, and the price in hours of your own labor.`
+- ko: `사고 싶은 물건, 먼저 다섯 문항으로 심문받으십시오. 100점 만점 판정과 노동 시간 환산으로 충동을 냉혈하게 가려냅니다. 현재 무료로 이용할 수 있습니다.`
+- en: `Put your next impulse buy on trial — five questions, a score out of 100, and the price in hours of your own labor. Currently free to use.`
 
 ## App Review Notes (심사 메모)
 
 ```
 Hello App Review team,
 
-BANK JUDGMENT (통장심판) is a paid, one-time-purchase spending-judgment aid. It does NOT block real payments.
+BANK JUDGMENT (통장심판) is a currently free spending-judgment aid. It does NOT block real payments.
 
 • Sign in with Apple is OPTIONAL. Every feature (interrogation, verdict, ledger, settings) works without signing in — the first screen offers “Continue without signing in — save on this device only”. Sign in with Apple is used only for optional cloud backup of the ledger (Firebase Authentication + Cloud Firestore).
 • Account deletion (App Store Guideline 5.1.1(v)): Settings tab → “Apple 계정 · 클라우드 백업” → “계정 삭제(탈퇴)” → confirm. The app re-authenticates with Apple, deletes the cloud documents and the Firebase Authentication account immediately. Records stored on the device remain until the user clears them in Settings → “명부 전체 비우기”.
